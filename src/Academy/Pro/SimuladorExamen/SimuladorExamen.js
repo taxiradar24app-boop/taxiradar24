@@ -317,7 +317,7 @@ export default function SimuladorExamen({
               <Card>
                 <div
                   style={{
-                    color: "#fff",
+                    color: "var(--sim-text)",
                     fontWeight: 700,
                     fontSize: "1rem",
                     lineHeight: 1.35,
@@ -329,7 +329,7 @@ export default function SimuladorExamen({
 
                 <div
                   style={{
-                    color: "rgba(255,255,255,0.82)",
+                    color: "var(--sim-secondary)",
                     fontSize: "0.98rem",
                     lineHeight: 1.7,
                     maxWidth: 900,
@@ -365,7 +365,7 @@ export default function SimuladorExamen({
               <Card style={{ marginBottom: 18 }}>
                 <div
                   style={{
-                    color: "#fff",
+                    color: "var(--sim-text)",
                     fontWeight: 700,
                     fontSize: "1.04rem",
                     lineHeight: 1.3,
@@ -377,7 +377,7 @@ export default function SimuladorExamen({
 
                 <div
                   style={{
-                    color: "rgba(255,255,255,0.82)",
+                    color: "var(--sim-secondary)",
                     fontSize: "1rem",
                     lineHeight: 1.7,
                     maxWidth: 980,
@@ -392,6 +392,7 @@ export default function SimuladorExamen({
                   style={{
                     marginTop: 14,
                     display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
                     gap: 10,
                   }}
                 >
@@ -399,9 +400,9 @@ export default function SimuladorExamen({
                     style={{
                       padding: "12px 14px",
                       borderRadius: 14,
-                      background: "rgba(16,163,127,0.10)",
-                      border: "1px solid rgba(16,163,127,0.22)",
-                      color: "rgba(255,255,255,0.92)",
+                      background: "var(--sim-success-soft)",
+                      border: "1px solid var(--sim-border)",
+                      color: "var(--sim-text)",
                       fontWeight: 600,
                       lineHeight: 1.55,
                     }}
@@ -413,9 +414,9 @@ export default function SimuladorExamen({
                     style={{
                       padding: "12px 14px",
                       borderRadius: 14,
-                      background: "rgba(255,200,61,0.08)",
-                      border: "1px solid rgba(255,200,61,0.18)",
-                      color: "rgba(255,255,255,0.92)",
+                      background: "var(--sim-danger-soft)",
+                      border: "1px solid var(--sim-border)",
+                      color: "var(--sim-text)",
                       fontWeight: 600,
                       lineHeight: 1.55,
                     }}
@@ -427,9 +428,9 @@ export default function SimuladorExamen({
                     style={{
                       padding: "12px 14px",
                       borderRadius: 14,
-                      background: "rgba(255,255,255,0.04)",
-                      border: "1px solid rgba(255,255,255,0.08)",
-                      color: "rgba(255,255,255,0.88)",
+                      background: "var(--sim-surface-alt)",
+                      border: "1px solid var(--sim-border)",
+                      color: "var(--sim-text)",
                       fontWeight: 600,
                       lineHeight: 1.55,
                     }}
@@ -442,7 +443,7 @@ export default function SimuladorExamen({
 
                 <div
                   style={{
-                    color: "rgba(255,255,255,0.84)",
+                    color: "var(--sim-secondary)",
                     fontSize: "0.98rem",
                     lineHeight: 1.7,
                     maxWidth: 980,
@@ -459,7 +460,7 @@ export default function SimuladorExamen({
                     <Divider />
                     <div
                       style={{
-                        color: "rgba(255,255,255,0.84)",
+                        color: "var(--sim-secondary)",
                         fontSize: "0.98rem",
                         lineHeight: 1.7,
                         maxWidth: 980,
@@ -485,6 +486,7 @@ export default function SimuladorExamen({
                       <Chip
                         key={item.value}
                         active={isActive}
+                        aria-pressed={isActive}
                         disabled={!isAvailable}
                         onClick={() => {
                           if (isAvailable) {
@@ -498,8 +500,8 @@ export default function SimuladorExamen({
                           flexDirection: "column",
                           alignItems: "flex-start",
                           gap: 4,
-                          minWidth: 190,
-                          opacity: isAvailable ? 1 : 0.55,
+                          flex: "1 1 180px",
+                          minWidth: 0,
                           cursor: isAvailable ? "pointer" : "not-allowed",
                         }}
                       >
@@ -512,7 +514,6 @@ export default function SimuladorExamen({
                           style={{
                             fontSize: "0.84rem",
                             lineHeight: 1.2,
-                            opacity: isActive ? 0.92 : 0.82,
                             fontWeight: 700,
                           }}
                         >
@@ -531,13 +532,13 @@ export default function SimuladorExamen({
                       style={{
                         padding: 14,
                         borderRadius: 16,
-                        background: "rgba(255,255,255,0.03)",
-                        border: "1px solid rgba(255,255,255,0.07)",
+                        background: "var(--sim-surface-alt)",
+                        border: "1px solid var(--sim-border)",
                       }}
                     >
                       <div
                         style={{
-                          color: "#fff",
+                          color: "var(--sim-text)",
                           fontWeight: 700,
                           fontSize: "1rem",
                           marginBottom: 6,
@@ -549,7 +550,7 @@ export default function SimuladorExamen({
 
                       <div
                         style={{
-                          color: "rgba(255,255,255,0.80)",
+                          color: "var(--sim-secondary)",
                           fontSize: "0.98rem",
                           lineHeight: 1.65,
                           maxWidth: 860,
@@ -581,7 +582,7 @@ export default function SimuladorExamen({
                     <div
                       style={{
                         marginTop: 18,
-                        color: "rgba(255,255,255,0.86)",
+                        color: "var(--sim-secondary)",
                         fontSize: "0.98rem",
                         lineHeight: 1.6,
                       }}
@@ -593,7 +594,7 @@ export default function SimuladorExamen({
                     <div
                       style={{
                         marginTop: 8,
-                        color: "rgba(255,255,255,0.68)",
+                        color: "var(--sim-muted)",
                         fontSize: "0.9rem",
                         lineHeight: 1.55,
                       }}
@@ -618,7 +619,7 @@ export default function SimuladorExamen({
                   <div
                     style={{
                       marginBottom: 8,
-                      color: "#10a37f",
+                      color: "var(--sim-success)",
                       fontWeight: 700,
                       fontSize: "0.95rem",
                     }}
@@ -646,6 +647,7 @@ export default function SimuladorExamen({
                     <Option
                       key={`${currentQ.id}_${letter}`}
                       selected={answers[currentQ.id] === letter}
+                      aria-pressed={answers[currentQ.id] === letter}
                       onClick={() => choose(currentQ.id, letter)}
                     >
                       <strong style={{ marginRight: 10 }}>{letter}.</strong>
@@ -654,7 +656,13 @@ export default function SimuladorExamen({
                   ))}
                 </Options>
 
-                <Progress aria-label="progress">
+                <Progress
+                  role="progressbar"
+                  aria-label="Preguntas respondidas"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={progress}
+                >
                   <ProgressFill value={progress} />
                 </Progress>
 
@@ -691,20 +699,20 @@ export default function SimuladorExamen({
               </HeroSub>
 
               <Card>
-                <Row style={{ alignItems: "stretch" }}>
+                <Row style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 205px), 1fr))", alignItems: "stretch" }}>
                   <div
                     style={{
                       flex: "1 1 220px",
-                      minWidth: 220,
+                      minWidth: 0,
                       padding: 16,
                       borderRadius: 16,
-                      background: "rgba(16,163,127,0.10)",
-                      border: "1px solid rgba(16,163,127,0.20)",
+                      background: "var(--sim-success-soft)",
+                      border: "1px solid var(--sim-border)",
                     }}
                   >
                     <div
                       style={{
-                        color: "rgba(255,255,255,0.74)",
+                        color: "var(--sim-secondary)",
                         fontWeight: 600,
                         fontSize: "0.92rem",
                         marginBottom: 6,
@@ -715,7 +723,7 @@ export default function SimuladorExamen({
 
                     <div
                       style={{
-                        color: "#fff",
+                        color: "var(--sim-text)",
                         fontWeight: 800,
                         fontSize: "1.5rem",
                         lineHeight: 1.1,
@@ -728,16 +736,16 @@ export default function SimuladorExamen({
                   <div
                     style={{
                       flex: "1 1 220px",
-                      minWidth: 220,
+                      minWidth: 0,
                       padding: 16,
                       borderRadius: 16,
-                      background: "rgba(255,91,91,0.08)",
-                      border: "1px solid rgba(255,91,91,0.16)",
+                      background: "var(--sim-danger-soft)",
+                      border: "1px solid var(--sim-border)",
                     }}
                   >
                     <div
                       style={{
-                        color: "rgba(255,255,255,0.74)",
+                        color: "var(--sim-secondary)",
                         fontWeight: 600,
                         fontSize: "0.92rem",
                         marginBottom: 6,
@@ -748,7 +756,7 @@ export default function SimuladorExamen({
 
                     <div
                       style={{
-                        color: "#fff",
+                        color: "var(--sim-text)",
                         fontWeight: 800,
                         fontSize: "1.5rem",
                         lineHeight: 1.1,
@@ -761,16 +769,16 @@ export default function SimuladorExamen({
                   <div
                     style={{
                       flex: "1 1 220px",
-                      minWidth: 220,
+                      minWidth: 0,
                       padding: 16,
                       borderRadius: 16,
-                      background: "rgba(255,255,255,0.04)",
-                      border: "1px solid rgba(255,255,255,0.08)",
+                      background: "var(--sim-surface-alt)",
+                      border: "1px solid var(--sim-border)",
                     }}
                   >
                     <div
                       style={{
-                        color: "rgba(255,255,255,0.74)",
+                        color: "var(--sim-secondary)",
                         fontWeight: 600,
                         fontSize: "0.92rem",
                         marginBottom: 6,
@@ -781,7 +789,7 @@ export default function SimuladorExamen({
 
                     <div
                       style={{
-                        color: "#fff",
+                        color: "var(--sim-text)",
                         fontWeight: 800,
                         fontSize: "1.5rem",
                         lineHeight: 1.1,
@@ -794,16 +802,16 @@ export default function SimuladorExamen({
                   <div
                     style={{
                       flex: "1 1 260px",
-                      minWidth: 240,
+                      minWidth: 0,
                       padding: 16,
                       borderRadius: 16,
-                      background: "rgba(255,200,61,0.08)",
-                      border: "1px solid rgba(255,200,61,0.18)",
+                      background: "var(--sim-primary-soft)",
+                      border: "1px solid var(--sim-border)",
                     }}
                   >
                     <div
                       style={{
-                        color: "rgba(255,255,255,0.74)",
+                        color: "var(--sim-secondary)",
                         fontWeight: 600,
                         fontSize: "0.92rem",
                         marginBottom: 6,
@@ -814,7 +822,7 @@ export default function SimuladorExamen({
 
                     <div
                       style={{
-                        color: "#fff",
+                        color: "var(--sim-text)",
                         fontWeight: 800,
                         fontSize: "1.5rem",
                         lineHeight: 1.1,
@@ -826,7 +834,7 @@ export default function SimuladorExamen({
                     <div
                       style={{
                         marginTop: 8,
-                        color: "rgba(255,255,255,0.72)",
+                        color: "var(--sim-secondary)",
                         fontSize: "0.88rem",
                         lineHeight: 1.45,
                       }}
@@ -842,7 +850,7 @@ export default function SimuladorExamen({
 
                     <div
                       style={{
-                        color: "#fff",
+                        color: "var(--sim-text)",
                         fontWeight: 700,
                         fontSize: "1.04rem",
                         marginBottom: 12,
@@ -858,15 +866,15 @@ export default function SimuladorExamen({
                           <div
                             key={`wrong_${item.id}`}
                             style={{
-                              border: "1px solid rgba(255,255,255,0.10)",
+                              border: "1px solid var(--sim-border)",
                               borderRadius: 14,
                               padding: 14,
-                              background: "rgba(0,0,0,0.12)",
+                              background: "var(--sim-surface-alt)",
                             }}
                           >
                             <div
                               style={{
-                                color: "rgba(255,255,255,0.70)",
+                                color: "var(--sim-muted)",
                                 fontWeight: 700,
                                 fontSize: "0.92rem",
                               }}
@@ -876,7 +884,7 @@ export default function SimuladorExamen({
 
                             <div
                               style={{
-                                color: "#fff",
+                                color: "var(--sim-text)",
                                 fontWeight: 650,
                                 marginTop: 8,
                                 lineHeight: 1.6,
@@ -889,14 +897,14 @@ export default function SimuladorExamen({
                             <div
                               style={{
                                 marginTop: 12,
-                                color: "rgba(255,255,255,0.80)",
+                                color: "var(--sim-secondary)",
                                 fontWeight: 600,
                                 lineHeight: 1.65,
                                 fontSize: "0.96rem",
                               }}
                             >
                               Tu respuesta:{" "}
-                              <span style={{ color: "#fff" }}>
+                              <span style={{ color: "var(--sim-text)" }}>
                                 {item.chosen}. {item.opciones?.[item.chosen]}
                               </span>
                             </div>
@@ -904,14 +912,14 @@ export default function SimuladorExamen({
                             <div
                               style={{
                                 marginTop: 6,
-                                color: "rgba(255,255,255,0.80)",
+                                color: "var(--sim-secondary)",
                                 fontWeight: 600,
                                 lineHeight: 1.65,
                                 fontSize: "0.96rem",
                               }}
                             >
                               Correcta:{" "}
-                              <span style={{ color: "#FFC83D", fontWeight: 700 }}>
+                              <span style={{ color: "var(--sim-success)", fontWeight: 700 }}>
                                 {item.correct}. {item.opciones?.[item.correct]}
                               </span>
                             </div>
@@ -925,7 +933,7 @@ export default function SimuladorExamen({
                         <div
                           style={{
                             marginTop: 18,
-                            color: "#fff",
+                            color: "var(--sim-text)",
                             fontWeight: 700,
                             fontSize: "1rem",
                             lineHeight: 1.35,
@@ -939,15 +947,15 @@ export default function SimuladorExamen({
                             <div
                               key={`blank_${item.id}`}
                               style={{
-                                border: "1px solid rgba(255,255,255,0.10)",
+                                border: "1px solid var(--sim-border)",
                                 borderRadius: 14,
                                 padding: 14,
-                                background: "rgba(255,255,255,0.03)",
+                                background: "var(--sim-surface-alt)",
                               }}
                             >
                               <div
                                 style={{
-                                  color: "rgba(255,255,255,0.70)",
+                                  color: "var(--sim-muted)",
                                   fontWeight: 700,
                                   fontSize: "0.92rem",
                                 }}
@@ -957,7 +965,7 @@ export default function SimuladorExamen({
 
                               <div
                                 style={{
-                                  color: "#fff",
+                                  color: "var(--sim-text)",
                                   fontWeight: 650,
                                   marginTop: 8,
                                   lineHeight: 1.6,
@@ -970,14 +978,14 @@ export default function SimuladorExamen({
                               <div
                                 style={{
                                   marginTop: 12,
-                                  color: "rgba(255,255,255,0.80)",
+                                  color: "var(--sim-secondary)",
                                   fontWeight: 600,
                                   lineHeight: 1.65,
                                   fontSize: "0.96rem",
                                 }}
                               >
                                 Respuesta correcta:{" "}
-                                <span style={{ color: "#FFC83D", fontWeight: 700 }}>
+                                <span style={{ color: "var(--sim-success)", fontWeight: 700 }}>
                                   {item.correct}. {item.opciones?.[item.correct]}
                                 </span>
                               </div>
@@ -997,13 +1005,13 @@ export default function SimuladorExamen({
                       style={{
                         padding: 16,
                         borderRadius: 16,
-                        background: "rgba(255,255,255,0.03)",
-                        border: "1px solid rgba(255,255,255,0.08)",
+                        background: "var(--sim-surface-alt)",
+                        border: "1px solid var(--sim-border)",
                       }}
                     >
                       <div
                         style={{
-                          color: "#fff",
+                          color: "var(--sim-text)",
                           fontWeight: 700,
                           fontSize: "1rem",
                           marginBottom: 6,
@@ -1014,7 +1022,7 @@ export default function SimuladorExamen({
 
                       <div
                         style={{
-                          color: "rgba(255,255,255,0.80)",
+                          color: "var(--sim-secondary)",
                           fontSize: "0.98rem",
                           lineHeight: 1.65,
                           maxWidth: 880,
@@ -1037,13 +1045,13 @@ export default function SimuladorExamen({
                       style={{
                         padding: 16,
                         borderRadius: 16,
-                        background: "rgba(16,163,127,0.08)",
-                        border: "1px solid rgba(16,163,127,0.18)",
+                        background: "var(--sim-success-soft)",
+                        border: "1px solid var(--sim-border)",
                       }}
                     >
                       <div
                         style={{
-                          color: "#fff",
+                          color: "var(--sim-text)",
                           fontWeight: 700,
                           fontSize: "1rem",
                           marginBottom: 6,
@@ -1054,7 +1062,7 @@ export default function SimuladorExamen({
 
                       <div
                         style={{
-                          color: "rgba(255,255,255,0.82)",
+                          color: "var(--sim-secondary)",
                           fontSize: "0.98rem",
                           lineHeight: 1.65,
                           maxWidth: 880,

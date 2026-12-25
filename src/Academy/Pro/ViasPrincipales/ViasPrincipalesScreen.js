@@ -1,26 +1,9 @@
 import React, { lazy, Suspense } from "react";
 import {
-  PageWrapper,
-  PageFrame,
-  IntroSection,
-  IntroBadge,
-  IntroTitle,
-  IntroSubtitle,
-  IntroStepsBox,
-  IntroStepsTitle,
-  IntroStepsList,
-  IntroStepItem,
-  StepNumber,
-  BenefitText,
-  MapWrapper,
-  ContentGrid,
-  ListColumn,
-  SidebarColumn,
-  SectionTitle,
-  DirectionsList,
-  DirectionItem,
-  SidebarTitle,
-  SidebarItem,
+  PageWrapper, PageFrame, IntroSection, IntroTitle, IntroSubtitle,
+  ContentGrid, MapWrapper, MapFallback, SidebarColumn, SidebarTitle,
+  CategoryGrid, SidebarItem, ListColumn, SectionTitle, EmptyMessage,
+  DirectionsList, DirectionItem, DirectionButton,
 } from "./ViasPrincipalesStyle";
 import useViasMap from "./hooks/useViasMap";
 import { getCategoryData } from "./utils/mapHelpers";
@@ -38,16 +21,6 @@ const CATEGORIES = [
   { id: "monumentos", label: "Monumentos y lugares clave" },
 ];
 
-const mapFallbackStyle = {
-  minHeight: "420px",
-  width: "100%",
-  display: "grid",
-  placeItems: "center",
-  color: "#ffffff",
-  background: "rgba(10, 21, 40, 0.55)",
-  borderRadius: "18px",
-};
-
 const ViasPrincipalesScreen = () => {
   const {
     activeCategory,
@@ -64,88 +37,69 @@ const ViasPrincipalesScreen = () => {
     <PageWrapper>
       <PageFrame>
         <IntroSection>
-          <IntroBadge>Mapa interactivo de estudio</IntroBadge>
-
-          <IntroTitle>Domina los puntos clave de Palma en el mapa</IntroTitle>
-
+          <IntroTitle>Vías principales y puntos clave de Palma</IntroTitle>
           <IntroSubtitle>
-            Aprende a ubicar centros oficiales, hospitales, hoteles y zonas
-            importantes como te lo pedirán en el examen del permiso municipal.
+            Selecciona una categoría para explorar sus ubicaciones. Pulsa un lugar
+            de la lista o un marcador para centrarlo en el mapa.
           </IntroSubtitle>
-
-          <IntroStepsBox>
-            <IntroStepsTitle>Cómo funciona</IntroStepsTitle>
-
-            <IntroStepsList>
-              <IntroStepItem>
-                <StepNumber>1</StepNumber>
-                <span>Selecciona una categoría en el panel derecho</span>
-              </IntroStepItem>
-
-              <IntroStepItem>
-                <StepNumber>2</StepNumber>
-                <span>Explora los puntos directamente en el mapa</span>
-              </IntroStepItem>
-
-              <IntroStepItem>
-                <StepNumber>3</StepNumber>
-                <span>
-                  Haz clic en cualquier lugar para centrarlo y memorizar su
-                  ubicación
-                </span>
-              </IntroStepItem>
-            </IntroStepsList>
-          </IntroStepsBox>
-
-          <BenefitText>
-            Este entrenamiento te ayudará a responder preguntas reales del
-            examen y a orientarte rápidamente en la ciudad como un taxista
-            profesional.
-          </BenefitText>
         </IntroSection>
 
-        <MapWrapper>
-          <Suspense fallback={<div style={mapFallbackStyle}>Cargando mapa…</div>}>
-            <MapView
-              center={mapCenter}
-              zoom={mapZoom}
-              category={activeCategory}
-              activeItem={activeItem}
-              onMarkerClick={focusOnItem}
-            />
-          </Suspense>
-        </MapWrapper>
-
         <ContentGrid>
-          <ListColumn>
-            <SectionTitle>
-              {CATEGORIES.find((c) => c.id === activeCategory)?.label}
-            </SectionTitle>
+          <MapWrapper>
+            <Suspense fallback={<MapFallback role="status">Cargando mapa…</MapFallback>}>
+              <MapView
+                center={mapCenter}
+                zoom={mapZoom}
+                category={activeCategory}
+                activeItem={activeItem}
+                onMarkerClick={focusOnItem}
+              />
+            </Suspense>
+          </MapWrapper>
 
-            <DirectionsList>
-              {data.map((item) => (
-                <DirectionItem
-                  key={item.id}
-                  onClick={() => focusOnItem(item, activeCategory)}
+          <SidebarColumn aria-label="Categorías y lugares de estudio">
+            <SidebarTitle>Categorías</SidebarTitle>
+            <CategoryGrid>
+              {CATEGORIES.map((cat) => (
+                <SidebarItem
+                  key={cat.id}
+                  type="button"
+                  $active={activeCategory === cat.id}
+                  aria-pressed={activeCategory === cat.id}
+                  onClick={() => setActiveCategory(cat.id)}
                 >
-                  {item.label}
-                </DirectionItem>
+                  {cat.label}
+                </SidebarItem>
               ))}
-            </DirectionsList>
-          </ListColumn>
-
-          <SidebarColumn>
-            <SidebarTitle>Contenidos</SidebarTitle>
-
-            {CATEGORIES.map((cat) => (
-              <SidebarItem
-                key={cat.id}
-                $active={activeCategory === cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-              >
-                {cat.label}
-              </SidebarItem>
-            ))}
+            </CategoryGrid>
+            <ListColumn>
+              <SectionTitle>
+                {CATEGORIES.find((c) => c.id === activeCategory)?.label || "Lugares de estudio"}
+              </SectionTitle>
+              {data.length === 0 ? (
+                <EmptyMessage>
+                  {activeCategory === "vias"
+                    ? "Elige una categoría para ver sus lugares en el mapa."
+                    : "No hay lugares disponibles en esta categoría."}
+                </EmptyMessage>
+              ) : (
+                <DirectionsList>
+                  {data.map((item) => (
+                    <DirectionItem key={item.id}>
+                      <DirectionButton
+                        type="button"
+                        $active={activeItem === item.id}
+                        aria-pressed={activeItem === item.id}
+                        onClick={() => focusOnItem(item, activeCategory)}
+                      >
+                        <span>{item.label}</span>
+                        <span aria-hidden="true">→</span>
+                      </DirectionButton>
+                    </DirectionItem>
+                  ))}
+                </DirectionsList>
+              )}
+            </ListColumn>
           </SidebarColumn>
         </ContentGrid>
       </PageFrame>

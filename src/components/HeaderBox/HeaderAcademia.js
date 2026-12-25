@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { resolveNavigation } from "@/navigator/navigationConfig";
 import { useAuth } from "@/navigator/sections/auth/useAuth";
-import LoginId, { LoginIdText } from "@/components/Buttons/LoginId";
+import { useThemeMode } from "@/context/ThemeContext";
+import AcademyThemeSelector from "@/components/Academy/AcademyThemeSelector";
 
 const iconoUsuario = "/assets/iconoUsuario-70.webp";
 const avatarFallback = "/assets/iconoUsuario-70.webp";
@@ -14,6 +15,7 @@ import {
   Nav,
   NavItem,
   HeaderRightDesktop,
+  HeaderAppearance,
   HeaderRightMobile,
   MobileButton,
   MobileDrawer,
@@ -42,6 +44,7 @@ import {
 export default function HeaderAcademia({ withSafeTop = true }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { preference, setThemePreference } = useThemeMode();
 
   const { user, userData, subscription, needsProOnboarding, logout } = useAuth();
 
@@ -179,14 +182,15 @@ export default function HeaderAcademia({ withSafeTop = true }) {
       <HeaderWrapper $withSafeTop={withSafeTop}>
         <HeaderInner>
           <Logo onClick={goHome}>
-            {isProSub ? "← Home/PRO" : "← Home/DEMO"}
+            {isProSub ? "← Inicio / PRO" : "← Inicio / DEMO"}
           </Logo>
 
-          <Nav>
+          <Nav aria-label="Módulos de Academia">
             {navItems.map((item) => (
               <NavItem
                 key={item.id}
-                active={isActive(item.path)}
+                $active={isActive(item.path)}
+                aria-current={isActive(item.path) ? "page" : undefined}
                 onClick={() => go(item.path)}
               >
                 {item.label}
@@ -194,18 +198,23 @@ export default function HeaderAcademia({ withSafeTop = true }) {
             ))}
           </Nav>
 
+          <HeaderAppearance>
+            <AcademyThemeSelector value={preference} onChange={setThemePreference} />
+          </HeaderAppearance>
+
 <HeaderRightDesktop>
   {user && (
     <DesktopMenuWrap ref={desktopMenuRef}>
       <DesktopUserButton
         type="button"
         aria-label="Abrir menú de usuario"
+        aria-expanded={openDesktopMenu}
         onClick={() => setOpenDesktopMenu((prev) => !prev)}
       >
         <DesktopUserImage src={iconoUsuario} alt="Usuario" />
       </DesktopUserButton>
 
-      <DesktopDropdown open={openDesktopMenu}>
+      <DesktopDropdown open={openDesktopMenu} aria-hidden={!openDesktopMenu}>
         <DesktopDropdownItem onClick={goAccount}>
           {accountLabel}
         </DesktopDropdownItem>
@@ -224,6 +233,7 @@ export default function HeaderAcademia({ withSafeTop = true }) {
             <MobileButton
               type="button"
               aria-label="Abrir menú"
+              aria-expanded={openDrawer}
               onClick={() => setOpenDrawer(true)}
             >
               <img src={iconoUsuario} alt="Usuario" />
@@ -234,9 +244,10 @@ export default function HeaderAcademia({ withSafeTop = true }) {
 
       <DrawerOverlay open={openDrawer} onClick={() => setOpenDrawer(false)} />
 
-      <MobileDrawer open={openDrawer} $withSafeTop={withSafeTop}>
+      <MobileDrawer open={openDrawer} $withSafeTop={withSafeTop} aria-hidden={!openDrawer}>
 <DrawerClose
   $withSafeTop={withSafeTop}
+  aria-label="Cerrar menú"
   onClick={() => setOpenDrawer(false)}
 >
   ✕
@@ -273,7 +284,8 @@ export default function HeaderAcademia({ withSafeTop = true }) {
       .map((item) => (
         <NavItem
           key={item.id}
-          active={isActive(item.path)}
+          $active={isActive(item.path)}
+          aria-current={isActive(item.path) ? "page" : undefined}
           onClick={() => go(item.path)}
         >
           {item.label}

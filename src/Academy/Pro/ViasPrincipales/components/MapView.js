@@ -3,29 +3,28 @@ import { getCategoryData } from "../utils/mapHelpers";
 
 const LeafletMapInner = lazy(() => import("./LeafletMapInner"));
 
-const MAP_HEIGHT = "420px";
 const DEFAULT_CENTER = [39.5696, 2.6502];
 const DEFAULT_ZOOM = 13;
 
 const shellStyle = {
   position: "relative",
   width: "100%",
-  minHeight: MAP_HEIGHT,
-  borderRadius: "16px",
+  height: "100%",
+  minHeight: 0,
+  borderRadius: 0,
   overflow: "hidden",
-  background:
-    "linear-gradient(180deg, rgba(10,21,40,0.94) 0%, rgba(6,18,36,0.98) 100%)",
-  border: "1px solid rgba(255,255,255,0.08)",
+  background: "var(--vias-surface-alt, #edf3fa)",
 };
 
 const placeholderStyle = {
-  height: MAP_HEIGHT,
+  height: "100%",
   width: "100%",
   display: "grid",
   placeItems: "center",
-  color: "#e5e7eb",
+  color: "var(--vias-text, #10233f)",
   textAlign: "center",
   padding: "24px",
+  boxSizing: "border-box",
 };
 
 const innerPlaceholderStyle = {
@@ -39,22 +38,23 @@ const innerPlaceholderStyle = {
 const titleStyle = {
   fontSize: "1.05rem",
   fontWeight: 700,
-  color: "#ffffff",
+  color: "var(--vias-text, #10233f)",
 };
 
 const textStyle = {
   fontSize: "0.95rem",
   lineHeight: 1.5,
-  color: "rgba(229,231,235,0.86)",
+  color: "var(--vias-muted, #52647d)",
 };
 
 const buttonStyle = {
   appearance: "none",
-  border: "1px solid rgba(16,163,127,0.35)",
-  background: "rgba(16,163,127,0.14)",
-  color: "#ffffff",
+  border: "1px solid var(--vias-primary, #2563eb)",
+  background: "var(--vias-primary, #2563eb)",
+  color: "var(--vias-primary-text, #ffffff)",
+  minHeight: "44px",
   padding: "10px 16px",
-  borderRadius: "999px",
+  borderRadius: "10px",
   fontSize: "0.95rem",
   fontWeight: 600,
   cursor: "pointer",
@@ -62,11 +62,11 @@ const buttonStyle = {
 };
 
 const loadingStyle = {
-  height: MAP_HEIGHT,
+  height: "100%",
   width: "100%",
   display: "grid",
   placeItems: "center",
-  color: "#ffffff",
+  color: "var(--vias-text, #10233f)",
   fontSize: "0.98rem",
 };
 
@@ -74,14 +74,14 @@ const spinnerStyle = {
   width: "18px",
   height: "18px",
   borderRadius: "50%",
-  border: "2px solid rgba(255,255,255,0.18)",
-  borderTopColor: "#10a37f",
+  border: "2px solid var(--vias-border, #dce5ef)",
+  borderTopColor: "var(--vias-primary, #2563eb)",
   animation: "mapSpin 0.9s linear infinite",
 };
 
 function LoadingState() {
   return (
-    <div style={loadingStyle}>
+    <div style={loadingStyle} role="status">
       <div
         style={{
           display: "flex",
@@ -89,7 +89,7 @@ function LoadingState() {
           gap: "10px",
         }}
       >
-        <div style={spinnerStyle} />
+        <div style={spinnerStyle} aria-hidden="true" />
         <span>Cargando mapa...</span>
       </div>
     </div>
@@ -114,11 +114,11 @@ function MapPlaceholder({ onActivate, autoReady }) {
           onClick={onActivate}
           onMouseEnter={(e) => {
             e.currentTarget.style.transform = "translateY(-1px)";
-            e.currentTarget.style.background = "rgba(16,163,127,0.2)";
+            e.currentTarget.style.background = "var(--vias-primary-hover, #1d4ed8)";
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.transform = "translateY(0)";
-            e.currentTarget.style.background = "rgba(16,163,127,0.14)";
+            e.currentTarget.style.background = "var(--vias-primary, #2563eb)";
           }}
         >
           Ver mapa

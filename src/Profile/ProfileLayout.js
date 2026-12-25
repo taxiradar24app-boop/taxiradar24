@@ -28,6 +28,7 @@ import {
   Button,
   PrimaryButton,
   StatusPill,
+  ActionFeedback,
 } from "./ProfileLayoutStyle";
 
 function toDateLabel(v) {
@@ -262,15 +263,9 @@ export default function ProfileLayout({ user = {} }) {
                   </RowHint>
 
                   {!!actionMessage && (
-                    <RowHint
-                      style={{
-                        marginTop: 10,
-                        color: actionError ? "#fca5a5" : "#9ef0d7",
-                        opacity: 1,
-                      }}
-                    >
+                    <ActionFeedback $error={actionError} role={actionError ? "alert" : "status"}>
                       {actionMessage}
-                    </RowHint>
+                    </ActionFeedback>
                   )}
                 </div>
                 <RowActions>

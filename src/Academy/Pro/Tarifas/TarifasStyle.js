@@ -1,80 +1,69 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
-/* ===================================================== */
-/* PAGE */
-/* ===================================================== */
+const color = (key) => ({ theme }) => theme.academyUI.colors[key];
+const card = css`
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background: ${color("surface")};
+  color: ${color("text")};
+  border: 1px solid ${color("border")};
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 28px);
+  box-shadow: ${({ theme }) => theme.academyUI.shadow.card};
+`;
 
 export const PageWrapper = styled.div`
+  --lesson-gutter: ${({ theme }) => theme.academyUI.layout.gutter};
+  --lesson-max: ${({ theme }) => theme.academyUI.layout.maxWidth};
+  box-sizing: border-box;
+  min-height: calc(100dvh - 76px);
   width: 100%;
-  min-height: 100vh;
-  background: ${({ theme }) => theme.colors?.background || "#0a1528"};
-  padding: ${({ theme }) => theme.spacing?.lg || "20px"};
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  @media (max-width: 768px) {
-    padding: 12px;
-  }
+  min-width: 0;
+  background: ${color("background")};
+  color: ${color("text")};
+  color-scheme: ${({ theme }) => theme.mode === "dark" ? "dark" : "light"};
+  padding: clamp(20px, 3vw, 36px) 0 42px;
+  line-height: 1.65;
 `;
 
 export const PageContainer = styled.div`
-  width: 100%;
-  max-width: 1120px;
+  width: min(calc(100% - var(--lesson-gutter) - var(--lesson-gutter)), calc(var(--lesson-max) - var(--lesson-gutter) - var(--lesson-gutter)));
+  min-width: 0;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 18px;
 `;
 
-/* ===================================================== */
-/* HERO / INTRO */
-/* ===================================================== */
-
 export const HeroCard = styled.section`
-  width: 100%;
-  padding: 24px 26px;
-  border-radius: 20px;
-  background: linear-gradient(
-    180deg,
-    rgba(7, 18, 38, 0.98) 0%,
-    rgba(8, 19, 37, 0.98) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
-
-  @media (max-width: 768px) {
-    padding: 18px 16px;
-    border-radius: 16px;
-  }
+  ${card}
+  padding: clamp(22px, 4vw, 36px);
 `;
 
 export const Eyebrow = styled.span`
   display: inline-flex;
   align-items: center;
-  padding: 7px 12px;
-  border-radius: 999px;
-  margin-bottom: 14px;
-  background: rgba(16, 163, 127, 0.12);
-  border: 1px solid rgba(16, 163, 127, 0.28);
-  color: ${({ theme }) => theme.colors?.greenLight || "#10a37f"};
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-bottom: 13px;
+  background: ${color("primarySoft")};
+  color: ${color("primarySoftText")};
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .05em;
   text-transform: uppercase;
+  line-height: 1.4;
 `;
 
 export const Title = styled.h1`
-  margin: 0 0 10px;
-  font-size: 2rem;
+  margin: 0 0 12px;
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: ${({ theme }) => theme.colors?.yellow || "#ffc83d"};
-
-  @media (max-width: 768px) {
-    font-size: 1.45rem;
-  }
+  letter-spacing: -.035em;
+  color: ${color("text")};
+  overflow-wrap: anywhere;
 `;
 
 export const IntroText = styled.p`
@@ -82,203 +71,165 @@ export const IntroText = styled.p`
   max-width: 920px;
   font-size: 1rem;
   line-height: 1.7;
-  color: #d4d7dd;
-
-  @media (max-width: 768px) {
-    font-size: 0.95rem;
-  }
+  color: ${color("textSecondary")};
 `;
 
 export const InfoGrid = styled.div`
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 16px;
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: 14px;
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
 `;
 
 export const TipBox = styled.div`
-  background: rgba(16, 163, 127, 0.12);
-  border: 1px solid rgba(16, 163, 127, 0.22);
-  border-left: 4px solid #10a37f;
-  padding: 18px 20px;
-  border-radius: 16px;
-  color: #e8fffa;
+  min-width: 0;
+  background: ${color("successSoft")};
+  border: 1px solid ${color("border")};
+  border-left: 4px solid ${color("success")};
+  padding: 17px 19px;
+  border-radius: 14px;
+  color: ${color("text")};
   line-height: 1.65;
+  strong { color: ${color("success")}; }
 `;
 
 export const MemoryBox = styled.div`
-  background: rgba(255, 200, 61, 0.08);
-  border: 1px solid rgba(255, 200, 61, 0.2);
-  border-left: 4px solid ${({ theme }) => theme.colors?.yellow || "#ffc83d"};
-  padding: 18px 20px;
-  border-radius: 16px;
-  color: #fff5d6;
+  min-width: 0;
+  background: ${color("warningSoft")};
+  border: 1px solid ${color("border")};
+  border-left: 4px solid ${color("warning")};
+  padding: 17px 19px;
+  border-radius: 14px;
+  color: ${color("text")};
   line-height: 1.65;
+  strong { color: ${color("warning")}; }
 `;
 
-/* ===================================================== */
-/* CONTENT SECTIONS */
-/* ===================================================== */
-
 export const SectionCard = styled.section`
-  width: 100%;
-  background: #081325;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  padding: 22px 22px 18px;
-  box-sizing: border-box;
-
-  @media (max-width: 768px) {
-    padding: 16px;
-    border-radius: 16px;
-  }
+  ${card}
 `;
 
 export const Subtitle = styled.h2`
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin: 0 0 14px;
-  color: ${({ theme }) => theme.colors?.yellow || "#ffc83d"};
-
-  @media (max-width: 768px) {
-    font-size: 1.06rem;
-  }
+  margin: 0 0 13px;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  color: ${color("text")};
+  overflow-wrap: anywhere;
 `;
 
 export const Paragraph = styled.p`
-  font-size: 1rem;
+  font-size: .98rem;
   line-height: 1.7;
   margin: 0 0 14px;
-  color: #d4d7dd;
+  color: ${color("textSecondary")};
 `;
 
 export const Divider = styled.hr`
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid ${color("border")};
   margin: 16px 0 0;
 `;
 
-/* ===================================================== */
-/* LISTS */
-/* ===================================================== */
-
 export const List = styled.ul`
-  padding-left: 18px;
+  padding-left: 20px;
   margin: 0;
 `;
 
 export const ListItem = styled.li`
-  font-size: 0.98rem;
+  font-size: .97rem;
   line-height: 1.68;
   margin-bottom: 10px;
-  color: #cfd3da;
-
-  strong {
-    color: #f4f6fb;
-    font-weight: 700;
-  }
+  color: ${color("textSecondary")};
+  overflow-wrap: anywhere;
+  &:last-child { margin-bottom: 0; }
+  strong { color: ${color("text")}; font-weight: 750; }
 `;
-
-/* ===================================================== */
-/* HIGHLIGHT TABLE-LIKE BOX */
-/* ===================================================== */
 
 export const SummaryBox = styled.div`
   display: grid;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
 `;
 
 export const SummaryRow = styled.div`
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
   gap: 14px;
   align-items: center;
   padding: 14px 16px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-
+  border-radius: 12px;
+  background: ${color("surfaceAlt")};
+  border: 1px solid ${color("border")};
   @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-    gap: 6px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 12px;
   }
 `;
 
 export const SummaryLabel = styled.span`
-  color: #e5e7eb;
-  font-size: 0.98rem;
+  color: ${color("text")};
+  font-size: .95rem;
   line-height: 1.5;
-  font-weight: 600;
+  font-weight: 650;
+  overflow-wrap: anywhere;
 `;
 
 export const SummaryValue = styled.span`
-  color: ${({ theme }) => theme.colors?.greenLight || "#10a37f"};
-  font-size: 0.98rem;
+  color: ${color("success")};
+  font-size: .95rem;
   line-height: 1.5;
-  font-weight: 700;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+  @media (max-width: 640px) { text-align: left; }
 `;
-
-/* ===================================================== */
-/* BUTTONS */
-/* ===================================================== */
 
 export const ButtonGroup = styled.div`
   display: flex;
-  gap: 14px;
-  margin-top: 4px;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  @media (max-width: 640px) { flex-direction: column; }
+`;
 
-  @media (max-width: 768px) {
-    flex-direction: column;
-  }
+const action = css`
+  font-family: inherit;
+  font-size: .95rem;
+  font-weight: 750;
+  line-height: 1.3;
+  min-height: 46px;
+  padding: 12px 19px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 3px; }
 `;
 
 export const CTAButton = styled.button`
-  background: linear-gradient(135deg, #10a37f, #22c55e);
-  color: #03251d;
-  padding: 14px 22px;
-  border-radius: 14px;
-  border: none;
-  font-size: 1rem;
-  font-weight: 800;
-  cursor: pointer;
-  transition: 0.22s ease;
-  box-shadow: 0 10px 24px rgba(16, 163, 127, 0.22);
-
-  &:hover {
-    filter: brightness(1.06);
-    transform: translateY(-1px);
-  }
+  ${action}
+  background: ${color("primary")};
+  color: ${color("primaryText")};
+  &:hover { background: ${color("primaryHover")}; }
 `;
 
 export const SecondaryButton = styled.button`
-  background: transparent;
-  color: ${({ theme }) => theme.colors?.yellow || "#ffc83d"};
-  padding: 14px 22px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 200, 61, 0.38);
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.22s ease;
-
-  &:hover {
-    background: rgba(255, 200, 61, 0.08);
-  }
+  ${action}
+  background: ${color("surface")};
+  color: ${color("text")};
+  border-color: ${color("border")};
+  &:hover { color: ${color("primarySoftText")}; border-color: ${color("focus")}; }
 `;
 
-/* ===================================================== */
-/* LINKS */
-/* ===================================================== */
-
 export const Link = styled.a`
-  color: ${({ theme }) => theme.colors?.yellow || "#ffc83d"};
+  color: ${color("primarySoftText")};
   text-decoration: underline;
-  font-weight: 600;
-
-  &:hover {
-    opacity: 0.86;
-  }
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  &:hover { color: ${color("text")}; }
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 3px; }
 `;

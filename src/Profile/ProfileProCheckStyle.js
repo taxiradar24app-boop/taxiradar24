@@ -1,430 +1,275 @@
-import styled, { keyframes } from "styled-components";
+import styled, { css } from "styled-components";
 
-const fadeUp = keyframes`
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+const color = (name) => ({ theme }) => theme.academyUI.colors[name];
+const doneColor = (yes, no) => ({ theme, $done }) => theme.academyUI.colors[$done ? yes : no];
+const card = css`
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid ${color("border")};
+  border-radius: 18px;
+  background: ${color("surface")};
+  box-shadow: ${({ theme }) => theme.academyUI.shadow.card};
 `;
 
-const pulseGlow = keyframes`
-  0% {
-    box-shadow: 0 0 0 rgba(16, 163, 127, 0);
-  }
-  50% {
-    box-shadow: 0 0 24px rgba(16, 163, 127, 0.18);
-  }
-  100% {
-    box-shadow: 0 0 0 rgba(16, 163, 127, 0);
-  }
-`;
-
-const shimmer = keyframes`
-  0% {
-    transform: translateX(-120%);
-  }
-  100% {
-    transform: translateX(220%);
-  }
-`;
-
-const Page = styled.div`
+export const Page = styled.div`
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   min-height: 100vh;
-  padding: clamp(24px, 4vw, 40px) 18px 56px;
   display: flex;
   justify-content: center;
-  background:
-    radial-gradient(circle at top, rgba(16, 163, 127, 0.10), transparent 28%),
-    linear-gradient(180deg, #061226 0%, #07152b 100%);
-  color: #ffffff;
+  padding: clamp(24px, 4vw, 40px) ${({ theme }) => theme.academyUI.layout.gutter} 56px;
+  color: ${color("text")};
+  background: ${color("background")};
+  color-scheme: ${({ theme }) => theme.mode === "dark" ? "dark" : "light"};
+  overflow-wrap: anywhere;
 `;
-
-const Wrapper = styled.div`
+export const Wrapper = styled.div`
   width: 100%;
-  max-width: 760px;
-  animation: ${fadeUp} 0.45s ease;
+  min-width: 0;
+  max-width: 1040px;
 `;
-
-const HeroCard = styled.section`
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(12, 19, 35, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 28px;
-  padding: clamp(24px, 4vw, 34px);
-  box-shadow:
-    0 18px 45px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at top right, rgba(16, 163, 127, 0.12), transparent 28%),
-      radial-gradient(circle at left center, rgba(255, 200, 61, 0.08), transparent 24%);
-    pointer-events: none;
-  }
+export const HeroCard = styled.section`
+  ${card}
+  padding: clamp(20px, 3.5vw, 32px);
 `;
-
-const TopBadge = styled.div`
+export const TopBadge = styled.div`
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: rgba(16, 163, 127, 0.14);
-  border: 1px solid rgba(16, 163, 127, 0.22);
-  color: #b8f3e0;
-  font-size: ${({ theme }) => theme.fontSizes.xs};
-  font-weight: ${({ theme }) => theme.fontWeights.medium};
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: ${color("primarySoft")};
+  color: ${color("primarySoftText")};
+  font-size: .8rem;
+  font-weight: 750;
 `;
-
-const HeroTitle = styled.h1`
-  margin: 18px 0 10px;
-  font-size: clamp(2rem, 4vw, ${({ theme }) => theme.fontSizes.hero});
-  font-weight: ${({ theme }) => theme.fontWeights.heavy};
-  line-height: 1.04;
-  letter-spacing: ${({ theme }) => theme.letterSpacings.tighter};
+export const HeroTitle = styled.h1`
+  margin: 14px 0 8px;
+  color: ${color("text")};
+  font-size: clamp(1.8rem, 3.8vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.16;
 `;
-
-const HeroSubtitle = styled.p`
-  max-width: 62ch;
+export const HeroSubtitle = styled.p`
+  max-width: 68ch;
   margin: 0;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  font-weight: ${({ theme }) => theme.fontWeights.regular};
-  line-height: ${({ theme }) => theme.lineHeights.body};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
+  color: ${color("textSecondary")};
+  font-size: 1rem;
+  line-height: 1.6;
 `;
-
-const ProgressBlock = styled.div`
-  margin-top: 24px;
+export const ProgressBlock = styled.div`
+  margin-top: 22px;
 `;
-
-const ProgressHeader = styled.div`
+export const ProgressHeader = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 10px;
-
-  @media (max-width: 640px) {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 `;
-
-const ProgressLabel = styled.div`
-  color: rgba(255, 255, 255, 0.92);
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  font-weight: ${({ theme }) => theme.fontWeights.semibold};
-  line-height: 1.2;
-  letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
+export const ProgressLabel = styled.div`
+  color: ${color("text")};
+  font-size: .95rem;
+  font-weight: 700;
 `;
-
-const ProgressMeta = styled.div`
-  color: rgba(255, 255, 255, 0.7);
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  line-height: 1.35;
+export const ProgressMeta = styled.div`
+  color: ${color("textSecondary")};
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
 `;
-
-const ProgressTrack = styled.div`
-  position: relative;
+export const ProgressTrack = styled.div`
   width: 100%;
-  height: 14px;
+  height: 10px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: ${color("surfaceAlt")};
 `;
-
-const ProgressFill = styled.div`
-  position: relative;
+export const ProgressFill = styled.div`
   height: 100%;
   width: ${({ $value = 0 }) => `${$value}%`};
   border-radius: inherit;
-  background: linear-gradient(90deg, #10a37f 0%, #34d399 55%, #84cc16 100%);
-  transition: width 0.45s ease;
-
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 38%;
-    height: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(255, 255, 255, 0.18) 50%,
-      transparent 100%
-    );
-    animation: ${shimmer} 2.2s linear infinite;
-  }
+  background: ${color("primary")};
+  transition: width .3s ease;
+  @media (prefers-reduced-motion: reduce) { transition: none; }
 `;
-
-const MainGrid = styled.div`
+export const MainGrid = styled.div`
   display: grid;
-  grid-template-columns: 1.45fr 0.95fr;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, .9fr);
+  gap: 18px;
   margin-top: 20px;
-
-  @media (max-width: 880px) {
-    grid-template-columns: 1fr;
-  }
+  align-items: start;
+  @media (max-width: 820px) { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 `;
-
-const Panel = styled.section`
-  background: rgba(15, 23, 42, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 24px;
-  padding: clamp(20px, 3vw, 26px);
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
+export const Panel = styled.section`
+  ${card}
+  padding: clamp(16px, 3vw, 24px);
 `;
-
-const SectionTitle = styled.h2`
+export const SectionTitle = styled.h2`
+  color: ${color("text")};
   margin: 0 0 8px;
-  font-size: ${({ theme }) => theme.fontSizes.xl};
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
-  line-height: ${({ theme }) => theme.lineHeights.heading};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.tight};
+  font-size: clamp(1.18rem, 2.1vw, 1.45rem);
+  font-weight: 750;
+  line-height: 1.27;
+  letter-spacing: -.02em;
 `;
-
-const SectionText = styled.p`
-  margin: 0 0 20px;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  font-weight: ${({ theme }) => theme.fontWeights.regular};
-  line-height: ${({ theme }) => theme.lineHeights.body};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
+export const SectionText = styled.p`
+  margin: 0 0 16px;
+  color: ${color("textSecondary")};
+  font-size: .94rem;
+  line-height: 1.55;
 `;
-
-const StepsList = styled.div`
+export const StepsList = styled.div`
   display: grid;
-  gap: 14px;
+  gap: 10px;
 `;
-
-const StepCard = styled.div`
+export const StepCard = styled.div`
   display: flex;
-  gap: 14px;
   align-items: flex-start;
-  padding: 16px;
-  border-radius: 18px;
-  background: ${({ $done }) =>
-    $done
-      ? "linear-gradient(180deg, rgba(16, 163, 127, 0.12) 0%, rgba(16, 163, 127, 0.08) 100%)"
-      : "rgba(255, 255, 255, 0.04)"};
-  border: 1px solid
-    ${({ $done }) =>
-      $done ? "rgba(16, 163, 127, 0.22)" : "rgba(255, 255, 255, 0.05)"};
-  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-
-  &:hover {
-    transform: translateY(-1px);
-    border-color: ${({ $done }) =>
-      $done ? "rgba(16, 163, 127, 0.30)" : "rgba(255, 255, 255, 0.10)"};
-  }
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(12px, 2vw, 16px);
+  border-radius: 12px;
+  background: ${doneColor("successSoft", "surfaceAlt")};
+  border: 1px solid ${color("border")};
 `;
-
-const StepIcon = styled.div`
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  border-radius: 999px;
+export const StepIcon = styled.div`
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
-  background: ${({ $done }) =>
-    $done ? "rgba(16, 163, 127, 0.18)" : "rgba(255, 255, 255, 0.06)"};
-  color: ${({ $done }) => ($done ? "#9ef0d7" : "rgba(255,255,255,0.72)")};
-  font-size: 1rem;
+  background: ${doneColor("surface", "primarySoft")};
+  color: ${doneColor("success", "primarySoftText")};
+  border-radius: 10px;
+  font-size: .92rem;
   font-weight: 800;
 `;
-
-const StepContent = styled.div`
+export const StepContent = styled.div`
   flex: 1;
   min-width: 0;
 `;
-
-const StepTitle = styled.div`
+export const StepTitle = styled.div`
   margin-bottom: 4px;
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  font-weight: ${({ theme }) => theme.fontWeights.semibold};
-  line-height: ${({ theme }) => theme.lineHeights.title};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.tight};
+  color: ${color("text")};
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.35;
 `;
-
-const StepDescription = styled.div`
-  color: rgba(255, 255, 255, 0.76);
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  line-height: ${({ theme }) => theme.lineHeights.body};
+export const StepDescription = styled.div`
+  color: ${color("textSecondary")};
+  font-size: .88rem;
+  line-height: 1.55;
 `;
-
-const StepStatus = styled.div`
+export const StepStatus = styled.div`
   margin-top: 8px;
-  color: ${({ $done }) => ($done ? "#8ff0cf" : "#fbbf24")};
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  font-weight: ${({ theme }) => theme.fontWeights.medium};
+  color: ${doneColor("success", "warning")};
+  font-size: .82rem;
+  font-weight: 700;
 `;
-
-const ActionGroup = styled.div`
+export const ActionGroup = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: flex-start;
+  gap: 8px;
   margin-top: 12px;
+  min-width: 0;
+  & > * { max-width: 100%; }
 `;
-
-const Button = styled.button`
-  min-height: 46px;
-  padding: 0.9rem 1.2rem;
-  border-radius: 999px;
-  border: none;
+export const Button = styled.button`
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid ${color("border")};
   cursor: pointer;
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  font-weight: ${({ theme }) => theme.fontWeights.semibold};
-  line-height: 1.2;
-  letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
-  transition: transform 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
-
-  &:hover:not(:disabled) {
-    transform: translateY(-1px);
-    filter: brightness(1.04);
-  }
-
-  &:disabled {
-    opacity: 0.62;
-    cursor: not-allowed;
-  }
+  color: ${color("text")};
+  background: ${color("surface")};
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  &:not(:disabled):hover { border-color: ${color("primary")}; background: ${color("primarySoft")}; color: ${color("primarySoftText")}; }
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 3px; }
+  &:disabled { color: ${color("textMuted")}; background: ${color("surfaceAlt")}; cursor: not-allowed; }
 `;
-
-const PrimaryButton = styled(Button)`
-  background: linear-gradient(135deg, #10a37f 0%, #34d399 100%);
-  color: #05261f;
-  box-shadow:
-    0 0 14px rgba(34, 197, 94, 0.16),
-    0 10px 22px rgba(16, 163, 127, 0.24);
+export const PrimaryButton = styled(Button)`
+  background: ${color("primary")};
+  color: ${color("primaryText")};
+  border-color: ${color("primary")};
+  &:not(:disabled):hover { background: ${color("primaryHover")}; color: ${color("primaryText")}; border-color: ${color("primaryHover")}; }
 `;
-
-const SecondaryButton = styled(Button)`
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-`;
-
-const GhostNote = styled.div`
+export const SecondaryButton = styled(Button)``;
+export const GhostNote = styled.div`
   margin-top: 12px;
-  color: ${({ $error }) => ($error ? "#fca5a5" : "rgba(255,255,255,0.72)")};
-  font-size: ${({ theme }) => theme.fontSizes.sm};
+  padding: 10px;
+  border-radius: 8px;
+  background: ${({ theme, $error }) => theme.academyUI.colors[$error ? "dangerSoft" : "surface"]};
+  color: ${({ theme, $error }) => theme.academyUI.colors[$error ? "danger" : "textSecondary"]};
+  font-size: .86rem;
   line-height: 1.5;
 `;
-
-const SideCard = styled.div`
-  padding: 18px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+export const SideCard = styled.div`
+  padding: 14px;
+  border-radius: 10px;
+  background: ${color("surfaceAlt")};
+  border: 1px solid ${color("border")};
 `;
-
-const SideCardTitle = styled.h3`
-  margin: 0 0 8px;
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  font-weight: ${({ theme }) => theme.fontWeights.semibold};
-  line-height: ${({ theme }) => theme.lineHeights.title};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.tight};
+export const SideCardTitle = styled.h3`
+  color: ${color("text")};
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
 `;
-
-const SideCardText = styled.p`
+export const SideCardText = styled.p`
+  color: ${color("textSecondary")};
   margin: 0;
-  color: rgba(255, 255, 255, 0.76);
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  line-height: ${({ theme }) => theme.lineHeights.body};
+  font-size: .9rem;
+  line-height: 1.55;
 `;
-
-const ReadyPanel = styled(Panel)`
-  animation: ${pulseGlow} 2.4s ease-in-out infinite;
+export const ReadyPanel = styled(Panel)`
+  border-color: ${color("success")};
 `;
-
-const ReadyBadge = styled.div`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: rgba(16, 163, 127, 0.14);
-  border: 1px solid rgba(16, 163, 127, 0.22);
-  color: #b8f3e0;
-  font-size: ${({ theme }) => theme.fontSizes.xs};
-  font-weight: ${({ theme }) => theme.fontWeights.medium};
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+export const ReadyBadge = styled(TopBadge)`
+  background: ${color("successSoft")};
+  color: ${color("success")};
 `;
-
-const ReadyTitle = styled.h2`
-  margin: 16px 0 10px;
-  font-size: ${({ theme }) => theme.fontSizes.xl};
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
-  line-height: ${({ theme }) => theme.lineHeights.heading};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.tight};
+export const ReadyTitle = styled(SectionTitle)`
+  margin: 14px 0 8px;
 `;
-
-const ReadyText = styled.p`
-  margin: 0 0 18px;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  line-height: ${({ theme }) => theme.lineHeights.body};
+export const ReadyText = styled(SectionText)`
+  margin-bottom: 16px;
 `;
-
-const EnterButton = styled(PrimaryButton)`
+export const EnterButton = styled(PrimaryButton)`
   width: 100%;
-  min-height: 54px;
+  min-height: 48px;
 `;
-
-const Countdown = styled.div`
+export const Countdown = styled.div`
+  color: ${color("textSecondary")};
   margin-top: 12px;
-  color: rgba(255, 255, 255, 0.68);
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  line-height: 1.45;
+  font-size: .84rem;
+  line-height: 1.5;
 `;
-
-const LoadingWrap = styled.div`
-  width: 100%;
-  min-height: 100vh;
+export const LoadingWrap = styled(Page)`
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(circle at top, rgba(16, 163, 127, 0.10), transparent 28%),
-    linear-gradient(180deg, #061226 0%, #07152b 100%);
-  color: #fff;
 `;
-
-const LoadingCard = styled.div`
-  width: min(92vw, 520px);
-  padding: 28px;
-  border-radius: 24px;
-  background: rgba(15, 23, 42, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+export const LoadingCard = styled.div`
+  ${card}
+  width: min(100%, 520px);
+  padding: 24px;
   text-align: center;
 `;
-
-const LoadingTitle = styled.div`
-  font-size: ${({ theme }) => theme.fontSizes.xl};
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
-  line-height: ${({ theme }) => theme.lineHeights.heading};
+export const LoadingTitle = styled.div`
+  color: ${color("text")};
+  font-size: 1.3rem;
+  font-weight: 750;
 `;
-
-const LoadingText = styled.div`
-  margin-top: 10px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  line-height: ${({ theme }) => theme.lineHeights.body};
+export const LoadingText = styled.div`
+  color: ${color("textSecondary")};
+  margin-top: 8px;
+  font-size: .94rem;
+  line-height: 1.55;
 `;

@@ -175,11 +175,112 @@ const sharedEffects = {
 };
 
 /* =====================================================
+ACADEMIA — SISTEMA VISUAL 03.03.01
+Tokens aislados: no modifican colors, pro, tools ni los estilos heredados.
+===================================================== */
+const academyUIShared = {
+  radius: { sm: "8px", md: "12px", lg: "18px", xl: "24px" },
+  layout: {
+    maxWidth: "1260px",
+    gutter: "clamp(16px, 3vw, 36px)",
+    headerHeight: "76px",
+  },
+  typography: {
+    heading: "clamp(2.5rem, 5.3vw, 4.8rem)",
+    section: "clamp(1.65rem, 3vw, 2.15rem)",
+    body: "1rem",
+  },
+};
+
+export const academyUILight = {
+  ...academyUIShared,
+  colors: {
+    background: "#f5f5f5",
+    surface: "#ffffff",
+    surfaceAlt: "#ededed",
+    text: "#111111",
+    textReading: "#171717",
+    textSecondary: "#303030",
+    textMuted: "#454545",
+    border: "#d7d7d7",
+    primary: "#2563eb",
+    primaryHover: "#1d4ed8",
+    primaryText: "#ffffff",
+    primarySoft: "#e9f1ff",
+    primarySoftText: "#1d4ed8",
+    success: "#15733e",
+    successSoft: "#e4f6ed",
+    warning: "#95600a",
+    warningSoft: "#fff0d4",
+    danger: "#b91c1c",
+    dangerSoft: "#fee2e2",
+    focus: "#2563eb",
+    heroBg: "#222222",
+    heroText: "#ffffff",
+    heroMuted: "#e5e5e5",
+    module: {
+      blue: { bg: "#e5eeff", fg: "#1d4ed8" },
+      violet: { bg: "#f0e9ff", fg: "#6940ba" },
+      cyan: { bg: "#ddf6f9", fg: "#10657a" },
+      green: { bg: "#dcf4e8", fg: "#167043" },
+      amber: { bg: "#fff0d4", fg: "#95600a" },
+      slate: { bg: "#e9e9e9", fg: "#484848" },
+    },
+  },
+  shadow: {
+    card: "0 6px 24px rgba(0, 0, 0, 0.06)",
+    elevated: "0 16px 42px rgba(0, 0, 0, 0.12)",
+  },
+};
+
+export const academyUIDark = {
+  ...academyUIShared,
+  colors: {
+    background: "#0b0b0b",
+    surface: "#191919",
+    surfaceAlt: "#262626",
+    text: "#ffffff",
+    textReading: "#f2f2f2",
+    textSecondary: "#e5e5e5",
+    textMuted: "#c7c7c7",
+    border: "#383838",
+    primary: "#e5e5e5",
+    primaryHover: "#ffffff",
+    primaryText: "#171717",
+    primarySoft: "#303030",
+    primarySoftText: "#ededed",
+    success: "#72d8a2",
+    successSoft: "#163c32",
+    warning: "#ffd082",
+    warningSoft: "#4a3927",
+    danger: "#fca5a5",
+    dangerSoft: "#502a35",
+    focus: "#e5e5e5",
+    heroBg: "#222222",
+    heroText: "#ffffff",
+    heroMuted: "#e5e5e5",
+    module: {
+      blue: { bg: "#303030", fg: "#ededed" },
+      violet: { bg: "#382f55", fg: "#b6a0f7" },
+      cyan: { bg: "#1c4451", fg: "#71d8df" },
+      green: { bg: "#1a493b", fg: "#72d8a2" },
+      amber: { bg: "#4a3927", fg: "#ffd082" },
+      slate: { bg: "#2e2e2e", fg: "#cccccc" },
+    },
+  },
+  shadow: {
+    card: "0 6px 24px rgba(0, 0, 0, 0.15)",
+    elevated: "0 16px 42px rgba(0, 0, 0, 0.32)",
+  },
+};
+
+/* =====================================================
 ☀️ LIGHT THEME
 ===================================================== */
 
 export const lightTheme = {
   mode: "light",
+  academyUI: academyUILight,
   colors: { ...baseColors },
 
   background: "#f5f7fb",
@@ -240,6 +341,7 @@ export const lightTheme = {
 
 export const darkTheme = {
   mode: "dark",
+  academyUI: academyUIDark,
   colors: { ...baseColors },
 
   background: "#0b1220",

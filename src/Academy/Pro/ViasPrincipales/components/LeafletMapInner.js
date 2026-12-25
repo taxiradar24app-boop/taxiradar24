@@ -9,7 +9,7 @@ import {
   useMap,
 } from "react-leaflet";
 
-const MAP_HEIGHT = "420px";
+const MAP_HEIGHT = "100%";
 
 const defaultIcon = new L.Icon({
   iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",

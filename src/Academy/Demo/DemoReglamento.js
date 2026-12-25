@@ -3,7 +3,6 @@
 // ======================================================================
 
 import React from "react";
-import { ThemeProvider } from "styled-components";
 import { useNavigate, Outlet, useParams } from "react-router-dom";
 import themes from "@/Styles/themes";
 
@@ -44,7 +43,7 @@ export default function DemoReglamento() {
   const modules = Object.values(articulosIndex).sort((a, b) => a.order - b.order);
 
   return (
-    <ThemeProvider theme={themes.dark}>
+    <>
       {id ? (
         <Outlet />
       ) : (
@@ -173,6 +172,6 @@ export default function DemoReglamento() {
           </GridLayout>
         </Page>
       )}
-    </ThemeProvider>
+    </>
   );
 }

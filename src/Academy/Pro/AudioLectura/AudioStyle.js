@@ -1,294 +1,286 @@
-import styled, { css } from "styled-components";
+// Academia TaxiRadar24 · 03.03.09 — Audioteca compartida DEMO / PRO
+// Los controles nativos, sus fuentes y lógica permanecen en los componentes.
+import styled from "styled-components";
 
-/* ================= PAGE ================= */
+const color = (key) => ({ theme }) => theme.academyUI.colors[key];
+const layout = (key) => ({ theme }) => theme.academyUI.layout[key];
 
 export const PageWrapper = styled.div`
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   min-height: 100vh;
-  background: ${({ theme }) => theme.colors?.background || "#0a1528"};
-  padding: ${({ theme }) => theme.spacing?.lg || "24px"};
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  background: ${color("background")};
+  color: ${color("text")};
+  padding: clamp(24px, 4vw, 48px) ${layout("gutter")} 64px;
 `;
 
 export const PageContainer = styled.div`
+  box-sizing: border-box;
   width: 100%;
-  max-width: 1350px;
+  min-width: 0;
+  max-width: ${layout("maxWidth")};
   margin: 0 auto;
-  padding: 24px 40px;
-  color: #f1f5f9;
-  background: #081325;
-
-  @media (max-width: 950px) {
-    padding: 20px 16px;
-  }
 `;
 
 export const PageTitle = styled.h1`
-  font-family:
-    "Inter",
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-size: clamp(2rem, 3.2vw, 2.8rem);
-  line-height: 1.04;
-  font-weight: ${({ theme }) => theme.fontWeights?.heavy || 800};
-  letter-spacing: ${({ theme }) => theme.letterSpacings?.tighter || "-0.03em"};
-  color: #ffc83d;
-  margin: 0 0 18px;
+  color: ${color("text")};
+  font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
 `;
 
 export const IntroText = styled.p`
-  font-family:
-    "Inter",
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-size: ${({ theme }) => theme.fontSizes?.lg || "1.125rem"};
-  font-weight: ${({ theme }) => theme.fontWeights?.regular || 400};
-  line-height: ${({ theme }) => theme.lineHeights?.body || 1.65};
-  letter-spacing: ${({ theme }) => theme.letterSpacings?.normal || "-0.01em"};
-  color: #cbd5e1;
-  margin: 0 0 2rem;
-  max-width: 860px;
+  max-width: 82ch;
+  margin: 0 0 clamp(22px, 3vw, 32px);
+  color: ${color("textSecondary")};
+  font-size: 1rem;
+  line-height: 1.65;
 `;
 
-/* ================= RATE ================= */
-
 export const RateBar = styled.div`
+  box-sizing: border-box;
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
   flex-wrap: wrap;
-  margin-bottom: 1.6rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 24px;
+  padding: 8px 10px;
+  border: 1px solid ${color("border")};
+  border-radius: 12px;
+  background: ${color("surface")};
 `;
 
 export const RateLabel = styled.span`
-  color: #cbd5e1;
-  font-weight: 600;
+  color: ${color("textSecondary")};
+  font-weight: 650;
+  font-size: .9rem;
+  margin: 0 4px;
 `;
 
 export const RateButton = styled.button`
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  padding: 8px 12px;
-  border-radius: 10px;
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 52px;
+  border: 1px solid ${({ theme, active }) => theme.academyUI.colors[active ? "primary" : "border"]};
+  background: ${({ theme, active }) => theme.academyUI.colors[active ? "primarySoft" : "surface"]};
+  color: ${({ theme, active }) => theme.academyUI.colors[active ? "primarySoftText" : "textSecondary"]};
+  padding: 8px 13px;
+  border-radius: 9px;
   cursor: pointer;
-  font-weight: 650;
-  transition: 0.2s ease;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 750;
 
-  ${({ active }) =>
-    active &&
-    css`
-      background: rgba(255, 200, 61, 0.18);
-      border-color: rgba(255, 200, 61, 0.38);
-      color: #ffc83d;
-    `}
-
-  &:hover {
-    transform: translateY(-1px);
-  }
+  &:hover { border-color: ${color("primary")}; }
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 3px; }
 `;
-
-/* ================= GRID ================= */
 
 export const AudioGrid = styled.div`
+  width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
   align-items: stretch;
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 `;
 
-/* ================= CARD ================= */
-
 export const AudioCard = styled.div`
+  box-sizing: border-box;
   position: relative;
-  background: linear-gradient(180deg, #0f1b2d, #0a1528);
-  padding: 1.8rem;
-  border-radius: 20px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  min-width: 0;
+  min-height: 190px;
+  background: ${({ theme, locked }) => theme.academyUI.colors[locked ? "surfaceAlt" : "surface"]};
+  color: ${color("text")};
+  border: 1px solid ${color("border")};
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: 16px;
+  box-shadow: ${({ theme, locked }) => locked ? "none" : theme.academyUI.shadow.card};
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-  opacity: ${({ locked }) => (locked ? 0.58 : 1)};
-  pointer-events: ${({ locked }) => (locked ? "none" : "auto")};
-  min-height: 230px;
+  gap: 12px;
+  /* Se conserva la restricción de interacción de las tarjetas bloqueadas. */
+  pointer-events: ${({ locked }) => locked ? "none" : "auto"};
+  transition: border-color .16s ease, box-shadow .16s ease;
 
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  &:focus-within {
+    border-color: ${color("focus")};
   }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
 `;
 
 export const AudioTitle = styled.h3`
-  font-family:
-    "Inter",
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-size: ${({ theme }) => theme.fontSizes?.lg || "1.125rem"};
-  font-weight: ${({ theme }) => theme.fontWeights?.semibold || 700};
-  line-height: 1.35;
-  letter-spacing: ${({ theme }) => theme.letterSpacings?.tight || "-0.02em"};
-  color: #ffc83d;
-  margin: 0 0 0.65rem;
+  color: ${color("text")};
+  margin: 0;
+  font-size: clamp(1.05rem, 1.55vw, 1.2rem);
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
 `;
 
 export const AudioDescription = styled.p`
-  font-family:
-    "Inter",
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-size: ${({ theme }) => theme.fontSizes?.md || "1rem"};
-  line-height: ${({ theme }) => theme.lineHeights?.body || 1.6};
-  color: #cbd5e1;
-  margin: 0 0 1rem;
+  color: ${color("textSecondary")};
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.65;
   flex-grow: 1;
+  overflow-wrap: anywhere;
 `;
 
 export const AudioMeta = styled.p`
-  font-size: 0.92rem;
+  color: ${color("textMuted")};
+  margin: 0;
+  font-size: .875rem;
   line-height: 1.5;
-  color: #9fb0c7;
-  margin: 0 0 0.85rem;
+  strong { color: ${color("primarySoftText")}; font-weight: 800; }
+  span { overflow-wrap: anywhere; }
+`;
 
-  strong {
-    color: #ffc83d;
+// Indicador visual del porcentaje ya calculado y guardado por AudioScreen.
+export const AudioProgress = styled.progress`
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 7px;
+  border: 0;
+  border-radius: 999px;
+  margin: 0 0 2px;
+  background: ${color("surfaceAlt")};
+  overflow: hidden;
+  color: ${color("primary")};
+  accent-color: ${color("primary")};
+
+  &::-webkit-progress-bar {
+    background: ${color("surfaceAlt")};
+    border-radius: 999px;
+  }
+  &::-webkit-progress-value {
+    background: ${color("primary")};
+    border-radius: 999px;
+  }
+  &::-moz-progress-bar {
+    background: ${color("primary")};
+    border-radius: 999px;
   }
 `;
 
 export const AudioPlayer = styled.audio`
+  box-sizing: border-box;
+  display: block;
   width: 100%;
-  margin-top: 0.25rem;
-  border-radius: 12px;
-  outline: none;
+  max-width: 100%;
+  min-width: 0;
+  height: 54px;
+  border-radius: 999px;
+  margin-top: 2px;
+  color-scheme: ${({ theme }) => theme.mode === "dark" ? "dark" : "light"};
 
-  &::-webkit-media-controls-panel {
-    background-color: #e7e7e7;
-  }
-
-  &::-webkit-media-controls-play-button,
-  &::-webkit-media-controls-volume-slider,
-  &::-webkit-media-controls-timeline {
-    filter: contrast(1.08);
-  }
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 3px; }
 `;
-
-/* ================= LOCK ================= */
 
 export const LockedOverlay = styled.div`
   position: absolute;
   inset: 0;
-  border-radius: 20px;
+  border-radius: inherit;
 `;
 
 export const LockedBadge = styled.div`
-  position: absolute;
-  bottom: 18px;
-  right: 18px;
-  background: rgba(16, 163, 127, 0.15);
-  border: 1px solid rgba(16, 163, 127, 0.4);
-  color: #7ef0c8;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: ${({ theme }) => theme.fontSizes?.xs || "0.8125rem"};
-  font-weight: ${({ theme }) => theme.fontWeights?.medium || 600};
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  position: relative;
+  align-self: flex-start;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-top: auto;
+  padding: 7px 12px;
+  border: 1px solid ${color("border")};
+  border-radius: 8px;
+  background: ${color("surface")};
+  color: ${color("textSecondary")};
+  font-size: .8rem;
+  font-weight: 750;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 `;
 
-/* ================= STATUS ================= */
-
 export const StatusText = styled.p`
-  font-size: 0.85rem;
-  line-height: 1.45;
-  margin: 0 0 10px;
-  color: ${({ error }) => (error ? "#ff6b6b" : "#cbd5e1")};
+  box-sizing: border-box;
+  color: ${({ theme, error }) => theme.academyUI.colors[error ? "danger" : "textSecondary"]};
+  background: ${({ theme, error }) => theme.academyUI.colors[error ? "dangerSoft" : "surfaceAlt"]};
+  border: 1px solid ${color("border")};
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: .875rem;
+  line-height: 1.5;
+  margin: 0;
+  overflow-wrap: anywhere;
 `;
 
 export const ManualLoadButton = styled.button`
-  margin-top: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  padding: 8px 10px;
-  border-radius: 10px;
+  box-sizing: border-box;
+  min-height: 44px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid ${color("border")};
+  background: ${color("primarySoft")};
+  color: ${color("primarySoftText")};
+  padding: 9px 15px;
+  border-radius: 9px;
   cursor: pointer;
-  font-weight: 650;
-  transition: 0.2s ease;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 750;
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.1);
-  }
+  &:hover { border-color: ${color("primary")}; }
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 3px; }
+  @media (max-width: 420px) { width: 100%; }
 `;
 
-/* ================= CTA ================= */
-
 export const CTABox = styled.div`
-  margin-top: 48px;
-  padding: 28px;
-  border-radius: 18px;
-  background: rgba(16, 163, 127, 0.08);
-  border: 1px solid rgba(16, 163, 127, 0.35);
-  text-align: center;
+  box-sizing: border-box;
+  margin: 32px 0 0;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid ${color("border")};
+  border-radius: 16px;
+  background: ${color("surfaceAlt")};
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
 `;
 
 export const CTAText = styled.p`
-  font-family:
-    "Inter",
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-size: ${({ theme }) => theme.fontSizes?.md || "1rem"};
-  font-weight: ${({ theme }) => theme.fontWeights?.regular || 400};
-  line-height: ${({ theme }) => theme.lineHeights?.body || 1.65};
-  letter-spacing: ${({ theme }) => theme.letterSpacings?.normal || "-0.01em"};
-  color: #d1fae5;
-  margin: 0 0 18px;
-
-  strong {
-    font-weight: ${({ theme }) => theme.fontWeights?.bold || 700};
-  }
+  flex: 1 1 20rem;
+  margin: 0;
+  color: ${color("textSecondary")};
+  font-size: 1rem;
+  line-height: 1.65;
+  strong { color: ${color("text")}; font-weight: 750; }
 `;
 
 export const CTAButton = styled.button`
-  background: #10a37f;
-  color: #022c22;
-  border: none;
-  padding: 12px 22px;
-  border-radius: 999px;
-  font-family:
-    "Inter",
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-size: ${({ theme }) => theme.fontSizes?.md || "1rem"};
-  font-weight: ${({ theme }) => theme.fontWeights?.semibold || 600};
-  line-height: 1.2;
-  letter-spacing: ${({ theme }) => theme.letterSpacings?.normal || "-0.01em"};
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  background: ${color("primary")};
+  color: ${color("primaryText")};
+  border: 1px solid ${color("primary")};
+  padding: 12px 18px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: 0.2s ease;
-
-  &:hover {
-    background: #12c29a;
-  }
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 750;
+  &:hover { background: ${color("primaryHover")}; }
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 3px; }
+  @media (max-width: 600px) { width: 100%; }
 `;

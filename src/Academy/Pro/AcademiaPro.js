@@ -8,34 +8,14 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 
 import {
-  PageWrapper,
-  InnerWrapper,
-  TopBar,
-  TopBarLeft,
-  Badge,
-  TopRight,
-  GreetingSection,
-  GreetingText,
-  GreetingTitle,
-  Highlight,
-  StatsRow,
-  ModulesSection,
-  SectionHeader,
-  SectionTitle,
-  SectionSubtitle,
-  ModulesGrid,
-  ModuleCard,
-  ModuleBadge,
-  ModuleTitle,
-  ModuleDescription,
-  ModuleFooter,
-  ModuleCTA,
-  ProgressSection,
-  ProgressHeader,
-  ProgressText,
-  ProgressBarTrack,
-  ProgressBarFill,
-} from "./AcademiaProStyle";
+  Content, Eyebrow, SectionTitle, SectionDescription,
+  ModuleIcon, ModuleName, ModuleDescription, ModuleType,
+} from "../../Styles/academyLandingStyles";
+import {
+  Dashboard, Welcome, WelcomeTitle, ProgressCard,
+  ProgressLine, ProgressValue, Track, Fill,
+  DashboardGrid, ModuleButton,
+} from "./AcademiaProDashboardStyle";
 
 // =====================================================
 // 📦 MÓDULOS ACADEMIA
@@ -156,6 +136,15 @@ function computeOverall(progress) {
 // 🎓 UI PRINCIPAL
 // ======================================================================
 
+const MODULE_APPEARANCE = {
+  reglamento: ["§", "blue"],
+  audios: ["♫", "green"],
+  simulador: ["✓", "violet"],
+  callejero: ["⌖", "cyan"],
+  "vias-principales": ["↔", "slate"],
+  tarifas: ["€", "amber"],
+};
+
 export default function AcademiaPro() {
   const navigate = useNavigate();
   const auth = useAuth();
@@ -179,79 +168,48 @@ export default function AcademiaPro() {
   };
 
   return (
-    <PageWrapper>
-      <InnerWrapper>
-        {/* TOP BAR */}
-        <TopBar>
-          <TopBarLeft>
-            <Badge>Academia TaxiRadar24 PRO</Badge>
-          </TopBarLeft>
+    <Dashboard as="div">
+      <Content>
+        <Welcome>
+          <div>
+            <Eyebrow>Academia PRO</Eyebrow>
+            <WelcomeTitle>Hola, <span>{displayName}</span></WelcomeTitle>
+            <SectionDescription>Elige tu módulo y continúa tu formación.</SectionDescription>
+          </div>
+          <ProgressCard>
+            <ProgressLine>
+              <div>
+                <h2>Tu preparación general</h2>
+                <p>{overall.level}</p>
+              </div>
+              <ProgressValue>{overallProgress}%</ProgressValue>
+            </ProgressLine>
+            <Track role="progressbar" aria-label="Preparación general"
+              aria-valuenow={overallProgress} aria-valuemin={0} aria-valuemax={100}>
+              <Fill style={{ width: overallProgress + "%" }} />
+            </Track>
+          </ProgressCard>
+        </Welcome>
 
-          <TopRight />
-        </TopBar>
-
-        {/* GREETING */}
-        <GreetingSection>
-          <GreetingText>
-            <GreetingTitle>
-              Hola, <Highlight>{displayName}</Highlight> 👋
-            </GreetingTitle>
-          </GreetingText>
-
-          <StatsRow />
-        </GreetingSection>
-
-        {/* MODULES */}
-        <ModulesSection>
-          <SectionHeader>
-            <SectionTitle>
-              Elige por dónde quieres continuar hoy
-            </SectionTitle>
-
-            <SectionSubtitle>
-              Reglamento, simuladores, callejero o tarifas.
-            </SectionSubtitle>
-          </SectionHeader>
-
-          <ModulesGrid>
-            {MODULES.map((m) => (
-              <ModuleCard
-                key={m.id}
-                type="button"
-                onClick={() => handleModuleNavigation(m.path)}
-                aria-label={`Abrir ${m.title}`}
-              >
-                <ModuleBadge>{m.badge}</ModuleBadge>
-
-                <ModuleTitle>{m.title}</ModuleTitle>
-
-                <ModuleDescription>{m.description}</ModuleDescription>
-
-                <ModuleFooter>
-                  <ModuleCTA>{m.cta}</ModuleCTA>
-                </ModuleFooter>
-              </ModuleCard>
-            ))}
-          </ModulesGrid>
-        </ModulesSection>
-
-        {/* PROGRESS */}
-        <ProgressSection>
-          <ProgressHeader>
-            <SectionTitle>Tu progreso general</SectionTitle>
-
-            <ProgressText>
-              Preparación global:
-              <strong> {overall.level}</strong> ·{" "}
-              <strong>{overallProgress}%</strong>
-            </ProgressText>
-          </ProgressHeader>
-
-          <ProgressBarTrack>
-            <ProgressBarFill style={{ width: `${overallProgress}%` }} />
-          </ProgressBarTrack>
-        </ProgressSection>
-      </InnerWrapper>
-    </PageWrapper>
+        <section aria-labelledby="pro-modules-title">
+          <SectionTitle id="pro-modules-title">Tus módulos</SectionTitle>
+          <DashboardGrid>
+            {MODULES.map((m) => {
+              const [icon, tone] = MODULE_APPEARANCE[m.id];
+              return (
+                <ModuleButton as="button" key={m.id} type="button"
+                  onClick={() => handleModuleNavigation(m.path)}
+                  aria-label={"Abrir " + m.badge}>
+                  <ModuleIcon aria-hidden="true" $tone={tone}>{icon}</ModuleIcon>
+                  <ModuleName as="span">{m.badge}</ModuleName>
+                  <ModuleDescription as="span">{m.description}</ModuleDescription>
+                  <ModuleType>{m.cta}</ModuleType>
+                </ModuleButton>
+              );
+            })}
+          </DashboardGrid>
+        </section>
+      </Content>
+    </Dashboard>
   );
 }

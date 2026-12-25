@@ -12,6 +12,7 @@ import {
   AudioTitle,
   AudioDescription,
   AudioMeta,
+  AudioProgress,
   AudioPlayer,
   StatusText,
   ManualLoadButton,
@@ -420,6 +421,7 @@ export default function AudioScreen() {
               key={rate}
               type="button"
               active={playbackRate === rate}
+              aria-pressed={playbackRate === rate}
               onClick={() => setRate(rate)}
             >
               {rate}x
@@ -447,6 +449,12 @@ export default function AudioScreen() {
                     <span> · último punto: {Math.floor(listened)}s</span>
                   ) : null}
                 </AudioMeta>
+
+                <AudioProgress
+                  max={100}
+                  value={clampNum(percent, 0, 100)}
+                  aria-label={`Progreso de escucha: ${audio.title}`}
+                />
 
                 {signError[audio.id] ? (
                   <StatusText error>

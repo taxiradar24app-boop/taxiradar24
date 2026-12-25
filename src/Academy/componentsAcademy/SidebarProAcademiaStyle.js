@@ -9,6 +9,10 @@
 
 import styled from "styled-components";
 
+const sidebarColor = (key) => ({ theme }) => theme.academyUI.colors[key];
+const sidebarStateColor = (active, normal) =>
+  ({ theme, $isCurrent }) => theme.academyUI.colors[$isCurrent ? active : normal];
+
 /* ============================================================
    🟦 WRAPPER PRINCIPAL
 ============================================================ */
@@ -17,17 +21,14 @@ export const SidebarWrapper = styled.aside`
   max-width: 340px;
   flex-shrink: 0;
 
-  background: rgba(14, 26, 51, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-
-  border: 1px solid
-    ${({ theme }) => theme.pro.border || "rgba(255,255,255,0.07)"};
+  background: ${sidebarColor("surface")};
+  color: ${sidebarColor("textReading")};
+  border: 1px solid ${sidebarColor("border")};
   border-radius: 20px;
   padding: 24px 18px;
   position: sticky;
   top: 24px;
-  box-shadow: ${({ theme }) => theme.shadows.card};
+  box-shadow: ${({ theme }) => theme.academyUI.shadow.card};
 
   @media (max-width: 992px) {
     width: 100%;
@@ -37,8 +38,6 @@ export const SidebarWrapper = styled.aside`
     order: -1;
     padding: 18px 14px;
     border-radius: 18px;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
 `;
 
@@ -55,10 +54,7 @@ export const SidebarSection = styled.div`
 
 export const SidebarTitle = styled.h3`
   margin: 0 0 10px 0;
-  color: ${({ theme }) =>
-    theme.colors?.green ||
-    theme.colors?.academy?.accentAcademy ||
-    "#10a37f"};
+  color: ${sidebarColor("text")};
   font-size: ${({ theme }) => theme.fontSizes.lg};
   font-weight: ${({ theme }) => theme.fontWeights.bold};
   line-height: ${({ theme }) => theme.lineHeights.title};
@@ -67,16 +63,14 @@ export const SidebarTitle = styled.h3`
 
 export const SidebarText = styled.p`
   margin: 0 0 16px 0;
-  color: ${({ theme }) =>
-    theme.colors?.academy?.textSoft || theme.pro.textSoft || "#b9c3d6"};
+  color: ${sidebarColor("textReading")};
   font-size: ${({ theme }) => theme.fontSizes.sm};
   font-weight: ${({ theme }) => theme.fontWeights.regular};
   line-height: ${({ theme }) => theme.lineHeights.body};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
+  letter-spacing: 0;
 
   strong {
-    color: ${({ theme }) =>
-      theme.colors?.academy?.textMain || theme.pro.text || "#e6edf7"};
+    color: ${sidebarColor("text")};
     font-weight: ${({ theme }) => theme.fontWeights.semibold};
   }
 `;
@@ -92,24 +86,14 @@ export const ChipsRow = styled.div`
 
 export const Chip = styled.button`
   padding: 9px 14px;
-  background: ${({ theme, $isCurrent }) =>
-    $isCurrent
-      ? theme.colors?.green || "#10a37f"
-      : theme.colors?.academy?.surfaceSoft || theme.pro.cardAlt || "#132447"};
-  border: 1px solid
-    ${({ theme, $isCurrent }) =>
-      $isCurrent
-        ? theme.colors?.green || "#10a37f"
-        : theme.pro.border || "rgba(255,255,255,0.07)"};
+  background: ${sidebarStateColor("primary", "surfaceAlt")};
+  border: 1px solid ${sidebarStateColor("primary", "border")};
   border-radius: 10px;
-  color: ${({ theme, $isCurrent }) =>
-    $isCurrent
-      ? theme.colors?.white || "#ffffff"
-      : theme.colors?.academy?.textMain || theme.pro.text || "#e6edf7"};
+  color: ${sidebarStateColor("primaryText", "text")};
   font-size: ${({ theme }) => theme.fontSizes.sm};
   font-weight: ${({ theme }) => theme.fontWeights.medium};
   line-height: 1.2;
-  letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
+  letter-spacing: 0;
   cursor: pointer;
   transition:
     background 0.25s ease,
@@ -121,63 +105,35 @@ export const Chip = styled.button`
   -webkit-tap-highlight-color: transparent;
   appearance: none;
   -webkit-appearance: none;
-  outline: none;
   touch-action: manipulation;
 
   &:hover:not(:disabled) {
-    background: ${({ theme, $isCurrent }) =>
-      $isCurrent
-        ? theme.colors?.green || "#10a37f"
-        : theme.colors?.academy?.surfaceLight || "#1a2f55"};
-    border-color: ${({ theme, $isCurrent }) =>
-      $isCurrent
-        ? theme.colors?.green || "#10a37f"
-        : "rgba(44, 227, 181, 0.22)"};
-    color: ${({ theme, $isCurrent }) =>
-      $isCurrent
-        ? theme.colors?.white || "#ffffff"
-        : theme.colors?.academy?.textMain || theme.pro.text || "#e6edf7"};
+    background: ${sidebarStateColor("primaryHover", "primarySoft")};
+    border-color: ${sidebarStateColor("primaryHover", "focus")};
+    color: ${sidebarStateColor("primaryText", "primarySoftText")};
     transform: translateY(-1px);
   }
 
-  &:focus,
-  &:active {
-    outline: none;
-  }
-
   &:focus-visible {
-    outline: 2px solid rgba(16, 163, 127, 0.35);
-    outline-offset: 2px;
+    outline: 2px solid ${sidebarColor("focus")};
+    outline-offset: 3px;
   }
 
   &:disabled {
     cursor: default;
     opacity: 1;
   }
-
-  &:disabled:hover {
-    transform: none;
-    background: ${({ theme, $isCurrent }) =>
-      $isCurrent
-        ? theme.colors?.green || "#10a37f"
-        : theme.colors?.academy?.surfaceSoft || "#132447"};
-    border-color: ${({ theme, $isCurrent }) =>
-      $isCurrent
-        ? theme.colors?.green || "#10a37f"
-        : theme.pro.border || "rgba(255,255,255,0.07)"};
-  }
 `;
 
 export const ChipActive = styled(Chip)`
-  background: ${({ theme }) => theme.colors?.green || "#10a37f"};
-  border-color: ${({ theme }) => theme.colors?.green || "#10a37f"};
-  color: ${({ theme }) => theme.colors?.white || "#ffffff"};
-  box-shadow: 0 8px 22px rgba(16, 163, 127, 0.22);
+  background: ${sidebarColor("primary")};
+  border-color: ${sidebarColor("primary")};
+  color: ${sidebarColor("primaryText")};
 
-  &:hover {
-    background: ${({ theme }) => theme.colors?.greenLight || "#2ce3b5"};
-    border-color: ${({ theme }) => theme.colors?.greenLight || "#2ce3b5"};
-    color: ${({ theme }) => theme.colors?.blueDeep || "#0A1528"};
+  &:hover:not(:disabled) {
+    background: ${sidebarColor("primaryHover")};
+    border-color: ${sidebarColor("primaryHover")};
+    color: ${sidebarColor("primaryText")};
   }
 `;
 
@@ -191,15 +147,15 @@ export const ChipActiveDone = styled(ChipActive)`
     right: 10px;
     top: 50%;
     transform: translateY(-50%);
-    color: ${({ theme }) => theme.colors?.white || "#ffffff"};
+    color: currentColor;
     font-weight: 900;
   }
 `;
 
 export const ChipDone = styled(Chip)`
-  background: rgba(16, 163, 127, 0.12);
-  border-color: rgba(44, 227, 181, 0.4);
-  color: ${({ theme }) => theme.colors?.greenLight || "#2ce3b5"};
+  background: ${sidebarColor("successSoft")};
+  border-color: ${sidebarColor("success")};
+  color: ${sidebarColor("success")};
   position: relative;
   padding-right: 30px;
 
@@ -209,21 +165,21 @@ export const ChipDone = styled(Chip)`
     right: 10px;
     top: 50%;
     transform: translateY(-50%);
-    color: ${({ theme }) => theme.colors?.greenLight || "#2ce3b5"};
+    color: currentColor;
     font-weight: 900;
   }
 
-  &:hover {
-    background: rgba(16, 163, 127, 0.18);
-    border-color: rgba(44, 227, 181, 0.58);
-    color: ${({ theme }) => theme.colors?.white || "#ffffff"};
+  &:hover:not(:disabled) {
+    background: ${sidebarColor("successSoft")};
+    border-color: ${sidebarColor("success")};
+    color: ${sidebarColor("success")};
   }
 `;
 
 export const ChipRetry = styled(Chip)`
-  background: rgba(255, 200, 61, 0.08);
-  border-color: rgba(255, 200, 61, 0.34);
-  color: ${({ theme }) => theme.colors?.yellow || "#FFC83D"};
+  background: ${sidebarColor("warningSoft")};
+  border-color: ${sidebarColor("warning")};
+  color: ${sidebarColor("warning")};
   position: relative;
   padding-right: 30px;
 
@@ -233,13 +189,14 @@ export const ChipRetry = styled(Chip)`
     right: 11px;
     top: 50%;
     transform: translateY(-50%);
-    color: ${({ theme }) => theme.colors?.yellow || "#FFC83D"};
+    color: currentColor;
     font-weight: 900;
   }
 
-  &:hover {
-    background: rgba(255, 200, 61, 0.14);
-    border-color: rgba(255, 200, 61, 0.52);
+  &:hover:not(:disabled) {
+    background: ${sidebarColor("warningSoft")};
+    border-color: ${sidebarColor("warning")};
+    color: ${sidebarColor("warning")};
   }
 `;
 
@@ -250,7 +207,7 @@ export const DemoDivider = styled.div`
   width: 100%;
   height: 1px;
   margin: 18px 0 22px;
-  background: ${({ theme }) => theme.pro.border || "rgba(255,255,255,0.07)"};
+  background: ${sidebarColor("border")};
 `;
 
 export const DemoBox = styled.div`
@@ -261,7 +218,7 @@ export const DemoBox = styled.div`
 
 export const DemoTitle = styled.h4`
   margin: 0;
-  color: ${({ theme }) => theme.colors?.academy?.textMain || "#e6edf7"};
+  color: ${sidebarColor("text")};
   font-size: ${({ theme }) => theme.fontSizes.lg};
   font-weight: ${({ theme }) => theme.fontWeights.bold};
   text-align: center;
@@ -269,7 +226,7 @@ export const DemoTitle = styled.h4`
 
 export const DemoCopy = styled.p`
   margin: 0;
-  color: ${({ theme }) => theme.colors?.academy?.textSoft || "#b9c3d6"};
+  color: ${sidebarColor("textReading")};
   font-size: ${({ theme }) => theme.fontSizes.md};
   line-height: ${({ theme }) => theme.lineHeights.body};
   text-align: center;
@@ -280,14 +237,14 @@ export const FeatureList = styled.ul`
   padding-left: 18px;
 
   li {
-    color: ${({ theme }) => theme.colors?.academy?.textSoft || "#b9c3d6"};
+    color: ${sidebarColor("textReading")};
     font-size: ${({ theme }) => theme.fontSizes.sm};
     line-height: ${({ theme }) => theme.lineHeights.body};
     margin-bottom: 8px;
   }
 
   li::marker {
-    color: ${({ theme }) => theme.colors?.green || "#10a37f"};
+    color: ${sidebarColor("success")};
   }
 `;
 
@@ -303,21 +260,21 @@ export const PreviewPill = styled.span`
   border-radius: 999px;
   font-size: ${({ theme }) => theme.fontSizes.sm};
   font-weight: ${({ theme }) => theme.fontWeights.medium};
-  border: 1px solid ${({ theme }) => theme.pro.border || "rgba(255,255,255,0.07)"};
-  background: ${({ theme }) => theme.colors?.academy?.surfaceSoft || "#132447"};
-  color: ${({ theme }) => theme.colors?.academy?.textMain || "#e6edf7"};
+  border: 1px solid ${sidebarColor("border")};
+  background: ${sidebarColor("surfaceAlt")};
+  color: ${sidebarColor("text")};
 `;
 
 export const PreviewPillProgress = styled(PreviewPill)`
-  background: rgba(255, 200, 61, 0.08);
-  border-color: rgba(255, 200, 61, 0.34);
-  color: ${({ theme }) => theme.colors?.yellow || "#FFC83D"};
+  background: ${sidebarColor("warningSoft")};
+  border-color: ${sidebarColor("warning")};
+  color: ${sidebarColor("warning")};
 `;
 
 export const PreviewPillDone = styled(PreviewPill)`
-  background: rgba(16, 163, 127, 0.12);
-  border-color: rgba(44, 227, 181, 0.4);
-  color: ${({ theme }) => theme.colors?.greenLight || "#2ce3b5"};
+  background: ${sidebarColor("successSoft")};
+  border-color: ${sidebarColor("success")};
+  color: ${sidebarColor("success")};
 `;
 
 export const DemoButton = styled.button`
@@ -328,18 +285,18 @@ export const DemoButton = styled.button`
   padding: 16px 20px;
   font-size: ${({ theme }) => theme.fontSizes.lg};
   font-weight: ${({ theme }) => theme.fontWeights.bold};
-  color: ${({ theme }) => theme.colors?.blueDeep || "#0A1528"};
-  background: linear-gradient(
-    135deg,
-    ${({ theme }) => theme.colors?.greeLogo || "#58E63D"},
-    ${({ theme }) => theme.colors?.green || "#10a37f"}
-  );
-  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35);
-  transition: transform 0.18s ease, filter 0.18s ease;
+  color: ${sidebarColor("primaryText")};
+  background: ${sidebarColor("primary")};
+  transition: transform 0.18s ease, background 0.18s ease;
 
-  &:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.04);
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: ${sidebarColor("primaryHover")};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${sidebarColor("focus")};
+    outline-offset: 3px;
   }
 
   &:active {

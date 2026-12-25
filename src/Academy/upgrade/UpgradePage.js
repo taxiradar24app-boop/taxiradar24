@@ -2,36 +2,19 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
-  UpgradeWrapper,
-  HeroTag,
-  HeroTitle,
-  HeroSubtitle,
-  NoticeBox,
-  NoticeTitle,
-  NoticeText,
-  PlansSection,
-  PlansContainer,
-  PlansGrid,
-  PlanCard,
-  LockPill,
-  PlanTitle,
-  PlanPrice,
-  PlanList,
-  PlanItem,
-  PlanButtonWrap,
-  PlanHint,
-  ClosingBox,
-  ClosingTag,
-  ClosingTitle,
-  ClosingText,
-  ClosingButtons,
+  UpgradeWrapper, HeroTag, HeroTitle, HeroSubtitle,
+  NoticeBox, NoticeTitle, NoticeText,
+  PlansSection, PlansContainer, PlansGrid, PlanCard, LockPill,
+  PlanTitle, PlanPrice, PlanPeriod, PlanList, PlanItem,
+  PlanButtonWrap, PlanHint, PlanAction, Savings, ProBenefits, BenefitsGrid,
+  ClosingBox, ClosingTitle, ClosingText, ClosingButtons,
 } from "./UpgradeStyles";
 
 import {
-  PrimaryButton,
-  SecondaryButton,
-  CardButton,
-} from "@/components/Buttons/ButtonsAcademia";
+  Landing, Header, HeaderInner, Brand, BrandLogo, BrandWordmark,
+} from "../../Styles/academyLandingStyles";
+import AcademyThemeSelector from "@/components/Academy/AcademyThemeSelector";
+import { useThemeMode } from "@/context/ThemeContext";
 
 import { useNavigate } from "react-router-dom";
 import { useSmartNavigation } from "@/utils/SmartNavigation";
@@ -42,6 +25,7 @@ import { useAuth } from "@/context/AuthContext";
 
 export default function UpgradePage() {
   const { goAcademyPro, goDemo, goHome } = useSmartNavigation();
+  const { preference, setThemePreference } = useThemeMode();
   const {
     user,
     loading,
@@ -248,138 +232,147 @@ export default function UpgradePage() {
   const planActionDisabled = checkingPro || payingPlan !== null;
 
   return (
-    <UpgradeWrapper>
-      <HeroTag>PLANES DE ESTUDIO</HeroTag>
+    <Landing as="div">
+      <Header>
+        <HeaderInner>
+          <Brand type="button" onClick={goHome} aria-label="Volver al inicio">
+            <BrandLogo>
+              <img src="/assets/LOGO_ORIGINAL.webp" alt="" width="44" height="44" />
+            </BrandLogo>
+            <BrandWordmark>TAXIRADAR<span>24</span><small>ACADEMIA</small></BrandWordmark>
+          </Brand>
+          <AcademyThemeSelector
+            value={preference}
+            onChange={setThemePreference}
+          />
+        </HeaderInner>
+      </Header>
 
-      <HeroTitle>Empieza gratis o accede a la formación completa</HeroTitle>
+      <UpgradeWrapper>
+        <HeroTag>Planes de estudio</HeroTag>
+        <HeroTitle>Elige tu plan de formación</HeroTitle>
+        <HeroSubtitle>
+          Explora la DEMO gratis o accede a todos los contenidos con Academia PRO.
+          Puedes consultar los planes antes de completar la verificación de tu identidad.
+        </HeroSubtitle>
 
-      <HeroSubtitle>
-        Puedes explorar todos los planes antes de decidirte. El acceso a la
-        compra solo se activa cuando tu identidad está completa y validada.
-      </HeroSubtitle>
+        <NoticeBox $ready={canPurchasePro && !checkingPro} role="status">
+          <NoticeTitle>
+            {checkingPro ? "Comprobando tu acceso…" : identityMessage.title}
+          </NoticeTitle>
+          <NoticeText>
+            {checkingPro ? "Espera mientras verificamos el estado de tu perfil." : identityMessage.text}
+          </NoticeText>
+        </NoticeBox>
 
-      <NoticeBox>
-        <NoticeTitle>{identityMessage.title}</NoticeTitle>
-        <NoticeText>{identityMessage.text}</NoticeText>
-      </NoticeBox>
+        <PlansSection aria-label="Planes disponibles">
+          <PlansContainer>
+            <PlansGrid>
+              <PlanCard>
+                <PlanTitle>DEMO</PlanTitle>
+                <PlanPrice>0 €</PlanPrice>
+                <PlanPeriod>Acceso gratuito</PlanPeriod>
+                <PlanList>
+                  <PlanItem>Audios 1–2</PlanItem>
+                  <PlanItem>1 simulador de examen</PlanItem>
+                  <PlanItem>Ejercicios básicos de callejero</PlanItem>
+                  <PlanItem>Acceso inmediato</PlanItem>
+                </PlanList>
+                <PlanButtonWrap>
+                  <PlanAction $secondary type="button" onClick={goDemo}>
+                    Explorar DEMO
+                  </PlanAction>
+                </PlanButtonWrap>
+              </PlanCard>
 
-      <PlansSection>
-        <PlansContainer>
-          <PlansGrid>
-            <PlanCard>
-              <PlanTitle>DEMO</PlanTitle>
-              <PlanPrice>0€</PlanPrice>
+              <PlanCard $pro>
+                <PlanTitle>PRO mensual</PlanTitle>
+                <PlanPrice>9,99 €</PlanPrice>
+                <PlanPeriod>Al mes</PlanPeriod>
+                <PlanList>
+                  <PlanItem>Contenido completo</PlanItem>
+                </PlanList>
+                <PlanButtonWrap>
+                  {!canPurchasePro && <LockPill>Compra protegida</LockPill>}
+                  <PlanAction
+                    type="button"
+                    disabled={planActionDisabled}
+                    aria-busy={payingPlan === "monthly"}
+                    onClick={() => choosePlan(1)}
+                  >
+                    {getPlanButtonLabel("monthly", "Elegir plan")}
+                  </PlanAction>
+                </PlanButtonWrap>
+              </PlanCard>
 
-              <PlanList>
-                <PlanItem>• Audios 1–2</PlanItem>
-                <PlanItem>• 1 simulador de examen</PlanItem>
-                <PlanItem>• Ejercicios básicos de callejero</PlanItem>
-                <PlanItem>• Acceso inmediato</PlanItem>
-              </PlanList>
+              <PlanCard $pro>
+                <PlanTitle>PRO 3 meses</PlanTitle>
+                <PlanPrice>24,99 €</PlanPrice>
+                <PlanPeriod>Por 3 meses</PlanPeriod>
+                <PlanList>
+                  <PlanItem>Contenido completo</PlanItem>
+                  <PlanItem><Savings>Ahorra un 16,6 %</Savings> frente a 3 mensualidades</PlanItem>
+                </PlanList>
+                <PlanButtonWrap>
+                  {!canPurchasePro && <LockPill>Compra protegida</LockPill>}
+                  <PlanAction
+                    type="button"
+                    disabled={planActionDisabled}
+                    aria-busy={payingPlan === "3m"}
+                    onClick={() => choosePlan(3)}
+                  >
+                    {getPlanButtonLabel("3m", "Elegir plan")}
+                  </PlanAction>
+                </PlanButtonWrap>
+              </PlanCard>
 
-              <PlanButtonWrap>
-                <CardButton type="button" onClick={goDemo}>
-                  Entrar a DEMO
-                </CardButton>
-              </PlanButtonWrap>
-            </PlanCard>
+              <PlanCard $pro>
+                <PlanTitle>PRO 6 meses</PlanTitle>
+                <PlanPrice>39,99 €</PlanPrice>
+                <PlanPeriod>Por 6 meses</PlanPeriod>
+                <PlanList>
+                  <PlanItem>Contenido completo</PlanItem>
+                  <PlanItem><Savings>Ahorra un 33,3 %</Savings> frente a 6 mensualidades</PlanItem>
+                </PlanList>
+                <PlanButtonWrap>
+                  {!canPurchasePro && <LockPill>Compra protegida</LockPill>}
+                  <PlanAction
+                    type="button"
+                    disabled={planActionDisabled}
+                    aria-busy={payingPlan === "6m"}
+                    onClick={() => choosePlan(6)}
+                  >
+                    {getPlanButtonLabel("6m", "Elegir plan")}
+                  </PlanAction>
+                </PlanButtonWrap>
+              </PlanCard>
+            </PlansGrid>
+            {!checkingPro && <PlanHint>{getPlanHint()}</PlanHint>}
+          </PlansContainer>
+        </PlansSection>
 
-            <PlanCard pro>
-              {!canPurchasePro && <LockPill>🔒 Compra protegida</LockPill>}
+        <ProBenefits aria-labelledby="pro-benefits-heading">
+          <h2 id="pro-benefits-heading">Todos los planes PRO incluyen</h2>
+          <BenefitsGrid>
+            <PlanItem>Audios 1–15 completos</PlanItem>
+            <PlanItem>Simuladores ilimitados</PlanItem>
+            <PlanItem>Callejero completo</PlanItem>
+            <PlanItem>Seguimiento de progreso</PlanItem>
+            <PlanItem>Acceso 24/7 desde móvil o PWA</PlanItem>
+          </BenefitsGrid>
+        </ProBenefits>
 
-              <PlanTitle>PRO</PlanTitle>
-              <PlanPrice>9,99€ / mes</PlanPrice>
-
-              <PlanList>
-                <PlanItem>✔ Audios 1–15 completos</PlanItem>
-                <PlanItem>✔ Simuladores ilimitados</PlanItem>
-                <PlanItem>✔ Callejero completo</PlanItem>
-                <PlanItem>✔ Seguimiento de progreso</PlanItem>
-                <PlanItem>✔ Acceso 24/7 desde móvil o PWA</PlanItem>
-              </PlanList>
-
-              <PlanButtonWrap>
-                <SecondaryButton
-                  type="button"
-                  disabled={planActionDisabled}
-                  onClick={() => choosePlan(1)}
-                >
-                  {getPlanButtonLabel("monthly", "Acceder")}
-                </SecondaryButton>
-                <PlanHint>{getPlanHint()}</PlanHint>
-              </PlanButtonWrap>
-            </PlanCard>
-
-            <PlanCard pro>
-              {!canPurchasePro && <LockPill>🔒 Compra protegida</LockPill>}
-
-              <PlanTitle>PRO 3 meses</PlanTitle>
-              <PlanPrice>24,99€</PlanPrice>
-
-              <PlanList>
-                <PlanItem>✔ Contenido completo</PlanItem>
-                <PlanItem>✔ Ahorra 20%</PlanItem>
-              </PlanList>
-
-              <PlanButtonWrap>
-                <PrimaryButton
-                  type="button"
-                  disabled={planActionDisabled}
-                  onClick={() => choosePlan(3)}
-                >
-                  {getPlanButtonLabel("3m", "Comprar")}
-                </PrimaryButton>
-                <PlanHint>{getPlanHint()}</PlanHint>
-              </PlanButtonWrap>
-            </PlanCard>
-
-            <PlanCard pro>
-              {!canPurchasePro && <LockPill>🔒 Compra protegida</LockPill>}
-
-              <PlanTitle>PRO 6 meses</PlanTitle>
-              <PlanPrice>39,99€</PlanPrice>
-
-              <PlanList>
-                <PlanItem>✔ Contenido completo</PlanItem>
-                <PlanItem>✔ Ahorra 33%</PlanItem>
-              </PlanList>
-
-              <PlanButtonWrap>
-                <PrimaryButton
-                  type="button"
-                  disabled={planActionDisabled}
-                  onClick={() => choosePlan(6)}
-                >
-                  {getPlanButtonLabel("6m", "Comprar")}
-                </PrimaryButton>
-                <PlanHint>{getPlanHint()}</PlanHint>
-              </PlanButtonWrap>
-            </PlanCard>
-          </PlansGrid>
-        </PlansContainer>
-      </PlansSection>
-
-      <ClosingBox>
-        <ClosingTag>TaxiRadar24</ClosingTag>
-
-        <ClosingTitle>Elige cómo quieres empezar</ClosingTitle>
-
-        <ClosingText>
-          Puedes entrar ahora mismo en la versión DEMO para conocer la
-          experiencia, o revisar los planes PRO y completar tu perfil cuando
-          quieras dar el paso a la formación completa.
-        </ClosingText>
-
-        <ClosingButtons>
-          <PrimaryButton type="button" onClick={goDemo}>
-            Ir a /academia/demo
-          </PrimaryButton>
-
-          <SecondaryButton type="button" onClick={goHome}>
-            ← Volver al inicio
-          </SecondaryButton>
-        </ClosingButtons>
-      </ClosingBox>
-    </UpgradeWrapper>
+        <ClosingBox>
+          <div>
+            <ClosingTitle>¿Prefieres probar antes de elegir?</ClosingTitle>
+            <ClosingText>Conoce la experiencia de formación con la versión DEMO.</ClosingText>
+          </div>
+          <ClosingButtons>
+            <PlanAction type="button" onClick={goDemo}>Explorar DEMO</PlanAction>
+            <PlanAction $secondary type="button" onClick={goHome}>Volver al inicio</PlanAction>
+          </ClosingButtons>
+        </ClosingBox>
+      </UpgradeWrapper>
+    </Landing>
   );
 }

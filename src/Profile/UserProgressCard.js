@@ -1,14 +1,12 @@
-// src/Academy/Pro/Profile/UserProgressCard.js
-
 import React from "react";
 import {
-  Card,
-  CardTitle,
-  CardValue,
-  CardSubtitle,
-  CardMeta,
-  LockedOverlay,
-} from "./ProfileLayoutStyle";
+  ProgressDetailCard,
+  ProgressDetailTitle,
+  ProgressDetailValue,
+  ProgressDetailSubtitle,
+  ProgressDetailMeta,
+  ProgressLockBadge,
+} from "./ProgressLayoutStyle";
 
 export default function UserProgressCard({
   title,
@@ -18,13 +16,17 @@ export default function UserProgressCard({
   enabled = false,
 }) {
   return (
-    <Card $enabled={enabled}>
-      {!enabled && <LockedOverlay>Disponible en PRO</LockedOverlay>}
-
-      <CardTitle>{title}</CardTitle>
-      <CardValue>{value}</CardValue>
-      <CardSubtitle>{subtitle}</CardSubtitle>
-      {meta ? <CardMeta>{meta}</CardMeta> : null}
-    </Card>
+    <ProgressDetailCard>
+      <ProgressDetailTitle>{title}</ProgressDetailTitle>
+      {enabled ? (
+        <>
+          <ProgressDetailValue>{value}</ProgressDetailValue>
+          <ProgressDetailSubtitle>{subtitle}</ProgressDetailSubtitle>
+          {meta ? <ProgressDetailMeta>{meta}</ProgressDetailMeta> : null}
+        </>
+      ) : (
+        <ProgressLockBadge>Disponible en PRO</ProgressLockBadge>
+      )}
+    </ProgressDetailCard>
   );
 }

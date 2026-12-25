@@ -7,7 +7,7 @@ import { useAuth } from "@/context/AuthContext";
 const LayoutWrap = styled.div`
   min-height: 100vh;
   width: 100%;
-  background: ${({ theme }) => theme?.colors?.background || "#061224"};
+  background: ${({ theme }) => theme.academyUI.colors.background};
 `;
 
 const Main = styled.main`
@@ -20,7 +20,7 @@ const LoaderWrap = styled.div`
   min-height: 60vh;
   display: grid;
   place-items: center;
-  color: #ffffff;
+  color: ${({ theme }) => theme.academyUI.colors.text};
 `;
 
 export default function AcademiaDemoLayout() {

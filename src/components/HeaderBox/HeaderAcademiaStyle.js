@@ -1,131 +1,131 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
-/* ================= HEADER ================= */
+// La misma paleta que la portada pública, sin redefinir el proveedor de temas.
+const color = (key) => ({ theme }) => theme.academyUI.colors[key];
+const focus = css`
+  &:focus-visible {
+    outline: 2px solid ${color("focus")};
+    outline-offset: 3px;
+  }
+`;
+const button = css`
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  ${focus}
+`;
 
 export const HeaderWrapper = styled.header`
   width: 100%;
-  background: rgba(10, 21, 40, 0.92);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   position: sticky;
   top: 0;
   z-index: 5000;
-  backdrop-filter: blur(12px);
-
+  background: ${color("surface")};
+  color: ${color("text")};
+  border-bottom: 1px solid ${color("border")};
+  box-shadow: ${({ theme }) => theme.academyUI.shadow.card};
   padding-top: ${({ $withSafeTop }) =>
     $withSafeTop ? "env(safe-area-inset-top, 0px)" : "0px"};
 `;
 
 export const HeaderInner = styled.div`
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 14px 24px;
-  min-height: 72px;
-  display: flex;
+  --header-gutter: ${({ theme }) => theme.academyUI.layout.gutter};
+  --header-max: ${({ theme }) => theme.academyUI.layout.maxWidth};
+  box-sizing: border-box;
+  width: min(calc(100% - var(--header-gutter) - var(--header-gutter)), calc(var(--header-max) - var(--header-gutter) - var(--header-gutter)));
+  margin-inline: auto;
+  min-height: 76px;
+  padding: 10px 0;
+  display: grid;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-
-  @media (max-width: 780px) {
-    padding: 8px 18px;
-    min-height: 56px;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 12px;
+  @media (min-width: 961px) and (max-width: 1199px) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    row-gap: 8px;
+  }
+  @media (max-width: 960px) {
+    min-height: 64px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+  }
+  @media (max-width: 370px) {
+    width: calc(100% - 24px);
+    gap: 6px;
   }
 `;
 
-export const Logo = styled.div`
-  font-size: 1.3rem;
+export const Logo = styled.button.attrs({ type: "button" })`
+  ${button}
+  background: transparent;
+  border: none;
+  padding: 8px 0;
+  text-align: left;
+  font-size: 1rem;
   font-weight: 800;
-  cursor: pointer;
-  color: #10a37f;
+  color: ${color("primarySoftText")};
   white-space: nowrap;
-
-  @media (max-width: 780px) {
-    font-size: 1.12rem;
-  }
+  &:hover { color: ${color("text")}; }
+  @media (max-width: 370px) { font-size: .83rem; }
 `;
-
-/* ================= NAV ================= */
 
 export const Nav = styled.nav`
   display: flex;
-  gap: 26px;
+  gap: clamp(7px, 1.1vw, 15px);
   align-items: center;
-  flex: 1;
   justify-content: center;
-
-  @media (max-width: 1100px) {
+  min-width: 0;
+  @media (min-width: 961px) and (max-width: 1199px) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
     gap: 18px;
   }
-
-  @media (max-width: 900px) {
-    gap: 14px;
-  }
-
-  @media (max-width: 780px) {
-    display: none;
-  }
+  @media (max-width: 960px) { display: none; }
 `;
 
-export const NavItem = styled.div`
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  line-height: 1.35;
+export const NavItem = styled.button.attrs({ type: "button" })`
+  ${button}
+  border: none;
+  background: ${({ theme, $active }) => $active ? theme.academyUI.colors.primarySoft : "transparent"};
+  color: ${({ theme, $active, danger }) =>
+    danger ? theme.academyUI.colors.danger :
+    $active ? theme.academyUI.colors.primarySoftText : theme.academyUI.colors.textSecondary};
+  padding: 10px 6px;
+  border-radius: 8px;
+  font-size: .84rem;
+  font-weight: 650;
+  line-height: 1.3;
   white-space: nowrap;
-
-  color: ${({ active, danger }) => {
-    if (danger) return "#fca5a5";
-    return active ? "#58e63d" : "rgba(255,255,255,0.85)";
-  }};
-
-  padding-bottom: 4px;
-  border-bottom: 2px solid
-    ${({ active }) => (active ? "#58e63d" : "transparent")};
-
-  &:hover {
-    color: ${({ danger }) => (danger ? "#fecaca" : "#58e63d")};
-  }
-
-  @media (max-width: 780px) {
+  &:hover { background: ${color("surfaceAlt")}; color: ${color("text")}; }
+  @media (max-width: 960px) {
     width: 100%;
-    border-bottom: none;
-    padding: 0;
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.35;
+    padding: 12px;
+    font-size: .97rem;
     text-align: left;
+    white-space: normal;
   }
 `;
 
-/* ================= RIGHT ZONES ================= */
-
+export const HeaderAppearance = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+`;
 export const HeaderRightDesktop = styled.div`
   display: flex;
   align-items: center;
-  gap: 14px;
-  flex-shrink: 0;
-
-  @media (max-width: 980px) {
-    gap: 10px;
-  }
-
-  @media (max-width: 780px) {
-    display: none;
-  }
+  gap: 8px;
+  &:empty { display: none; }
+  @media (max-width: 960px) { display: none; }
 `;
-
 export const HeaderRightMobile = styled.div`
   display: none;
-
-  @media (max-width: 780px) {
+  @media (max-width: 960px) {
     display: flex;
     align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
   }
 `;
-
-/* ================= DESKTOP USER MENU ================= */
 
 export const DesktopMenuWrap = styled.div`
   position: relative;
@@ -134,281 +134,198 @@ export const DesktopMenuWrap = styled.div`
 `;
 
 export const DesktopUserButton = styled.button`
-  width: 44px;
-  height: 44px;
-  border: none;
-  outline: none;
-  border-radius: 999px;
-  cursor: pointer;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  ${button}
+  width: 42px;
+  height: 42px;
+  border: 1px solid ${color("border")};
+  border-radius: 12px;
+  background: ${color("heroBg")};
+  display: grid;
+  place-items: center;
   padding: 0;
-  transition: transform 0.18s ease, background 0.18s ease;
-
-  &:hover {
-    transform: translateY(-1px);
-    background: rgba(255, 255, 255, 0.04);
-  }
+  &:hover { border-color: ${color("focus")}; }
 `;
-
 export const DesktopUserImage = styled.img`
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   object-fit: contain;
-  display: block;
 `;
-
 export const DesktopDropdown = styled.div`
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
   min-width: 210px;
-  padding: 10px;
-  border-radius: 16px;
-  background: #0f1d36;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+  padding: 8px;
+  border-radius: 14px;
+  background: ${color("surface")};
+  border: 1px solid ${color("border")};
+  box-shadow: ${({ theme }) => theme.academyUI.shadow.elevated};
   opacity: ${({ open }) => (open ? 1 : 0)};
-  transform: ${({ open }) =>
-    open ? "translateY(0) scale(1)" : "translateY(-6px) scale(0.98)"};
-  transform-origin: top right;
+  visibility: ${({ open }) => (open ? "visible" : "hidden")};
   pointer-events: ${({ open }) => (open ? "auto" : "none")};
-  transition: opacity 180ms ease, transform 180ms ease;
+  transform: ${({ open }) => open ? "translateY(0)" : "translateY(-5px)"};
+  transition: opacity 160ms ease, transform 160ms ease;
   z-index: 6000;
 `;
-
-export const DesktopDropdownItem = styled.button`
+export const DesktopDropdownItem = styled.button.attrs({ type: "button" })`
+  ${button}
   width: 100%;
   border: none;
   background: transparent;
-  color: ${({ danger }) => (danger ? "#fca5a5" : "rgba(255,255,255,0.92)")};
+  color: ${({ theme, danger }) => danger ? theme.academyUI.colors.danger : theme.academyUI.colors.text};
   text-align: left;
-  font-size: 0.96rem;
-  font-weight: 700;
-  padding: 12px 14px;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.04);
-    color: ${({ danger }) => (danger ? "#fecaca" : "#58e63d")};
-  }
+  font-size: .95rem;
+  font-weight: 650;
+  padding: 12px;
+  border-radius: 8px;
+  &:hover { background: ${color("surfaceAlt")}; }
 `;
-
 export const DesktopDropdownDivider = styled.div`
   height: 1px;
   width: 100%;
-  margin: 6px 0;
-  background: rgba(255, 255, 255, 0.08);
+  margin: 5px 0;
+  background: ${color("border")};
 `;
-
-/* ================= CTA ================= */
-
-export const CTAButton = styled.button`
+export const CTAButton = styled.button.attrs({ type: "button" })`
+  ${button}
   width: 100%;
-  border: none;
-  outline: none;
-  background: linear-gradient(135deg, #58e63d, #10a37f);
-  color: #0a1528;
-  font-weight: 800;
-  padding: 12px 18px;
-  border-radius: 999px;
-  font-size: 0.95rem;
-  cursor: pointer;
-  box-shadow: 3px 4px 0 #020814;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-
-  &:hover {
-    transform: translateY(-1px);
-  }
-
-  &:active {
-    transform: translateY(0);
-    box-shadow: 2px 3px 0 #020814;
-  }
+  border: 1px solid transparent;
+  background: ${color("primary")};
+  color: ${color("primaryText")};
+  font-weight: 750;
+  min-height: 45px;
+  padding: 12px 16px;
+  border-radius: 11px;
+  font-size: .95rem;
+  &:hover { background: ${color("primaryHover")}; }
 `;
-
-/* ================= MOBILE ================= */
-
-export const MobileButton = styled.button`
-  display: none;
+export const MobileButton = styled(DesktopUserButton)`
   width: 42px;
   height: 42px;
-  border: none;
-  outline: none;
-  border-radius: 12px;
-  cursor: pointer;
-  background: transparent;
-  color: #ffffff;
-  font-size: 1.85rem;
-  line-height: 1;
-  user-select: none;
-  transition: background 0.18s ease;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.05);
-  }
-
-  img {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-    display: block;
-  }
-
-  @media (max-width: 780px) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+  img { width: 30px; height: 30px; object-fit: contain; }
+  @media (max-width: 370px) { width: 38px; }
 `;
-
 export const DrawerOverlay = styled.div`
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, .45);
   backdrop-filter: blur(4px);
   z-index: 99998;
-  opacity: ${({ open }) => (open ? 1 : 0)};
-  pointer-events: ${({ open }) => (open ? "auto" : "none")};
+  opacity: ${({ open }) => open ? 1 : 0};
+  pointer-events: ${({ open }) => open ? "auto" : "none"};
   transition: opacity 220ms ease;
 `;
-
 export const MobileDrawer = styled.div`
   position: fixed;
-  top: 0;
-  right: 0;
-  width: min(85vw, 340px);
+  inset: 0 0 0 auto;
+  width: min(90vw, 360px);
   height: 100dvh;
-  background: #0f1d36;
+  background: ${color("surface")};
+  color: ${color("text")};
+  border-left: 1px solid ${color("border")};
   padding-top: ${({ $withSafeTop }) =>
-    $withSafeTop
-      ? "calc(env(safe-area-inset-top, 0px) + 18px)"
-      : "18px"};
+    $withSafeTop ? "calc(env(safe-area-inset-top, 0px) + 18px)" : "18px"};
   z-index: 99999;
   overflow-y: auto;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  transform: translateX(${({ open }) => (open ? "0%" : "100%")});
-  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateX(${({ open }) => open ? "0%" : "100%"});
+  visibility: ${({ open }) => open ? "visible" : "hidden"};
+  transition: transform 230ms ease;
+  @media (prefers-reduced-motion: reduce) { transition: none; }
 `;
-
 export const DrawerContent = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 10px 36px 32px;
+  gap: 8px;
+  padding: 16px 20px max(24px, env(safe-area-inset-bottom, 0px));
 `;
-
-export const DrawerClose = styled.div`
+export const DrawerClose = styled.button.attrs({ type: "button" })`
+  ${button}
   position: absolute;
   top: ${({ $withSafeTop }) =>
-    $withSafeTop
-      ? "calc(env(safe-area-inset-top, 0px) + 20px)"
-      : "20px"};
-  right: 20px;
-  font-size: 1.9rem;
+    $withSafeTop ? "calc(env(safe-area-inset-top, 0px) + 20px)" : "20px"};
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid ${color("border")};
+  background: ${color("surfaceAlt")};
+  border-radius: 8px;
+  font-size: 1.15rem;
   line-height: 1;
-  cursor: pointer;
-  color: #ffffff;
+  color: ${color("text")};
 `;
-
 export const DrawerDivider = styled.hr`
   width: 100%;
   border: none;
   height: 1px;
-  margin: 2px 0 0;
-  background: rgba(255, 255, 255, 0.12);
+  margin: 8px 0;
+  background: ${color("border")};
 `;
-
 export const DemoInfoBox = styled.div`
   display: flex;
   flex-direction: column;
   gap: 6px;
-  text-align: center;
-  padding: 6px 8px 2px;
+  padding: 14px;
+  background: ${color("surfaceAlt")};
+  border: 1px solid ${color("border")};
+  border-radius: 12px;
 `;
-
 export const DemoInfoTitle = styled.div`
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.92);
+  font-size: .95rem;
+  font-weight: 750;
+  color: ${color("primarySoftText")};
 `;
-
 export const DemoInfoText = styled.div`
-  font-size: 0.84rem;
+  font-size: .87rem;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.74);
+  color: ${color("textSecondary")};
 `;
-
 export const DrawerActionWrap = styled.div`
   width: 100%;
   display: flex;
   justify-content: center;
 `;
-
 export const DrawerUserTop = styled.div`
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
+  align-items: center;
+  gap: 12px;
   width: 100%;
-  padding: 0;
-  margin-top: 0;
+  padding-right: 42px;
 `;
-
 export const DrawerUserIdentity = styled.div`
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
-  padding-top: 2px;
 `;
-
 export const DrawerUserAvatar = styled.img`
   width: 48px;
   height: 48px;
-  border-radius: 999px;
+  border-radius: 50%;
   object-fit: cover;
-  display: block;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid ${color("border")};
+  background: ${color("heroBg")};
   flex-shrink: 0;
 `;
-
 export const DrawerUserName = styled.div`
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 750;
   line-height: 1.2;
-  color: #f8fafc;
-  word-break: break-word;
+  color: ${color("text")};
+  overflow-wrap: anywhere;
 `;
-
 export const DrawerPrimaryGhostButton = styled.button`
+  ${button}
   width: 100%;
-  border: none;
-  border-radius: 999px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.1),
-    rgba(255, 255, 255, 0.04)
-  );
-  color: #ffffff;
-  font-size: 0.98rem;
-  font-weight: 800;
-  line-height: 1.2;
-  padding: 16px 18px;
-  cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-  transition: all 0.18s ease;
-
-  &:hover {
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.18),
-      rgba(255, 255, 255, 0.06)
-    );
-  }
+  border-radius: 11px;
+  background: ${color("surfaceAlt")};
+  color: ${color("text")};
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 13px 15px;
+  border: 1px solid ${color("border")};
+  &:hover { border-color: ${color("focus")}; }
 `;

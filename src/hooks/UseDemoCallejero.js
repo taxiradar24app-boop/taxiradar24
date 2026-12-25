@@ -1,115 +1,45 @@
-import { useEffect, useState } from "react";
-import {
-  doc,
-  getDoc,
-  setDoc,
-  updateDoc,
-  increment,
-  serverTimestamp,
-} from "firebase/firestore";
+import {useEffect,useState} from "react";
+import {getDoc,doc,runTransaction,serverTimestamp} from "firebase/firestore";
+import {getDb} from "@/services/firebaseConfig";
 
-import { getDb } from "@/services/firebaseConfig";
+function readQuota(snapshot){
+  const c=snapshot.data()?.callejero || {};
+  const used=c.demoAttempts ?? 0;
+  if(!Number.isSafeInteger(used)||used<0)throw Error("Contador no válido");
+  return {used,ids:Array.isArray(c.demoManualIds)?c.demoManualIds.slice(-3):[]};
+}
 
-const DEMO_MAX_ATTEMPTS = 3;
+async function finish(uid,id){
+  const db=await getDb();
+  const ref=doc(db,"progress",uid);
+  return runTransaction(db,async tx=>{
+    const snap=await tx.get(ref);
+    const q=readQuota(snap);
+    if(q.ids.includes(id)||q.used>=3)return q;
+    const ids=[...q.ids,id].slice(-3);
+    const used=q.used+1;
+    const initial=snap.exists()?{}:{userId:uid,createdAt:serverTimestamp()};
+    tx.set(ref,{...initial,callejero:{
+      ...(snap.exists()?{}:{attempts:0,avgScore:0}),
+      demoAttempts:used,demoManualIds:ids,lastDemoAt:serverTimestamp()
+    }},{merge:true});
+    return {used,ids};
+  });
+}
 
-export default function useDemoCallejero(uid) {
-  const [loadingDemo, setLoadingDemo] = useState(true);
-  const [demoAttempts, setDemoAttempts] = useState(0);
-  const [isLocked, setIsLocked] = useState(false);
-
-  useEffect(() => {
-    let mounted = true;
-
-    async function load() {
-      try {
-        const db = await getDb();
-
-        if (!uid) {
-          if (!mounted) return;
-          setDemoAttempts(0);
-          setIsLocked(false);
-          setLoadingDemo(false);
-          return;
-        }
-
-        const ref = doc(db, "progress", uid);
-        const snap = await getDoc(ref);
-
-        let attempts = 0;
-
-        if (snap.exists()) {
-          const data = snap.data() || {};
-          attempts = data?.callejero?.demoAttempts || 0;
-        } else {
-          await setDoc(
-            ref,
-            {
-              userId: uid,
-              createdAt: serverTimestamp(),
-              callejero: {
-                demoAttempts: 0,
-                attempts: 0,
-                avgScore: 0,
-              },
-            },
-            { merge: true }
-          );
-        }
-
-        if (!mounted) return;
-
-        setDemoAttempts(attempts);
-        setIsLocked(attempts >= DEMO_MAX_ATTEMPTS);
-        setLoadingDemo(false);
-      } catch (err) {
-        console.error("useDemoCallejero load error:", err);
-        if (!mounted) return;
-        setLoadingDemo(false);
-      }
+export default function useDemoCallejero(uid,finishedId){
+  const [quota,setQuota]=useState(null);
+  const [error,setError]=useState(false);
+  const [retry,again]=useState(0);
+  useEffect(()=>{
+    let live=true;
+    async function check(){
+      const q=finishedId?await finish(uid,finishedId):
+        readQuota(await getDoc(doc(await getDb(),"progress",uid)));
+      if(live)setQuota(q);
     }
-
-    load();
-
-    return () => {
-      mounted = false;
-    };
-  }, [uid]);
-
-  const registerAttempt = async () => {
-    if (!uid) return { ok: false, reason: "NO_UID" };
-
-    const db = await getDb();
-
-    const ref = doc(db, "progress", uid);
-    const snap = await getDoc(ref);
-
-    let currentAttempts = snap.data()?.callejero?.demoAttempts || 0;
-
-    if (currentAttempts >= DEMO_MAX_ATTEMPTS) {
-      setDemoAttempts(currentAttempts);
-      setIsLocked(true);
-      return { ok: false, reason: "LOCKED" };
-    }
-
-    await updateDoc(ref, {
-      "callejero.demoAttempts": increment(1),
-      "callejero.lastDemoAt": serverTimestamp(),
-    });
-
-    const newAttempts = currentAttempts + 1;
-
-    setDemoAttempts(newAttempts);
-    setIsLocked(newAttempts >= DEMO_MAX_ATTEMPTS);
-
-    return { ok: true, attempts: newAttempts };
-  };
-
-  return {
-    loadingDemo,
-    demoAttempts,
-    maxAttempts: DEMO_MAX_ATTEMPTS,
-    remainingAttempts: Math.max(0, DEMO_MAX_ATTEMPTS - demoAttempts),
-    isLocked,
-    registerAttempt,
-  };
+    check().catch(()=>{if(live)setError(true);});
+    return ()=>{live=false;};
+  },[uid,finishedId,retry]);
+  return {quota,error,retry:()=>{setError(false);again(x=>x+1);}};
 }

@@ -1,281 +1,260 @@
-// ======================================================================
-// 📘 DemoReglamentoStyle.js — DEMO
-// ======================================================================
-
+// Academia TaxiRadar24 · 03.03.08 — Reglamento.
+// Estilos exclusivamente visuales. La lógica de acceso permanece intacta.
 import styled from "styled-components";
 
-// ======================================================
-// PAGE
-// ======================================================
+const color = (key) => ({ theme }) => theme.academyUI.colors[key];
+const layout = (key) => ({ theme }) => theme.academyUI.layout[key];
+const shadow = (key) => ({ theme }) => theme.academyUI.shadow[key];
 
 export const Page = styled.div`
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   min-height: 100vh;
-  background: ${({ theme }) => theme.pro.pageBg};
-  padding: ${({ theme }) => theme.spacing.lg};
+  background: ${color("background")};
+  color: ${color("text")};
+  padding: clamp(24px, 4vw, 48px) ${layout("gutter")} 64px;
   display: flex;
   flex-direction: column;
   align-items: center;
 `;
 
-// ======================================================
-// HEADER
-// ======================================================
-
 export const HeaderDemo = styled.div`
+  box-sizing: border-box;
   width: 100%;
-  max-width: 1300px;
-  margin-bottom: ${({ theme }) => theme.spacing.lg};
+  max-width: ${layout("maxWidth")};
+  margin: 0 auto clamp(24px, 4vw, 38px);
+  padding: 0 0 22px;
+  border-bottom: 1px solid ${color("border")};
 `;
 
 export const Title = styled.h1`
-  font-size: clamp(2rem, 3.2vw, 2.8rem);
-  line-height: 1.08;
-  font-weight: 900;
-  color: #ffc83d;
-  margin: 0 0 22px;
+  color: ${color("text")};
+  font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
 `;
 
 export const Subtitle = styled.p`
-  margin-top: 0.4rem;
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  opacity: 0.85;
-  color: ${({ theme }) => theme.pro.textSoft};
-  max-width: 800px;
+  color: ${color("textSecondary")};
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 74ch;
+  margin: 0 0 12px;
 `;
 
 export const SubInfo = styled.p`
-  margin-top: 0.4rem;
-  opacity: 0.7;
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  color: ${({ theme }) => theme.pro.textSoft};
+  margin: 8px 0 0;
+  color: ${color("textMuted")};
+  font-size: 0.9rem;
+  line-height: 1.55;
 `;
 
-// ======================================================
-// GRID
-// ======================================================
-
 export const GridLayout = styled.div`
+  box-sizing: border-box;
   width: 100%;
-  max-width: 1350px;
+  max-width: ${layout("maxWidth")};
   margin: 0 auto;
-
   display: grid;
-  grid-template-columns: 70% 30%;
-  column-gap: 50px;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
+  gap: clamp(18px, 3vw, 32px);
   align-items: start;
-
-  padding-left: 20px;
-  padding-right: 40px;
-
-  @media (max-width: 950px) {
-    grid-template-columns: 1fr;
-    padding-right: 16px;
-    padding-left: 16px;
-  }
+  @media (max-width: 880px) { grid-template-columns: minmax(0, 1fr); }
 `;
 
 export const LeftColumn = styled.div`
   width: 100%;
-  max-width: 850px;
+  min-width: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: ${({ theme }) => theme.spacing.lg};
-  margin-top: ${({ theme }) => theme.spacing.lg};
-
-  @media (max-width: 880px) {
-    grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  @media (max-width: 560px), (min-width: 881px) and (max-width: 1020px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
 export const RightColumn = styled.div`
   width: 100%;
-  max-width: 360px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: ${({ theme }) => theme.spacing.lg};
-  margin-top: ${({ theme }) => theme.spacing.lg};
-
-  @media (max-width: 950px) {
-    max-width: 100%;
-  }
+  gap: 16px;
 `;
-
-// ======================================================
-// ARTICLE CARD
-// ======================================================
 
 export const ArticleCard = styled.div`
+  box-sizing: border-box;
   position: relative;
+  min-width: 0;
   width: 100%;
-  border-radius: 18px;
-  padding: ${({ theme }) => theme.spacing.lg};
-  border: 1px solid rgba(148, 163, 184, 0.35);
-
-  background: radial-gradient(
-    circle at top left,
-    rgba(51, 65, 85, 0.55),
-    rgba(15, 23, 42, 0.96)
-  );
-
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.85);
+  min-height: 148px;
+  padding: clamp(16px, 2vw, 22px);
   display: flex;
   flex-direction: column;
-  gap: ${({ theme }) => theme.spacing.sm};
-
+  gap: 12px;
+  border-radius: 16px;
+  border: 1px solid ${color("border")};
+  background: ${color("surface")};
+  color: ${color("text")};
+  box-shadow: ${shadow("card")};
   cursor: pointer;
-  user-select: none;
-
-  /* 🔥 Solo oscurecer si está bloqueada */
-  filter: ${({ $locked }) => ($locked ? "brightness(0.65)" : "none")};
-
-  transition:
-    transform 0.12s ease,
-    filter 0.12s ease,
-    box-shadow 0.12s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    filter: ${({ $locked }) => ($locked ? "brightness(0.7)" : "none")};
-    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.45);
-  }
+  transition: border-color .16s ease, box-shadow .16s ease;
+  &:hover { border-color: ${color("primary")}; box-shadow: ${shadow("elevated")}; }
+  &:focus-visible, &:focus-within { outline: 2px solid ${color("focus")}; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
 `;
 
-// Overlay DEMO (solo en bloqueados)
 export const LockOverlay = styled.div`
   position: absolute;
   inset: 0;
-  border-radius: 18px;
-  background: rgba(2, 6, 23, 0.78);
-  backdrop-filter: blur(2px);
-
+  z-index: 1;
+  box-sizing: border-box;
+  border-radius: inherit;
+  background: ${color("surfaceAlt")};
+  border: 1px solid ${color("border")};
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  gap: 0.8rem;
-
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
   text-align: center;
-  color: ${({ theme }) => theme.pro.white};
+  color: ${color("text")};
   font-weight: 700;
 `;
 
 export const LockIcon = styled.div`
-  font-size: 1.6rem;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: ${color("textSecondary")};
 `;
 
 export const UnlockCTA = styled.button`
-  margin-top: 0.4rem;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: none;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid ${color("border")};
+  border-radius: 10px;
   cursor: pointer;
-
-  background: ${({ theme }) => theme.colors.green};
-  color: #02130a;
-  font-weight: 800;
+  background: ${color("surface")};
+  color: ${color("primarySoftText")};
+  font: inherit;
+  line-height: 1.25;
+  font-size: .9rem;
+  font-weight: 750;
+  &:hover { background: ${color("primarySoft")}; border-color: ${color("primary")}; }
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 2px; }
 `;
-
-// ======================================================
-// CARD CONTENT
-// ======================================================
 
 export const ArticleHeader = styled.div`
   display: flex;
   align-items: center;
-  gap: ${({ theme }) => theme.spacing.md};
+  gap: 12px;
+  min-width: 0;
 `;
 
 export const ArticleNumber = styled.div`
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  background: ${({ theme }) => theme.colors.green}33;
-  color: ${({ theme }) => theme.colors.greenLight};
-  font-weight: 700;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 12px;
+  background: ${color("primarySoft")};
+  color: ${color("primarySoftText")};
+  font-size: 1rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
 `;
 
 export const ArticleTitle = styled.h3`
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  font-weight: 700;
-  color: #ffc83d;
+  color: ${color("text")};
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 750;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 `;
 
 export const ArticleDescription = styled.p`
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  color: ${({ theme }) => theme.pro.white};
-  opacity: 0.8;
+  color: ${color("textSecondary")};
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
 `;
 
 export const ArticleFooter = styled.div`
-  margin-top: ${({ theme }) => theme.spacing.sm};
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  opacity: 0.85;
-  color: ${({ theme }) => theme.pro.textSoft};
+  margin-top: auto;
+  padding-top: 6px;
+  color: ${color("textMuted")};
+  font-size: 0.875rem;
+  line-height: 1.5;
   display: flex;
-  gap: ${({ theme }) => theme.spacing.md};
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
 `;
 
-// ======================================================
-// SIDEBAR
-// ======================================================
-
 export const SidebarBox = styled.div`
-  background: ${({ theme }) => theme.pro.card};
-  border: 1px solid ${({ theme }) => theme.pro.border};
-  padding: ${({ theme }) => theme.spacing.lg};
-  border-radius: ${({ theme }) => theme.borderRadius.xl};
+  box-sizing: border-box;
+  min-width: 0;
+  background: ${color("surface")};
+  border: 1px solid ${color("border")};
+  padding: clamp(16px, 2.2vw, 24px);
+  border-radius: 16px;
+  box-shadow: ${shadow("card")};
 `;
 
 export const SidebarTitle = styled.h3`
-  color: ${({ theme }) => theme.colors.greenLight};
-  margin-bottom: ${({ theme }) => theme.spacing.sm};
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  font-weight: 700;
+  color: ${color("text")};
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  font-weight: 750;
 `;
 
 export const SidebarText = styled.p`
-  color: ${({ theme }) => theme.pro.textSoft};
-  font-size: ${({ theme }) => theme.fontSizes.sm};
+  color: ${color("textSecondary")};
+  font-size: 0.925rem;
+  line-height: 1.65;
+  margin: 0 0 10px;
+  &:last-child { margin-bottom: 0; }
 `;
 
 export const SidebarList = styled.ul`
-  padding-left: 1rem;
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  color: ${({ theme }) => theme.pro.textSoft};
-
-  li {
-    margin-bottom: 4px;
-  }
+  padding-left: 1.15rem;
+  color: ${color("textSecondary")};
+  font-size: 0.925rem;
+  line-height: 1.65;
+  margin: 8px 0 0;
+  li { margin-bottom: 6px; }
+  li:last-child { margin-bottom: 0; }
+  li::marker { color: ${color("primarySoftText")}; }
 `;
-// ======================================================
-// DOCUMENTACIÓN OFICIAL (NEW)
-// ======================================================
 
 export const OfficialDocs = styled.div`
-  margin-top: 12px;
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.pro.textSoft};
-  opacity: 0.9;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-top: 18px;
+  color: ${color("textSecondary")};
+  font-size: 0.875rem;
+  line-height: 1.5;
 `;
 
 export const DocsLabel = styled.span`
-  margin-right: 8px;
-  opacity: 0.7;
+  color: ${color("textMuted")};
 `;
 
 export const DocLink = styled.a`
-  color: ${({ theme }) => theme.colors.yellow};
-  text-decoration: none;
-  font-weight: 600;
-  margin-right: 10px;
-
-  &:hover {
-    text-decoration: underline;
-    opacity: 0.9;
-  }
+  color: ${color("primarySoftText")};
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 650;
+  &:hover { text-decoration-thickness: 2px; }
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 3px; border-radius: 2px; }
 `;
+

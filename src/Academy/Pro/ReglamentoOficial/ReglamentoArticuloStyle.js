@@ -1,242 +1,155 @@
-// ======================================================================
-// 📘 ReglamentoArticuloStyle.js — PRO | TAXIRADAR24 ENTERPRISE
-// ✅ Dark fijo
-// ✅ Sidebar derecha en PRO (web)
-// ✅ Sidebar izquierda en DEMO (web)
-// ✅ Sidebar arriba en móvil
-// ======================================================================
-
+// Academia TaxiRadar24 · 03.03.08 — Reglamento.
+// Estilos exclusivamente visuales. La lógica de acceso permanece intacta.
 import styled from "styled-components";
 
-/* ============================================================
-   🟦 ENVOLTORIO GLOBAL
-============================================================ */
+const color = (key) => ({ theme }) => theme.academyUI.colors[key];
+const layout = (key) => ({ theme }) => theme.academyUI.layout[key];
+const shadow = (key) => ({ theme }) => theme.academyUI.shadow[key];
+
 export const Page = styled.div`
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   min-height: 100vh;
-  background: ${({ theme }) => theme.colors?.blueDeep || "#0A1528"};
+  background: ${color("background")};
+  color: ${color("text")};
   display: flex;
   justify-content: center;
-  padding: 20px 0 80px 0;
-
-  @media (max-width: 992px) {
-    padding: 16px 0 40px 0;
-  }
+  padding: clamp(20px, 3vw, 40px) 0 64px;
 `;
 
-/* ============================================================
-   🟦 LAYOUT
-============================================================ */
 export const Layout = styled.div`
   display: flex;
   width: 100%;
-  max-width: 1280px;
-  gap: 28px;
+  max-width: ${layout("maxWidth")};
+  gap: clamp(18px, 2.5vw, 28px);
   align-items: flex-start;
-  padding: 0 24px;
   box-sizing: border-box;
-
-  /* WEB: contenido izquierda + sidebar derecha */
+  padding: 0 ${layout("gutter")};
   flex-direction: row-reverse;
-
   @media (max-width: 992px) {
-    /* MÓVIL: sidebar arriba + contenido abajo */
     flex-direction: column;
     gap: 18px;
-    padding: 0 14px;
   }
 `;
 
-/* ============================================================
-   🟦 COLUMNA PRINCIPAL
-============================================================ */
 export const MainColumn = styled.div`
   flex: 1;
-  min-width: 0;
+  width: 100%;
   max-width: 820px;
 
-  background: ${({ theme }) => theme.colors?.academy?.surface || "#0e1a33"};
-  border-radius: 20px;
-  border: 1px solid
-    ${({ theme }) => theme.pro.border || "rgba(255,255,255,0.07)"};
-  padding: 28px 24px;
-  box-shadow: ${({ theme }) => theme.shadows.card};
+  background: ${color("surface")};
+  color: ${color("textReading")};
+  letter-spacing: 0;
+  border: 1px solid ${color("border")};
+  border-radius: 18px;
+  box-shadow: ${shadow("card")};
+  padding: clamp(18px, 3vw, 36px);
+  min-width: 0;
+  box-sizing: border-box;
 
-  @media (max-width: 992px) {
-    max-width: 100%;
-  }
-
-  @media (max-width: 768px) {
-    padding: 22px 16px;
-    border-radius: 18px;
-  }
+  @media (max-width: 992px) { max-width: 100%; }
 `;
 
-/* ============================================================
-   🟦 TIPOGRAFÍA
-============================================================ */
 export const Title = styled.h1`
-  color: ${({ theme }) => theme.colors?.green || "#10a37f"};
-  font-size: ${({ theme }) => theme.fontSizes.xl};
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
-  line-height: ${({ theme }) => theme.lineHeights.heading};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.tight};
-  margin: 0 0 18px 0;
-
-  @media (max-width: 768px) {
-    font-size: 1.55rem;
-    margin-bottom: 16px;
-  }
+  color: ${color("text")};
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin: 0 0 24px;
+  overflow-wrap: anywhere;
 `;
 
 export const Section = styled.section`
-  margin-bottom: 32px;
+  margin: 0 0 28px;
 `;
 
 export const SectionTitle = styled.h2`
-  color: ${({ theme }) => theme.colors?.academy?.textMain || "#e6edf7"};
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  font-weight: ${({ theme }) => theme.fontWeights.semibold};
-  line-height: ${({ theme }) => theme.lineHeights.title};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.tight};
-  margin: 0 0 12px 0;
+  color: ${color("text")};
+  font-size: clamp(1.15rem, 2vw, 1.3rem);
+  font-weight: 750;
+  line-height: 1.4;
+  margin: 0 0 12px;
 `;
 
 export const Paragraph = styled.p`
-  color: ${({ theme }) => theme.colors?.academy?.textSoft || "#b9c3d6"};
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  font-weight: ${({ theme }) => theme.fontWeights.regular};
-  line-height: ${({ theme }) => theme.lineHeights.body};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
-  margin-bottom: 14px;
+  color: ${color("textReading")};
+  font-size: 1.02rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.8;
+  margin: 0 0 14px;
+  overflow-wrap: anywhere;
+  strong { color: ${color("text")}; font-weight: 700; }
+  a { color: ${color("primarySoftText")}; text-decoration: underline; text-underline-offset: 3px; }
 
-  strong {
-    color: ${({ theme }) => theme.colors?.academy?.textMain || "#e6edf7"};
-    font-weight: ${({ theme }) => theme.fontWeights.semibold};
-  }
-
-  .official-text {
-    color: ${({ theme }) => theme.colors?.blueSoftText || "#0a7d9c"};
-    font-weight: ${({ theme }) => theme.fontWeights.medium};
-  }
-
-  .academy-text {
-    color: ${({ theme }) =>
-      theme.colors?.academy?.accentAcademy || theme.colors?.green || "#10a37f"};
-    font-weight: ${({ theme }) => theme.fontWeights.medium};
-  }
-
-  .exam-key-text {
-    color: ${({ theme }) =>
-      theme.colors?.academy?.accentKey || theme.colors?.yellow || "#FFC83D"};
-    font-weight: ${({ theme }) => theme.fontWeights.semibold};
-  }
+  .official-text { color: ${color("primarySoftText")}; font-weight: 600; }
+  .academy-text { color: ${color("success")}; font-weight: 600; }
+  .exam-key-text { color: ${color("warning")}; font-weight: 700; }
 `;
 
 export const List = styled.ul`
-  margin: 0 0 0 20px;
-  padding-left: 10px;
-
+  margin: 0 0 16px;
+  padding-left: 1.4rem;
   li {
-    color: ${({ theme }) => theme.colors?.academy?.textSoft || "#b9c3d6"};
-    font-size: ${({ theme }) => theme.fontSizes.md};
-    font-weight: ${({ theme }) => theme.fontWeights.regular};
-    line-height: ${({ theme }) => theme.lineHeights.body};
-    letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
-    margin-bottom: 10px;
+    color: ${color("textReading")};
+    font-size: 1.02rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.75;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
   }
-
-  li::marker {
-    color: ${({ theme }) => theme.colors?.green || "#10a37f"};
-  }
+  li::marker { color: ${color("primarySoftText")}; }
 `;
 
 export const Paragraph01 = styled.p`
-  color: ${({ theme }) =>
-    theme.colors?.academy?.accentKey || theme.colors?.yellow || "#FFC83D"};
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  font-weight: ${({ theme }) => theme.fontWeights.regular};
+  color: ${color("warning")}; font-size: .9rem; font-weight: 600; line-height: 1.6;
 `;
 
-/* ============================================================
-   🟦 DIVIDER
-============================================================ */
 export const Divider = styled.div`
   width: 100%;
   height: 1px;
-  background: ${({ theme }) => theme.pro.border || "rgba(255,255,255,0.07)"};
-  margin: 30px 0;
+  background: ${color("border")};
+  margin: 28px 0;
 `;
 
-/* ============================================================
-   🟦 BLOQUES DESTACADOS
-============================================================ */
 export const ExampleBox = styled.div`
-  background: ${({ theme }) => theme.colors?.academy?.surfaceSoft || "#132447"};
-  padding: 18px 20px;
-  border-radius: 14px;
-  border: 1px solid
-    ${({ theme }) => theme.pro.border || "rgba(255,255,255,0.07)"};
-  color: ${({ theme }) => theme.colors?.academy?.textMain || "#e6edf7"};
-  margin-bottom: 14px;
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  line-height: ${({ theme }) => theme.lineHeights.body};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
-
-  strong {
-    color: ${({ theme }) => theme.colors?.academy?.textMain || "#e6edf7"};
-    font-weight: ${({ theme }) => theme.fontWeights.semibold};
-  }
-
-  p {
-    margin: 8px 0 0 0;
-    color: ${({ theme }) => theme.colors?.academy?.textSoft || "#b9c3d6"};
-  }
+  background: ${color("primarySoft")};
+  border: 1px solid ${color("border")};
+  border-left: 3px solid ${color("primary")};
+  padding: 16px 18px;
+  border-radius: 12px;
+  color: ${color("text")};
+  margin-bottom: 16px;
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  strong { color: ${color("text")}; font-weight: 700; }
+  p { color: ${color("textReading")}; margin: 8px 0 0; }
 `;
 
 export const FAQItem = styled.div`
-  background: ${({ theme }) => theme.colors?.academy?.surfaceSoft || "#132447"};
-  padding: 18px 20px;
-  border-radius: 14px;
-  border: 1px solid
-    ${({ theme }) => theme.pro.border || "rgba(255,255,255,0.07)"};
+  background: ${color("surfaceAlt")};
+  padding: 16px 18px;
+  border: 1px solid ${color("border")};
+  border-radius: 12px;
   margin-bottom: 14px;
-
-  h4 {
-    margin: 0 0 8px 0;
-    color: ${({ theme }) => theme.colors?.academy?.textMain || "#e6edf7"};
-    font-size: ${({ theme }) => theme.fontSizes.md};
-    font-weight: ${({ theme }) => theme.fontWeights.semibold};
-    line-height: ${({ theme }) => theme.lineHeights.title};
-    letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
-  }
-
-  p {
-    margin: 0;
-    color: ${({ theme }) => theme.colors?.academy?.textSoft || "#b9c3d6"};
-    font-size: ${({ theme }) => theme.fontSizes.md};
-    font-weight: ${({ theme }) => theme.fontWeights.regular};
-    line-height: ${({ theme }) => theme.lineHeights.body};
-    letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
-  }
+  overflow-wrap: anywhere;
+  h4 { color: ${color("text")}; margin: 0 0 8px; font-size: 1rem; font-weight: 700; line-height: 1.4; }
+  p { color: ${color("textReading")}; margin: 0; font-size: 1rem; line-height: 1.7; }
 `;
 
-/* ============================================================
-   🎨 SEMANTIC TEXT COLORS
-============================================================ */
 export const OfficialText = styled.span`
-  color: ${({ theme }) => theme.colors?.blueSoftText || "#0a7d9c"};
-  font-weight: ${({ theme }) => theme.fontWeights.medium};
+  color: ${color("primarySoftText")}; font-weight: 600;
 `;
 
 export const AcademyText = styled.span`
-  color: ${({ theme }) =>
-    theme.colors?.academy?.accentAcademy || theme.colors?.green || "#10a37f"};
-  font-weight: ${({ theme }) => theme.fontWeights.medium};
+  color: ${color("success")}; font-weight: 600;
 `;
 
 export const ExamKeyText = styled.span`
-  color: ${({ theme }) =>
-    theme.colors?.academy?.accentKey || theme.colors?.yellow || "#FFC83D"};
-  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  color: ${color("warning")}; font-weight: 700;
 `;
+

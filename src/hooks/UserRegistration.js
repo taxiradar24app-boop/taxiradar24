@@ -196,7 +196,7 @@ export default function UserRegistration({ mode = "login" }) {
             {busy ? "Entrando…" : "Iniciar sesión"}
           </Button>
 
-          <TextLink onClick={handleResetPassword}>
+          <TextLink as="button" type="button" onClick={handleResetPassword}>
             ¿Olvidaste tu contraseña?
           </TextLink>
 

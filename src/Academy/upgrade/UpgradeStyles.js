@@ -1,272 +1,291 @@
-// src/Academy/upgrade/UpgradeStyles.js
-
+// Planes Academia: mismos tokens que portada, DEMO y PRO.
 import styled from "styled-components";
 
-/* ================================
-   WRAPPER GENERAL
-================================ */
+const color = (key) => ({ theme }) => theme.academyUI.colors[key];
 
 export const UpgradeWrapper = styled.div`
-  width: 100%;
-  max-width: 1200px;
+  box-sizing: border-box;
+  width: min(calc(100% - var(--landing-gutter) - var(--landing-gutter)), calc(var(--landing-max) - var(--landing-gutter) - var(--landing-gutter)));
+  min-width: 0;
   margin: 0 auto;
-  padding: 3rem 1.5rem 4rem;
-
-  @media (max-width: 720px) {
-    padding: 2rem 1rem 3rem;
-  }
+  padding: clamp(24px, 4vw, 48px) 0 42px;
 `;
 
-/* ================================
-   HERO
-================================ */
-
-export const HeroTag = styled.div`
-  color: #a3e635;
-  font-size: ${({ theme }) => theme.fontSizes.xs};
-  font-weight: ${({ theme }) => theme.fontWeights.semibold};
-  letter-spacing: 0.06em;
-  margin-bottom: 0.85rem;
+export const HeroTag = styled.p`
+  margin: 0 0 10px;
+  color: ${color("primarySoftText")};
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .08em;
   text-transform: uppercase;
 `;
 
 export const HeroTitle = styled.h1`
-  font-size: clamp(2rem, 2.5vw + 1.4rem, 3.15rem);
-  line-height: 1.04;
-  font-weight: ${({ theme }) => theme.fontWeights.heavy};
-  color: #f8fafc;
-  max-width: 980px;
-  margin: 0 0 1rem;
-  letter-spacing: ${({ theme }) => theme.letterSpacings.tighter};
-
-  @media (max-width: 720px) {
-    font-size: clamp(2rem, 8vw, 3rem);
-    line-height: 1.08;
-  }
+  color: ${color("text")};
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
 `;
 
 export const HeroSubtitle = styled.p`
-  color: rgba(255, 255, 255, 0.8);
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  line-height: ${({ theme }) => theme.lineHeights.body};
-  max-width: 760px;
-  margin: 0 0 1.4rem;
-  letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
+  max-width: 800px;
+  margin: 13px 0 24px;
+  color: ${color("textSecondary")};
+  font-size: clamp(.95rem, 1.6vw, 1.07rem);
+  line-height: 1.6;
 `;
 
 export const NoticeBox = styled.div`
-  margin: 0 0 2rem;
-  padding: 1rem 1rem 1.05rem;
-  border-radius: 1rem;
-  background: rgba(10, 24, 46, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+  min-width: 0;
+  margin: 0 0 24px;
+  padding: 16px 19px;
+  border-radius: 12px;
+  border: 1px solid ${color("border")};
+  border-left: 4px solid ${({ theme, $ready }) => theme.academyUI.colors[$ready ? "success" : "primary"]};
+  background: ${({ theme, $ready }) => theme.academyUI.colors[$ready ? "successSoft" : "surface"]};
 `;
 
 export const NoticeTitle = styled.div`
-  color: #f8fafc;
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  font-weight: ${({ theme }) => theme.fontWeights.semibold};
-  line-height: 1.25;
-  margin-bottom: 0.35rem;
+  color: ${color("text")};
+  margin-bottom: 4px;
+  font-size: .98rem;
+  font-weight: 750;
+  line-height: 1.35;
 `;
 
 export const NoticeText = styled.p`
+  color: ${color("textSecondary")};
   margin: 0;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  line-height: ${({ theme }) => theme.lineHeights.body};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
+  font-size: .9rem;
+  line-height: 1.5;
 `;
-
-/* ================================
-   PLANES
-================================ */
 
 export const PlansSection = styled.section`
   width: 100%;
-  margin-top: 1.2rem;
+  min-width: 0;
 `;
 
 export const PlansContainer = styled.div`
   width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
+  min-width: 0;
 `;
 
 export const PlansGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  width: 100%;
-
-  @media (max-width: 1100px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  @media (max-width: 1050px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 560px) { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 `;
 
-export const PlanCard = styled.div`
+export const PlanCard = styled.article`
+  min-width: 0;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  position: relative;
-
-  background: ${({ pro }) =>
-    pro ? "rgba(16, 163, 127, 0.2)" : "rgba(15, 23, 42, 0.8)"};
-
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 1rem;
-  padding: 1.6rem;
-  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.35);
-
-  @media (max-width: 600px) {
-    height: auto;
-  }
+  align-items: flex-start;
+  padding: clamp(16px, 2vw, 23px);
+  border-radius: 16px;
+  background: ${color("surface")};
+  border: 1px solid ${color("border")};
+  border-top: 3px solid ${({ theme, $pro, pro }) => theme.academyUI.colors[$pro || pro ? "primary" : "border"]};
+  box-shadow: ${({ theme }) => theme.academyUI.shadow.card};
+  overflow-wrap: anywhere;
 `;
 
-export const LockPill = styled.div`
+export const LockPill = styled.span`
   display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 32px;
-  margin-bottom: 0.9rem;
-  padding: 0 0.85rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.86);
-  font-size: ${({ theme }) => theme.fontSizes.xs};
-  font-weight: ${({ theme }) => theme.fontWeights.medium};
-  letter-spacing: 0.04em;
+  align-self: flex-start;
+  background: ${color("surfaceAlt")};
+  color: ${color("textSecondary")};
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.3;
 `;
 
-export const PlanTitle = styled.h3`
-  color: #e2e8f0;
-  margin: 0;
-  font-size: ${({ theme }) => theme.fontSizes.xl};
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
-  line-height: ${({ theme }) => theme.lineHeights.heading};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.tight};
+export const PlanTitle = styled.h2`
+  margin: 0 0 12px;
+  color: ${color("text")};
+  font-size: 1.18rem;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -.025em;
 `;
 
 export const PlanPrice = styled.div`
-  color: #a3e635;
-  font-size: clamp(1.6rem, 2vw, 2rem);
-  margin: 0.75rem 0 1.1rem;
-  font-weight: ${({ theme }) => theme.fontWeights.heavy};
-  line-height: 1;
-  letter-spacing: ${({ theme }) => theme.letterSpacings.tight};
+  color: ${color("text")};
+  margin: 0;
+  font-size: clamp(1.9rem, 2.8vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
 `;
 
-export const PlanList = styled.div`
+export const PlanPeriod = styled.div`
+  margin: 5px 0 0;
+  color: ${color("textSecondary")};
+  font-size: .83rem;
+  line-height: 1.4;
+`;
+
+export const PlanList = styled.ul`
   width: 100%;
-  flex: 1;
-  margin-bottom: 1rem;
-  padding-right: 0.15rem;
+  padding: 15px 0 0;
+  margin: 17px 0 18px;
+  border-top: 1px solid ${color("border")};
+  list-style: none;
+  display: grid;
+  gap: 9px;
+`;
 
-  @media (min-width: 961px) {
-    min-height: 250px;
-  }
-
-  @media (max-width: 960px) {
-    min-height: 220px;
-  }
-
-  @media (max-width: 600px) {
-    min-height: auto;
+export const PlanItem = styled.li`
+  position: relative;
+  min-width: 0;
+  padding-left: 18px;
+  color: ${color("textSecondary")};
+  font-size: .89rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  &::before {
+    content: "✓";
+    color: ${color("success")};
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-weight: 800;
   }
 `;
 
-export const PlanItem = styled.div`
-  color: #cfd8ee;
-  margin-bottom: 0.75rem;
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  font-weight: ${({ theme }) => theme.fontWeights.regular};
-  line-height: ${({ theme }) => theme.lineHeights.body};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
+export const Savings = styled.strong`
+  color: ${color("success")};
+  font-weight: 750;
 `;
 
 export const PlanButtonWrap = styled.div`
   margin-top: auto;
-  padding-top: 1rem;
+  padding-top: 14px;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 0.7rem;
+  gap: 8px;
+  > button { width: 100%; }
+`;
 
-  & > * {
-    width: 100%;
-    justify-content: center;
+// Conservar disabled/onClick de los botones: solo cambia su apariencia.
+export const PlanAction = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  min-width: 0;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid ${({ theme, $secondary }) => theme.academyUI.colors[$secondary ? "border" : "primary"]};
+  background: ${({ theme, $secondary }) => theme.academyUI.colors[$secondary ? "surface" : "primary"]};
+  color: ${({ theme, $secondary }) => theme.academyUI.colors[$secondary ? "text" : "primaryText"]};
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 750;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  &:hover:not(:disabled) {
+    background: ${({ theme, $secondary }) => theme.academyUI.colors[$secondary ? "surfaceAlt" : "primaryHover"]};
   }
+  &:disabled {
+    cursor: not-allowed;
+    background: ${color("surfaceAlt")};
+    color: ${color("textMuted")};
+    border-color: ${color("border")};
+  }
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 3px; }
 `;
 
 export const PlanHint = styled.p`
-  margin: 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  line-height: 1.45;
-  text-align: center;
+  margin: 13px 0 0;
+  color: ${color("textSecondary")};
+  font-size: .84rem;
+  line-height: 1.5;
 `;
 
-/* ================================
-   CIERRE FINAL
-================================ */
-
-export const ClosingBox = styled.div`
-  margin-top: 2.8rem;
-  padding: 2.3rem 1.6rem;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(15, 23, 42, 0.82);
-  text-align: center;
-  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.28);
-
-  @media (max-width: 720px) {
-    padding: 1.8rem 1rem;
-    border-radius: 20px;
+export const ProBenefits = styled.section`
+  margin-top: 24px;
+  padding: clamp(18px, 3vw, 24px);
+  border: 1px solid ${color("border")};
+  border-radius: 16px;
+  background: ${color("surface")};
+  h2 {
+    margin: 0 0 15px;
+    color: ${color("text")};
+    font-size: 1.13rem;
+    line-height: 1.3;
+    font-weight: 750;
   }
 `;
 
-export const ClosingTag = styled.div`
-  color: #10a37f;
-  font-size: ${({ theme }) => theme.fontSizes.xs};
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
-  margin-bottom: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+export const BenefitsGrid = styled.ul`
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px 18px;
+  @media (max-width: 820px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 520px) { grid-template-columns: minmax(0, 1fr); }
 `;
 
-export const ClosingTitle = styled.h3`
-  color: #f8fafc;
-  font-size: clamp(1.6rem, 3vw, 2rem);
-  font-weight: ${({ theme }) => theme.fontWeights.heavy};
-  margin: 0 0 0.85rem;
-  line-height: ${({ theme }) => theme.lineHeights.heading};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.tight};
+export const ClosingBox = styled.div`
+  margin-top: 24px;
+  padding: clamp(18px, 3vw, 25px);
+  background: ${color("surfaceAlt")};
+  border: 1px solid ${color("border")};
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+`;
+
+// Export conservado por compatibilidad con los estilos anteriores.
+export const ClosingTag = styled.div`
+  color: ${color("primarySoftText")};
+  font-size: .76rem;
+  font-weight: 750;
+  text-transform: uppercase;
+`;
+
+export const ClosingTitle = styled.h2`
+  margin: 0 0 5px;
+  color: ${color("text")};
+  font-size: 1.12rem;
+  line-height: 1.3;
+  font-weight: 750;
 `;
 
 export const ClosingText = styled.p`
-  max-width: 760px;
-  margin: 0 auto 1.5rem;
-  color: rgba(255, 255, 255, 0.76);
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  line-height: ${({ theme }) => theme.lineHeights.body};
-  letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
+  margin: 0;
+  color: ${color("textSecondary")};
+  font-size: .9rem;
+  line-height: 1.45;
 `;
 
 export const ClosingButtons = styled.div`
   display: flex;
-  justify-content: center;
-  gap: 1rem;
+  align-items: center;
   flex-wrap: wrap;
-
-  & > * {
-    min-width: 240px;
-    justify-content: center;
+  gap: 10px;
+  @media (max-width: 560px) {
+    width: 100%;
+    flex-direction: column;
+    > button { width: 100%; }
   }
 `;

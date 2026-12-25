@@ -16,6 +16,7 @@ import {
   LogoImage,
   AuthTitle,
   AuthSubtitle,
+  GoogleArea,
 } from "./../Styles/FormStyles";
 
 export default function LoginScreen() {
@@ -43,9 +44,11 @@ export default function LoginScreen() {
 
         {!loading ? (
           <>
-            <Suspense fallback={null}>
-              <BotonGoogle />
-            </Suspense>
+            <GoogleArea>
+              <Suspense fallback={null}>
+                <BotonGoogle />
+              </Suspense>
+            </GoogleArea>
 
             <AuthDivider>o</AuthDivider>
 

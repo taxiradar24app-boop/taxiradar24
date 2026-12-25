@@ -1,354 +1,194 @@
-import React, { useEffect, useRef } from "react";
+import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useSmartNavigation } from "@/utils/SmartNavigation";
 import { useAuth } from "@/context/AuthContext";
-
-import LoginId, { LoginIdText } from "@/components/Buttons/LoginId";
-import { PrimaryButton } from "@/components/Buttons/ButtonsAcademia";
-import { ToolsPrimaryButton } from "@/Tools/componentsTools/Buttons/BotonGoTools";
-import MobileUserDrawerLite from "@/components/HeaderBox/MobileUserDrawerLite";
+import { useThemeMode } from "@/context/ThemeContext";
+import AcademyThemeSelector from "@/components/Academy/AcademyThemeSelector";
 import SEOFooterSection from "@/components/Footer/SEOFooterSection";
-
 import {
-  Container,
-  HeroSection,
-  HeroContent,
-  HeroTag,
-  HeroTitle,
-  Title2,
-  HeroSubtitle,
-  SubTitle,
-  HeroCTA,
-  HeroStatsRow,
-  HeroStat,
-  HeroStatNumber,
-  HeroStatLabel,
-  HeroSideCard,
-  HeroSideCardTools,
-  HeroSideBadge,
-  HeroSideTitle,
-  HeroSideText,
-  HeroSideList,
-  HeroCTAContact,
-  HeroSideItem,
-  Section,
-  SectionHeader,
-  SectionTag,
-  SectionTitle,
-  SectionSubtitle,
-  FeatureGrid,
-  FeatureCard,
-  FeatureIcon,
-  PillList,
-  Pill,
-  StepsWrapper,
-  StepItem,
-  StepNumber,
-  StepTitle,
-  StepText,
-  FinalCTASection,
-  FinalCTATitle,
-  FinalCTAText,
-  FadeInSection,
-} from "./../Styles/homeStyles";
+  Landing, Header, HeaderInner, Brand, BrandLogo, BrandWordmark,
+  HeaderNav, NavButton, HeaderActions, DesktopAccess, MobileMenuButton,
+  MobileNav, Content, Hero, HeroCopy, Eyebrow, HeroTitle, HeroText,
+  HeroActions, PrimaryButton, SecondaryButton, HeroNote, HeroFigure,
+  HeroImage, FigureCaption, Highlights, HighlightItem, HighlightIcon,
+  HighlightCopy, Section, SectionHeading, SectionTitle, SectionDescription,
+  ModuleGrid, ModuleCard, ModuleIcon, ModuleName, ModuleDescription, ModuleType,
+  AccessGrid, AccessCard, AccessLabel, AccessTitle, AccessDescription,
+  AccessList, AccessActions, Closing, ClosingTitle, ClosingDescription,
+} from "../Styles/academyLandingStyles";
 
-function useScrollFadeIn() {
-  const ref = useRef(null);
+// Resumen comercial de los módulos existentes. Las rutas internas no se duplican.
+const MODULES = [
+  { id: "reglamento", title: "Reglamento", description: "Estudia la normativa y las obligaciones de la profesión.", type: "Lectura", icon: "§", color: "blue" },
+  { id: "simulador", title: "Simulador", description: "Practica preguntas tipo test y prepárate para el examen.", type: "Evaluación", icon: "✓", color: "violet" },
+  { id: "callejero", title: "Callejero de Palma", description: "Repasa calles, zonas y puntos de referencia de la ciudad.", type: "Estudio", icon: "⌖", color: "cyan" },
+  { id: "audiolecturas", title: "Audiolecturas", description: "Escucha el reglamento y repasa los contenidos a tu ritmo.", type: "Audio", icon: "♫", color: "green" },
+  { id: "tarifas", title: "Tarifas", description: "Repasa la estructura de tarifas del servicio de taxi.", type: "Lectura", icon: "€", color: "amber" },
+  { id: "vias", title: "Vías principales", description: "Identifica las vías principales y conexiones de Palma.", type: "Estudio", icon: "↔", color: "slate" },
+];
 
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.18 }
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  return ref;
-}
+const HIGHLIGHTS = [
+  { icon: "▤", title: "6 módulos", description: "Contenido organizado" },
+  { icon: "✓", title: "Simuladores", description: "Practica para el examen" },
+  { icon: "♫", title: "Audiolecturas", description: "Estudia también escuchando" },
+  { icon: "◉", title: "Tu progreso", description: "Consulta tu avance" },
+];
 
 export default function HomeScreen() {
   const navigate = useNavigate();
-  const { goAcademy, goTools } = useSmartNavigation();
-  const { user, loading } = useAuth();
+  const { user } = useAuth();
+  const { mode, preference, setThemePreference } = useThemeMode();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const formationRef = useRef(null);
+  const accessRef = useRef(null);
 
-  const overviewRef = useScrollFadeIn();
-  const stepsRef = useScrollFadeIn();
-  const testimonialsRef = useScrollFadeIn();
+  // Se conservan las rutas reales y el flujo de acceso existente.
+  const goAcademy = () => navigate("/academia");
+  const goDemo = () => navigate("/academia/demo");
+  const goLogin = () => navigate("/login");
+  const goAccess = user ? goAcademy : goLogin;
 
-  const goLogin = () => {
-    navigate("/login");
+  const scrollToSection = (sectionRef) => {
+    setMobileMenuOpen(false);
+    const section = sectionRef.current;
+    if (!section) return;
+    const reduceMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    section.focus({ preventScroll: true });
+  };
+  const closeMenuAnd = (action) => {
+    setMobileMenuOpen(false);
+    action();
   };
 
-  const handleGoTools = () => {
-    if (!user) {
-      navigate("/login", {
-        state: {
-          redirectTo: "/herramientas",
-          source: "tools_home_cta_gate",
-        },
-      });
-      return;
-    }
-
-    goTools();
-  };
-
-const handleContact = () => {
-  try {
-    window.open("https://w.app/taxiradar24", "_blank", "noopener,noreferrer");
-  } catch (e) {
-    const phone = process.env.REACT_APP_WHATSAPP_PHONE;
-    const text = encodeURIComponent("Hola 👋, quiero información.");
-    window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
-  }
-};
-  
   return (
-    <Container>
-      <MobileUserDrawerLite />
+    <Landing>
+      <Header>
+        <HeaderInner>
+          <Brand type="button" onClick={() => navigate("/")} aria-label="TaxiRadar24 Academia, inicio">
+            <BrandLogo>
+              <img src={mode === "dark" ? "/assets/LOGO_ORIGINAL.webp" : "/assets/LOGO_DAY.webp"} alt="" width="44" height="44" />
+            </BrandLogo>
+            <BrandWordmark>TAXIRADAR<span>24</span><small>ACADEMIA</small></BrandWordmark>
+          </Brand>
 
-      <HeroSection>
-        <HeroContent>
-<HeroTitle>
-  Curso carnet de taxista en Palma de Mallorca
-</HeroTitle>
-<SubTitle>
-  Guía completa para aprobar el examen municipal en 2026
-</SubTitle>
+          <HeaderNav aria-label="Navegación principal">
+            <NavButton type="button" onClick={() => scrollToSection(formationRef)}>Formación</NavButton>
+            <NavButton type="button" onClick={() => scrollToSection(accessRef)}>Precios</NavButton>
+          </HeaderNav>
 
+          <HeaderActions>
+            <AcademyThemeSelector value={preference} onChange={setThemePreference} />
+            <DesktopAccess type="button" onClick={goAccess}>{user ? "Mi Academia" : "Acceder"}</DesktopAccess>
+            <MobileMenuButton
+              type="button"
+              aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="academy-mobile-navigation"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+            >
+              <span aria-hidden="true">{mobileMenuOpen ? "×" : "☰"}</span>
+            </MobileMenuButton>
+          </HeaderActions>
+        </HeaderInner>
+        <MobileNav id="academy-mobile-navigation" aria-label="Navegación móvil" $open={mobileMenuOpen}>
+          <NavButton type="button" onClick={() => scrollToSection(formationRef)}>Formación</NavButton>
+          <NavButton type="button" onClick={() => scrollToSection(accessRef)}>Precios</NavButton>
+          <NavButton type="button" onClick={() => closeMenuAnd(goDemo)}>Explorar DEMO</NavButton>
+          <PrimaryButton type="button" onClick={() => closeMenuAnd(goAccess)}>{user ? "Mi Academia" : "Acceder"}</PrimaryButton>
+        </MobileNav>
+      </Header>
 
-<HeroSubtitle>
-  Prepárate con simulador real, test oficiales y callejero de Palma.
-  Todo lo que necesitas para aprobar a la primera.
-</HeroSubtitle>
+      <Content>
+        <Hero aria-labelledby="academy-main-title">
+          <HeroCopy>
+            <Eyebrow>Formación para futuros taxistas</Eyebrow>
+            <HeroTitle id="academy-main-title">Tu formación,<br />a tu <span>ritmo.</span></HeroTitle>
+            <HeroText>
+              Prepárate para el examen municipal de taxista de Palma de Mallorca con contenidos organizados, simuladores y recursos de estudio en una sola plataforma.
+            </HeroText>
+            <HeroActions>
+              <PrimaryButton type="button" onClick={goDemo}>Explorar DEMO</PrimaryButton>
+              <SecondaryButton type="button" onClick={() => scrollToSection(formationRef)}>Ver formación</SecondaryButton>
+            </HeroActions>
+            <HeroNote><span aria-hidden="true">✓</span> Estudio autónomo <span aria-hidden="true">✓</span> A tu propio ritmo</HeroNote>
+          </HeroCopy>
 
-          <HeroCTA>
-            <PrimaryButton onClick={goAcademy}>
-              Entrar a la Academia
-            </PrimaryButton>
-          </HeroCTA>
+          <HeroFigure>
+            <HeroImage
+              src={mode === "dark" ? "/assets/taxiradar24_banner_night.webp" : "/assets/taxiradar24_banner_day.webp"}
+              alt="Ilustración de un taxi frente a la catedral de Palma de Mallorca"
+              width="1536"
+              height="1024"
+              loading="eager"
+            />
+            <FigureCaption>Palma de Mallorca</FigureCaption>
+          </HeroFigure>
+        </Hero>
 
-          {!loading && !user && (
-            <HeroCTA>
-              <LoginId onClick={goLogin}>
-                <LoginIdText>Login / Registro</LoginIdText>
-              </LoginId>
-            </HeroCTA>
-          )}
+        <Highlights aria-label="Recursos de la academia">
+          {HIGHLIGHTS.map((item) => (
+            <HighlightItem key={item.title}>
+              <HighlightIcon aria-hidden="true">{item.icon}</HighlightIcon>
+              <HighlightCopy><strong>{item.title}</strong><span>{item.description}</span></HighlightCopy>
+            </HighlightItem>
+          ))}
+        </Highlights>
 
-          <HeroStatsRow>
-            <HeroStat>
-              <HeroStatNumber>15</HeroStatNumber>
-              <HeroStatLabel>audios del reglamento</HeroStatLabel>
-            </HeroStat>
+        <Section id="formacion" ref={formationRef} tabIndex={-1} aria-labelledby="academy-formation-title">
+          <SectionHeading>
+            <SectionTitle id="academy-formation-title">Todo lo que necesitas para prepararte</SectionTitle>
+            <SectionDescription>Explora los módulos de la Academia TaxiRadar24.</SectionDescription>
+          </SectionHeading>
+          <ModuleGrid>
+            {MODULES.map((module) => (
+              <ModuleCard key={module.id}>
+                <ModuleIcon $tone={module.color} aria-hidden="true">{module.icon}</ModuleIcon>
+                <ModuleName>{module.title}</ModuleName>
+                <ModuleDescription>{module.description}</ModuleDescription>
+                <ModuleType>{module.type}</ModuleType>
+              </ModuleCard>
+            ))}
+          </ModuleGrid>
+        </Section>
 
-            <HeroStat>
-              <HeroStatNumber>+600</HeroStatNumber>
-              <HeroStatLabel>preguntas de examen</HeroStatLabel>
-            </HeroStat>
+        <Section id="precios" ref={accessRef} tabIndex={-1} aria-labelledby="academy-access-title">
+          <SectionHeading>
+            <SectionTitle id="academy-access-title">Elige tu ritmo de estudio</SectionTitle>
+            <SectionDescription>Conoce las modalidades de acceso a la academia.</SectionDescription>
+          </SectionHeading>
+          <AccessGrid>
+            <AccessCard>
+              <AccessLabel>DEMO</AccessLabel>
+              <AccessTitle>Conoce la academia</AccessTitle>
+              <AccessDescription>Explora la experiencia de formación antes de elegir tu plan.</AccessDescription>
+              <AccessList>
+                <li>Conoce los módulos</li>
+                <li>Explora los contenidos disponibles en DEMO</li>
+              </AccessList>
+              <AccessActions><SecondaryButton type="button" onClick={goDemo}>Explorar DEMO</SecondaryButton></AccessActions>
+            </AccessCard>
+            <AccessCard $pro>
+              <AccessLabel $pro>PRO</AccessLabel>
+              <AccessTitle>Acceso completo</AccessTitle>
+              <AccessDescription>Consulta los planes y las condiciones de acceso vigentes en la academia.</AccessDescription>
+              <AccessList>
+                <li>Acceso a la formación PRO</li>
+                <li>Consulta de tu progreso</li>
+              </AccessList>
+              <AccessActions><PrimaryButton type="button" onClick={goAcademy}>Consultar planes</PrimaryButton></AccessActions>
+            </AccessCard>
+          </AccessGrid>
+        </Section>
 
-            <HeroStat>
-              <HeroStatNumber>24/7</HeroStatNumber>
-              <HeroStatLabel>acceso desde móvil y PWA</HeroStatLabel>
-            </HeroStat>
-          </HeroStatsRow>
-        </HeroContent>
-
-        <HeroSideCard>
-          <HeroSideBadge>Próximas convocatorias "Noviembre 2026"</HeroSideBadge>
-
-        <HeroSideTitle>
-          ¿Quieres trabajar de taxista en Palma de Mallorca?
-        </HeroSideTitle>
-
-        <HeroSideText>
-          Te guiamos paso a paso para conseguir el carnet de taxista, superar el
-          examen municipal y empezar a trabajar en Palma.
-        </HeroSideText>
-
-        <HeroSideList>
-          <HeroSideItem>
-            ✔ Requisitos para ser taxista en Palma
-          </HeroSideItem>
-          <HeroSideItem>
-            ✔ Cómo es el examen taxi Palma
-          </HeroSideItem>
-          <HeroSideItem>
-            ✔ Precio de la licencia de taxi en Mallorca
-          </HeroSideItem>
-          <HeroSideItem>
-            ✔ Cuánto gana un taxista en Palma
-          </HeroSideItem>
-        </HeroSideList>
-
-          <HeroCTAContact onClick={handleContact}>
-            💬 Resolver dudas por WhatsApp
-          </HeroCTAContact>
-        </HeroSideCard>
-      </HeroSection>
-
-<FadeInSection ref={overviewRef}>
-  <Section>
-    <HeroSideCardTools>
-      <SectionHeader>
-        <HeroCTA>
-          <SectionTag>TaxiRadar24 para taxistas</SectionTag>
-        </HeroCTA>
-
-        <SectionTitle>
-          Herramientas para taxistas en Palma de Mallorca
-        </SectionTitle>
-
-        <SectionSubtitle>
-          Anticípate a la demanda, consulta llegadas al aeropuerto y trabaja con
-          información en tiempo real para maximizar cada jornada.
-        </SectionSubtitle>
-
-        <HeroCTA>
-          <ToolsPrimaryButton onClick={handleGoTools}>
-            🔧 Acceder a herramientas
-          </ToolsPrimaryButton>
-        </HeroCTA>
-      </SectionHeader>
-    </HeroSideCardTools>
-
-    <FeatureGrid>
-      <FeatureCard>
-        <FeatureIcon>✈️</FeatureIcon>
-        <h3>Llegadas a Palma en tiempo real</h3>
-        <p>
-          Visualiza los vuelos que llegan a Palma y colócate antes que otros
-          conductores en zonas de alta demanda.
-        </p>
-        <PillList>
-          <Pill>Llegadas aeropuerto</Pill>
-          <Pill>Radar vuelos</Pill>
-          <Pill>Tiempo real</Pill>
-        </PillList>
-      </FeatureCard>
-
-      <FeatureCard>
-        <FeatureIcon>📘</FeatureIcon>
-        <h3>Curso para aprobar el examen de taxista</h3>
-        <p>
-          Aprende exactamente lo que entra en el examen municipal y practica con
-          un sistema diseñado para aprobar a la primera.
-        </p>
-        <PillList>
-          <Pill>Examen oficial</Pill>
-          <Pill>Temario guiado</Pill>
-          <Pill>Preguntas reales</Pill>
-        </PillList>
-      </FeatureCard>
-
-      <FeatureCard>
-        <FeatureIcon>📱</FeatureIcon>
-        <h3>Estudia desde el móvil, donde quieras</h3>
-        <p>
-          Accede desde casa, el taxi o cualquier dispositivo y mantén tu progreso
-          activo todos los días sin perder ritmo.
-        </p>
-        <PillList>
-          <Pill>PWA</Pill>
-          <Pill>Móvil</Pill>
-          <Pill>24/7</Pill>
-        </PillList>
-      </FeatureCard>
-
-      <FeatureCard>
-        <FeatureIcon>🎓</FeatureIcon>
-        <h3>Preparación completa para ser taxista en Palma</h3>
-        <p>
-          Sigue un sistema claro con reglamento, audios, simulador y callejero
-          para avanzar con seguridad hasta conseguir tu carnet.
-        </p>
-        <PillList>
-          <Pill>Reglamento</Pill>
-          <Pill>Audios</Pill>
-          <Pill>Simulador</Pill>
-          <Pill>Callejero</Pill>
-        </PillList>
-      </FeatureCard>
-    </FeatureGrid>
-  </Section>
-</FadeInSection>
-
-<FadeInSection ref={stepsRef}>
-  <Section background="alt">
-    <SectionHeader>
-      <SectionTag>Cómo funciona</SectionTag>
-
-      <SectionTitle>
-        Cómo conseguir el carnet de taxista en Palma paso a paso
-      </SectionTitle>
-
-      <SectionSubtitle>
-        Desde los requisitos hasta aprobar el examen municipal y empezar a trabajar como conductor en Palma de Mallorca.
-      </SectionSubtitle>
-    </SectionHeader>
-
-    <StepsWrapper>
-      <StepItem>
-        <StepNumber>1</StepNumber>
-        <StepTitle>Requisitos para ser taxista en Palma</StepTitle>
-        <StepText>
-          Comprueba que cumples con el permiso de conducir, documentación y condiciones necesarias para presentarte al examen municipal.
-        </StepText>
-      </StepItem>
-
-      <StepItem>
-        <StepNumber>2</StepNumber>
-        <StepTitle>Prepárate para el examen municipal</StepTitle>
-        <StepText>
-          Estudia el reglamento, domina el callejero de Palma y practica con test reales y simulador para llegar preparado al examen.
-        </StepText>
-      </StepItem>
-
-      <StepItem>
-        <StepNumber>3</StepNumber>
-        <StepTitle>Obtén el carnet y empieza a trabajar</StepTitle>
-        <StepText>
-          Tras aprobar el examen y entregar la documentación, podrás trabajar como conductor de taxi en Palma sin necesidad de tener licencia propia.
-        </StepText>
-      </StepItem>
-    </StepsWrapper>
-  </Section>
-</FadeInSection>
-
-      <FinalCTASection ref={testimonialsRef}>
-        <FinalCTATitle>
-          Empieza hoy a prepararte para obtener el carnet de taxi en Palma
-        </FinalCTATitle>
-
-        <FinalCTAText>
-          Accede a la academia y sigue una preparación completa para aprobar el
-          examen municipal y trabajar como taxista en Mallorca.
-        </FinalCTAText>
-
-        <HeroCTA>
-          <PrimaryButton onClick={goAcademy}>
-            Entrar a la Academia
-          </PrimaryButton>
-
-          <ToolsPrimaryButton onClick={handleGoTools}>
-            🔧 Herramientas para taxistas
-          </ToolsPrimaryButton>
-        </HeroCTA>
-      </FinalCTASection>
-
+        <Closing aria-labelledby="academy-closing-title">
+          <div>
+            <ClosingTitle id="academy-closing-title">Empieza a preparar tu examen</ClosingTitle>
+            <ClosingDescription>Accede a la academia y organiza tu estudio.</ClosingDescription>
+          </div>
+          <PrimaryButton type="button" onClick={goAcademy}>Entrar en la Academia</PrimaryButton>
+        </Closing>
+      </Content>
       <SEOFooterSection />
-    </Container>
+    </Landing>
   );
 }

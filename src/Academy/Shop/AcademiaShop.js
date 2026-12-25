@@ -1,173 +1,170 @@
-// ======================================================================
-// 🎓 ACADEMIA SHOP — UX optimizada
-// Respeta SmartNavigation, rutas y arquitectura existente
-// ======================================================================
 
 import React from "react";
-import {
-  PageWrapper,
-  HeroSection,
-  HeroContent,
-  HeroTag,
-  HeroTitle,
-  HeroSubtitle,
-  HeroCTA,
-  FeaturesSection,
-  SectionHeader,
-  SectionTag,
-  SectionTitle,
-  SectionSubtitle,
-  FeatureGrid,
-  FeatureCard,
-  FeatureIcon,
-  CTASection,
-  CTAHeader,
-  GuaranteeBox,
-  GuaranteeTitle,
-  GuaranteeText,
-} from "./academiaShopStyles";
+import { useSmartNavigation } from "@/utils/SmartNavigation";
+import { useThemeMode } from "@/context/ThemeContext";
+import AcademyThemeSelector from "@/components/Academy/AcademyThemeSelector";
 
 import {
+  Landing,
+  Header,
+  HeaderInner,
+  Brand,
+  BrandLogo,
+  BrandWordmark,
+  Content,
+  Eyebrow,
+  HeroText,
   PrimaryButton,
   SecondaryButton,
-} from "@/components/Buttons/ButtonsAcademia";
+  SectionHeading,
+  SectionTitle,
+  SectionDescription,
+  ModuleCard,
+  ModuleIcon,
+  ModuleName,
+  ModuleDescription,
+  ModuleType,
+} from "../../Styles/academyLandingStyles";
 
-import { useSmartNavigation } from "@/utils/SmartNavigation";
+import {
+  ShopIntro,
+  ShopTitle,
+  ShopAccess,
+  AccessOption,
+  ShopFeatures,
+  FeatureGrid,
+} from "./academiaShopStyles";
+
+const MODULES = [
+  ["Reglamento", "Estudia la normativa y las obligaciones de la profesión.", "Lectura", "§", "blue"],
+  ["Simulador de examen", "Practica preguntas tipo test y revisa tus resultados.", "Evaluación", "✓", "violet"],
+  ["Callejero de Palma", "Repasa calles, zonas y puntos de referencia de la ciudad.", "Estudio", "⌖", "cyan"],
+  ["Audiolecturas", "Escucha el reglamento y repasa los contenidos a tu ritmo.", "Audio", "♫", "green"],
+  ["Tarifas", "Repasa la estructura de tarifas del servicio de taxi.", "Lectura", "€", "amber"],
+  ["Vías principales", "Identifica las vías principales y conexiones de Palma.", "Estudio", "↔", "slate"],
+];
 
 export default function AcademiaShop() {
-  const { goAcademyPro, goDemo ,goHome } = useSmartNavigation();
+  const { goAcademyPro, goDemo, goHome } = useSmartNavigation();
+
+  const { preference, setThemePreference } = useThemeMode();
 
   return (
-    <PageWrapper>
-      {/* =====================================================
-          HERO PRINCIPAL
-      ====================================================== */}
+    <Landing as="div">
+      <Header>
+        <HeaderInner>
+          <Brand
+            type="button"
+            onClick={goHome}
+            aria-label="Volver al inicio"
+          >
+            <BrandLogo>
+              <img
+                src="/assets/LOGO_ORIGINAL.webp"
+                alt=""
+                width="44"
+                height="44"
+              />
+            </BrandLogo>
 
-      <HeroSection>
-        <HeroContent>
-          <HeroTag>Academia TaxiRadar24</HeroTag>
+            <BrandWordmark>
+              TAXIRADAR<span>24</span>
+              <small>ACADEMIA</small>
+            </BrandWordmark>
+          </Brand>
 
-          <HeroTitle>
-            La plataforma para preparar{" "}
-            <span>el permiso municipal de Taxista</span>
-          </HeroTitle>
+          <AcademyThemeSelector
+            value={preference}
+            onChange={setThemePreference}
+          />
+        </HeaderInner>
+      </Header>
 
-          <HeroSubtitle>
-            Estudia con un sistema claro: reglamento explicado,
-            audios guiados, simuladores reales y ejercicios
-            de callejero de Palma.
-          </HeroSubtitle>
+      <Content>
+        <ShopIntro aria-labelledby="shop-title">
+          <div>
+            <Eyebrow>
+              Formación para futuros taxistas
+            </Eyebrow>
 
-          <HeroCTA>
-            <PrimaryButton onClick={goDemo}>
-              Probar DEMO Gratis
-            </PrimaryButton>
+            <ShopTitle id="shop-title">
+              Prepárate para el{" "}
+              <span>permiso municipal de taxista.</span>
+            </ShopTitle>
 
-            <SecondaryButton onClick={goAcademyPro}>
-              👉 Continuar tu acceso
-            </SecondaryButton>
-          </HeroCTA>
-        </HeroContent>
-      </HeroSection>
+            <HeroText>
+              Estudia a tu ritmo con los módulos de preparación
+              para el examen municipal de Palma de Mallorca.
+            </HeroText>
+          </div>
 
-      {/* =====================================================
-          QUÉ INCLUYE LA ACADEMIA
-      ====================================================== */}
+          <ShopAccess aria-labelledby="shop-access-title">
+            <h2 id="shop-access-title">
+              Accede a la Academia
+            </h2>
 
-      <FeaturesSection>
-        <SectionHeader>
-          <SectionTag>Contenido de la Academia</SectionTag>
+            <AccessOption>
+              <h3>Explora la DEMO</h3>
 
-          <SectionTitle>
-            Todo lo necesario para preparar el examen municipal
-          </SectionTitle>
+              <p>
+                Conoce los contenidos de muestra
+                antes de elegir tu plan.
+              </p>
 
-          <SectionSubtitle>
-            El contenido está organizado para que avances paso a paso
-            con lo que realmente aparece en la prueba.
-          </SectionSubtitle>
-        </SectionHeader>
+              <PrimaryButton type="button" onClick={goDemo}>
+                Probar DEMO gratis
+              </PrimaryButton>
+            </AccessOption>
 
-        <FeatureGrid>
-          <FeatureCard>
-            <FeatureIcon>📘</FeatureIcon>
+            <AccessOption>
+              <h3>¿Ya tienes acceso?</h3>
 
-            <h3>Reglamento completo</h3>
+              <p>
+                Continúa tu formación en la Academia.
+              </p>
 
-            <p>
-              Artículos explicados en lenguaje claro con ejemplos
-              aplicados al trabajo real del taxi.
-            </p>
-          </FeatureCard>
+              <SecondaryButton
+                type="button"
+                onClick={goAcademyPro}
+              >
+                Continuar tu acceso
+              </SecondaryButton>
+            </AccessOption>
+          </ShopAccess>
+        </ShopIntro>
 
-          <FeatureCard>
-            <FeatureIcon>🎧</FeatureIcon>
+        <ShopFeatures aria-labelledby="shop-modules-title">
+          <SectionHeading>
+            <SectionTitle id="shop-modules-title">
+              Catálogo de formación
+            </SectionTitle>
 
-            <h3>Audios del Reglamento</h3>
+            <SectionDescription>
+              Conoce los seis módulos de la Academia TaxiRadar24.
+            </SectionDescription>
+          </SectionHeading>
 
-            <p>
-              Escucha la explicación de los artículos importantes
-              mientras conduces o estudias.
-            </p>
-          </FeatureCard>
+          <FeatureGrid>
+            {MODULES.map(
+              ([title, description, type, icon, tone]) => (
+                <ModuleCard key={title}>
+                  <ModuleIcon $tone={tone} aria-hidden="true">
+                    {icon}
+                  </ModuleIcon>
 
-          <FeatureCard>
-            <FeatureIcon>📝</FeatureIcon>
+                  <ModuleName>{title}</ModuleName>
 
-            <h3>Simuladores de examen</h3>
+                  <ModuleDescription>
+                    {description}
+                  </ModuleDescription>
 
-            <p>
-              Practica con preguntas reales y revisa tus resultados
-              inmediatamente.
-            </p>
-          </FeatureCard>
-
-          <FeatureCard>
-            <FeatureIcon>🗺️</FeatureIcon>
-
-            <h3>Callejero de Palma</h3>
-
-            <p>
-              Ejercicios de memoria, zonas clave y práctica
-              para el bloque más exigente del examen.
-            </p>
-          </FeatureCard>
-        </FeatureGrid>
-      </FeaturesSection>
-
-      {/* =====================================================
-          GARANTÍA
-      ====================================================== */}
-
-      <GuaranteeBox>
-        <CTAHeader>
-          Empieza hoy tu preparación
-        </CTAHeader>
-
-        <GuaranteeText>
-          Si completas los audios, realizas simuladores
-          y practicas el callejero, llegarás al examen
-          con una preparación sólida.
-        </GuaranteeText>
-
-         <SecondaryButton onClick={goHome}>
-           ← Volver al inicio
-        </SecondaryButton>
-
-         <GuaranteeTitle>
-          Garantía TaxiRadar24
-        </GuaranteeTitle>
-
-      </GuaranteeBox>
-
-      {/* =====================================================
-          CTA FINAL
-      ====================================================== */}
-
-      <CTASection>
-        
-
-      </CTASection>
-    </PageWrapper>
+                  <ModuleType>{type}</ModuleType>
+                </ModuleCard>
+              )
+            )}
+          </FeatureGrid>
+        </ShopFeatures>
+      </Content>
+    </Landing>
   );
 }

@@ -9,7 +9,6 @@ import { useNavigate } from "react-router-dom";
 import articulosIndex from "./data/articulos/articulosIndex";
 
 import themes from "@/Styles/themes";
-import { ThemeProvider } from "styled-components";
 
 import {
   Page,
@@ -53,7 +52,7 @@ export default function ReglamentoMenu() {
 
 
   return (
-    <ThemeProvider theme={themes.dark}>
+    <>
       <Page>
 
         <HeaderDemo>
@@ -159,6 +158,6 @@ export default function ReglamentoMenu() {
         </GridLayout>
 
       </Page>
-    </ThemeProvider>
+    </>
   );
 }

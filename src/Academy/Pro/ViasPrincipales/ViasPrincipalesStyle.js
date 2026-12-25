@@ -1,307 +1,290 @@
 import styled from "styled-components";
 
-/* ================= PAGE ================= */
+const color = (name) => ({ theme }) => theme.academyUI.colors[name];
+const selected = (on, off) => ({ theme, $active }) =>
+  theme.academyUI.colors[$active ? on : off];
 
 export const PageWrapper = styled.div`
+  --vias-map-height: clamp(480px, 67vh, 640px);
+  --vias-surface: ${color("surface")};
+  --vias-surface-alt: ${color("surfaceAlt")};
+  --vias-text: ${color("text")};
+  --vias-muted: ${color("textSecondary")};
+  --vias-border: ${color("border")};
+  --vias-primary: ${color("primary")};
+  --vias-primary-hover: ${color("primaryHover")};
+  --vias-primary-text: ${color("primaryText")};
+  --vias-primary-soft: ${color("primarySoft")};
+  --vias-primary-soft-text: ${color("primarySoftText")};
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   min-height: 100vh;
-  background: ${({ theme }) => theme.colors?.background || "#0a1528"};
-  padding: ${({ theme }) => theme.spacing.lg};
+  background: ${color("background")};
+  color: ${color("text")};
+  padding: clamp(20px, 3vw, 36px) ${({ theme }) => theme.academyUI.layout.gutter} 48px;
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  /* 🔥 MOBILE FIX */
-  @media (max-width: 768px) {
-    padding: 12px;
+  @media (max-width: 900px) {
+    --vias-map-height: clamp(320px, 52svh, 460px);
+  }
+  @media (max-width: 480px) {
+    --vias-map-height: 330px;
+    padding-top: 20px;
   }
 `;
-/* ================= FRAME (IGUAL QUE REGLAMENTO) ================= */
 
 export const PageFrame = styled.div`
+  box-sizing: border-box;
   width: 100%;
-  max-width: 1350px;
+  min-width: 0;
+  max-width: ${({ theme }) => theme.academyUI.layout.maxWidth};
   margin: 0 auto;
-  padding: 0 40px 24px;
-
-  @media (max-width: 950px) {
-    padding: 0 16px 20px;
-  }
 `;
-
-/* ================= INTRO EDUCATIVA ================= */
 
 export const IntroSection = styled.section`
-  width: 100%;
-  margin-bottom: 20px;
-  padding: 22px 24px;
-  border-radius: 18px;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(7, 18, 38, 0.96) 0%,
-      rgba(8, 16, 31, 0.96) 100%
-    );
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
-  @media (max-width: 768px) {
-    padding: 18px 16px;
-    margin-bottom: 16px;
-  }
-`;
-
-export const IntroBadge = styled.span`
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 12px;
-  border-radius: 999px;
-  margin-bottom: 14px;
-  background: rgba(16, 163, 127, 0.12);
-  border: 1px solid rgba(16, 163, 127, 0.28);
-  color: ${({ theme }) => theme.colors?.greenLight || "#10a37f"};
-  font-size: ${({ theme }) => theme.fontSizes?.xs || "0.8125rem"};
-  font-weight: ${({ theme }) => theme.fontWeights?.medium || 500};
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  margin-bottom: clamp(16px, 2.5vw, 24px);
 `;
 
 export const IntroTitle = styled.h1`
-  margin: 0 0 10px;
-  color: ${({ theme }) => theme.colors?.yellow || "#FFC83D"};
-  font-size: ${({ theme }) => theme.fontSizes?.xl || "1.75rem"};
-  font-weight: ${({ theme }) => theme.fontWeights?.bold || 700};
-  line-height: ${({ theme }) => theme.lineHeights?.heading || 1.22};
-  letter-spacing: ${({ theme }) => theme.letterSpacings?.tight || "-0.02em"};
-
-  @media (max-width: 768px) {
-    font-size: ${({ theme }) => theme.fontSizes?.lg || "1.125rem"};
-  }
+  margin: 0 0 8px;
+  color: ${color("text")};
+  font-size: clamp(1.7rem, 3.3vw, 2.55rem);
+  font-weight: 750;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
 `;
 
 export const IntroSubtitle = styled.p`
-  max-width: 920px;
-  margin: 0 0 16px;
-  color: rgba(229, 231, 235, 0.86);
-  font-size: ${({ theme }) => theme.fontSizes?.md || "1rem"};
-  font-weight: ${({ theme }) => theme.fontWeights?.regular || 400};
-  line-height: ${({ theme }) => theme.lineHeights?.body || 1.65};
-  letter-spacing: ${({ theme }) => theme.letterSpacings?.normal || "-0.01em"};
-
-  @media (max-width: 768px) {
-    font-size: ${({ theme }) => theme.fontSizes?.sm || "0.9375rem"};
-    margin-bottom: 14px;
-  }
+  max-width: 800px;
+  margin: 0;
+  color: ${color("textSecondary")};
+  font-size: 1rem;
+  line-height: 1.6;
 `;
 
+/* Preserve legacy exported components without fixed dark colors. */
+export const IntroBadge = styled.span`
+  display: inline-flex;
+  margin-bottom: 8px;
+  color: ${color("primarySoftText")};
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+`;
 export const IntroStepsBox = styled.div`
-  width: 100%;
-  max-width: 920px;
-  padding: 16px 18px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  margin-bottom: 14px;
-
-  @media (max-width: 768px) {
-    padding: 14px;
-  }
+  margin: 12px 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: ${color("surface")};
+  border: 1px solid ${color("border")};
 `;
-
 export const IntroStepsTitle = styled.h2`
-  margin: 0 0 10px;
-  color: #f9fafb;
-  font-size: ${({ theme }) => theme.fontSizes?.sm || "0.9375rem"};
-  font-weight: ${({ theme }) => theme.fontWeights?.semibold || 600};
-  line-height: 1.2;
-  letter-spacing: ${({ theme }) => theme.letterSpacings?.normal || "-0.01em"};
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: ${color("text")};
 `;
-
 export const IntroStepsList = styled.ul`
   list-style: none;
-  margin: 0;
   padding: 0;
+  margin: 0;
   display: grid;
-  gap: 10px;
+  gap: 8px;
 `;
-
 export const IntroStepItem = styled.li`
   display: flex;
+  gap: 8px;
   align-items: flex-start;
-  gap: 10px;
-  color: #e5e7eb;
-  font-size: ${({ theme }) => theme.fontSizes?.md || "1rem"};
-  font-weight: ${({ theme }) => theme.fontWeights?.regular || 400};
-  line-height: ${({ theme }) => theme.lineHeights?.body || 1.65};
-  letter-spacing: ${({ theme }) => theme.letterSpacings?.normal || "-0.01em"};
-
-  @media (max-width: 768px) {
-    font-size: ${({ theme }) => theme.fontSizes?.sm || "0.9375rem"};
-  }
+  color: ${color("textSecondary")};
 `;
-
 export const StepNumber = styled.span`
-  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
   width: 24px;
   height: 24px;
-  margin-top: 1px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 200, 61, 0.12);
-  border: 1px solid rgba(255, 200, 61, 0.24);
-  color: ${({ theme }) => theme.colors?.yellow || "#FFC83D"};
-  font-size: 0.82rem;
-  font-weight: ${({ theme }) => theme.fontWeights?.bold || 700};
-  line-height: 1;
+  flex: 0 0 24px;
+  border-radius: 8px;
+  background: ${color("primarySoft")};
+  color: ${color("primarySoftText")};
+  font-weight: 700;
 `;
-
 export const BenefitText = styled.p`
-  max-width: 920px;
   margin: 0;
-  color: ${({ theme }) => theme.colors?.greenLight || "#10a37f"};
-  font-size: ${({ theme }) => theme.fontSizes?.sm || "0.9375rem"};
-  font-weight: ${({ theme }) => theme.fontWeights?.medium || 500};
-  line-height: ${({ theme }) => theme.lineHeights?.body || 1.65};
-  letter-spacing: ${({ theme }) => theme.letterSpacings?.normal || "-0.01em"};
-
-  @media (max-width: 768px) {
-    font-size: ${({ theme }) => theme.fontSizes?.xs || "0.8125rem"};
-  }
+  color: ${color("textSecondary")};
+  font-size: 0.9rem;
+  line-height: 1.6;
 `;
-
-/* ================= MAP ================= */
-
-export const MapWrapper = styled.div`
-  width: 100%;
-  height: 100%;
-  min-height: 420px;
-  position: sticky;
-  top: 64px;
-  z-index: 5;
-  background: #08101f;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
-  @media (max-width: 768px) {
-    min-height: 320px;
-  }
-`;
-
-/* ================= GRID ================= */
 
 export const ContentGrid = styled.div`
-  flex: 1;
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 16px;
-  overflow: hidden;
-  background: #0a1528;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 350px);
+  gap: clamp(12px, 2vw, 20px);
+  align-items: start;
+  min-width: 0;
 
-  /* ✅ TABLET */
   @media (max-width: 900px) {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
   }
+`;
+export const MapWrapper = styled.div`
+  box-sizing: border-box;
+  background: ${color("surfaceAlt")};
+  width: 100%;
+  min-width: 0;
+  height: var(--vias-map-height, 420px);
+  position: relative;
+  isolation: isolate;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid ${color("border")};
+  box-shadow: ${({ theme }) => theme.academyUI.shadow.card};
 
-  /* ✅ MOBILE PEQUEÑO (opcional pero PRO) */
-  @media (max-width: 520px) {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+  /* The cartography and Leaflet controls remain unfiltered in both themes. */
+  & > div { box-sizing: border-box; }
+  & button:focus-visible {
+    outline: 2px solid ${color("focus")};
+    outline-offset: 3px;
   }
 `;
 
-/* ================= LIST COLUMN ================= */
+export const MapFallback = styled.div`
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: ${color("textSecondary")};
+  background: ${color("surfaceAlt")};
+`;
+
+export const SidebarColumn = styled.aside`
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: var(--vias-map-height, 420px);
+  overflow: hidden;
+  padding: 16px;
+  gap: 12px;
+  background: ${color("surface")};
+  border: 1px solid ${color("border")};
+  border-radius: 18px;
+  box-shadow: ${({ theme }) => theme.academyUI.shadow.card};
+
+  @media (max-width: 900px) {
+    height: auto;
+    overflow: visible;
+  }
+`;
+
+export const SidebarTitle = styled.h2`
+  margin: 0;
+  color: ${color("text")};
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+`;
+export const CategoryGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  flex: 0 0 auto;
+  @media (max-width: 340px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+`;
+export const SidebarItem = styled.button`
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 44px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid ${selected("primary", "border")};
+  background: ${selected("primarySoft", "surfaceAlt")};
+  color: ${selected("primarySoftText", "textSecondary")};
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  &:hover { border-color: ${color("primary")}; color: ${color("primarySoftText")}; }
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 2px; }
+`;
 
 export const ListColumn = styled.div`
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
-  padding: 20px 12px 20px 20px;
-  gap: 16px;
+  gap: 10px;
+  border-top: 1px solid ${color("border")};
+  padding-top: 12px;
 
   @media (max-width: 900px) {
-    padding: 20px 0 8px;
+    flex: none;
   }
 `;
-
-/* ================= SIDEBAR COLUMN ================= */
-
-export const SidebarColumn = styled.div`
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  padding: 20px 20px 20px 12px;
-  gap: 12px;
-
-  @media (max-width: 900px) {
-    padding: 8px 0 20px;
-  }
-`;
-
-/* ================= TITLES ================= */
-
-export const SectionTitle = styled.h2`
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors?.yellow || "#FFC83D"};
-  margin-bottom: 8px;
-
-  @media (max-width: 768px) {
-    font-size: 1.1rem;
-  }
-`;
-
-export const SidebarTitle = styled.h3`
+export const SectionTitle = styled.h3`
   font-size: 1rem;
   font-weight: 700;
-  color: ${({ theme }) => theme.colors?.greenLight || "#10a37f"};
-  margin-bottom: 6px;
+  line-height: 1.35;
+  color: ${color("text")};
+  margin: 0;
+  overflow-wrap: anywhere;
 `;
-
-/* ================= LIST ================= */
-
+export const EmptyMessage = styled.p`
+  margin: 0;
+  padding: 12px;
+  background: ${color("surfaceAlt")};
+  color: ${color("textSecondary")};
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+`;
 export const DirectionsList = styled.ul`
   list-style: none;
-  padding: 0;
+  padding: 3px 4px 3px 3px;
   margin: 0;
-`;
-
-export const DirectionItem = styled.li`
-  padding: 14px 16px;
-  border-radius: 12px;
-  cursor: pointer;
-  color: #e5e7eb;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: 0.2s ease;
-
-  &:hover {
-    background: rgba(255, 200, 61, 0.08);
-    border-color: ${({ theme }) => theme.colors?.yellow || "#FFC83D"};
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  @media (max-width: 900px) {
+    overflow: visible;
   }
 `;
-
-/* ================= SIDEBAR ITEM ================= */
-
-export const SidebarItem = styled.button`
+export const DirectionItem = styled.li`
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+`;
+export const DirectionButton = styled.button`
+  box-sizing: border-box;
   width: 100%;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid
-    ${({ $active }) =>
-      $active ? "rgba(16,163,127,0.6)" : "rgba(255,255,255,0.08)"};
-  background: ${({ $active }) =>
-    $active ? "rgba(16,163,127,0.15)" : "transparent"};
-  color: ${({ $active }) => ($active ? "#10a37f" : "#e5e7eb")};
+  min-height: 44px;
+  border: 1px solid ${selected("primary", "border")};
+  border-radius: 10px;
+  background: ${selected("primarySoft", "surface")};
+  color: ${selected("primarySoftText", "text")};
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: inherit;
+  font-size: 0.9rem;
   font-weight: 600;
   text-align: left;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
   cursor: pointer;
-  transition: 0.2s ease;
-
-  &:hover {
-    background: rgba(16, 163, 127, 0.15);
-  }
+  & > span { min-width: 0; }
+  & > span:last-child { color: ${color("primarySoftText")}; flex: 0 0 auto; }
+  &:hover { background: ${color("primarySoft")}; border-color: ${color("primary")}; }
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 2px; }
 `;

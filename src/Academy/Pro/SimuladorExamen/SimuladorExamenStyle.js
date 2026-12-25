@@ -1,85 +1,75 @@
+// Academia TaxiRadar24 · 03.03.10 — Simulador unificado DEMO y PRO
 import styled from "styled-components";
 
+const color = (key) => ({ theme }) => theme.academyUI.colors[key];
+const layout = (key) => ({ theme }) => theme.academyUI.layout[key];
+const shadow = (key) => ({ theme }) => theme.academyUI.shadow[key];
+
 export const Page = styled.div`
+  /* Variables locales para los estilos de presentación que conserva el JSX. */
+  --sim-text: ${color("text")};
+  --sim-secondary: ${color("textSecondary")};
+  --sim-muted: ${color("textMuted")};
+  --sim-surface-alt: ${color("surfaceAlt")};
+  --sim-border: ${color("border")};
+  --sim-primary-soft: ${color("primarySoft")};
+  --sim-primary-text: ${color("primarySoftText")};
+  --sim-success: ${color("success")};
+  --sim-success-soft: ${color("successSoft")};
+  --sim-danger: ${color("danger")};
+  --sim-danger-soft: ${color("dangerSoft")};
+
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   min-height: 100vh;
-  background: #061224;
-  padding: clamp(10px, 4vw, 24px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  @media (max-width: 768px) {
-    padding: 16px;
-  }
-
-  @media (max-width: 480px) {
-    padding: 12px;
-  }
+  background: ${color("background")};
+  color: ${color("text")};
+  padding: clamp(24px, 4vw, 48px) ${layout("gutter")} 64px;
 `;
 
 export const Shell = styled.div`
-  width: 92%;
-  max-width: 1180px;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 20px;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
-  overflow: hidden;
-
-  @media (max-width: 768px) {
-    width: 100%;
-  }
+  width: 100%;
+  min-width: 0;
+  max-width: ${layout("maxWidth")};
+  margin: 0 auto;
 `;
 
 export const Content = styled.div`
-  padding: 22px;
-
-  @media (max-width: 768px) {
-    padding: 18px;
-  }
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 `;
 
-/* ============================================================
-   HERO
-============================================================ */
-
 export const HeroTitle = styled.h1`
-  margin: 0 0 8px;
-  color: #ffc83d;
-  font-size: clamp(1.9rem, 3vw, 2.75rem);
-  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+  color: ${color("text")};
+  font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+  letter-spacing: -0.035em;
   font-weight: 800;
-  line-height: 1.08;
-
-  @media (max-width: 768px) {
-    font-size: 1.75rem;
-  }
+  line-height: 1.14;
+  overflow-wrap: anywhere;
 `;
 
 export const HeroSub = styled.p`
-  margin: 0 0 18px;
-  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 clamp(20px, 3vw, 28px);
+  color: ${color("textSecondary")};
   font-size: 1rem;
-  font-weight: 400;
   line-height: 1.65;
-  letter-spacing: -0.01em;
-  max-width: 980px;
+  max-width: 88ch;
 `;
 
 export const Card = styled.div`
-  background:
-    radial-gradient(circle at top left, rgba(20, 184, 166, 0.10), transparent 34%),
-    radial-gradient(circle at top right, rgba(59, 130, 246, 0.08), transparent 30%),
-    #0c1930;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  padding: 18px;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.24);
-
-  @media (max-width: 768px) {
-    padding: 12px;
-  }
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background: ${color("surface")};
+  color: ${color("text")};
+  border: 1px solid ${color("border")};
+  border-radius: 16px;
+  padding: clamp(16px, 2.6vw, 28px);
+  box-shadow: ${shadow("card")};
+  overflow-wrap: anywhere;
 `;
 
 export const Row = styled.div`
@@ -87,223 +77,190 @@ export const Row = styled.div`
   gap: 12px;
   flex-wrap: wrap;
   align-items: center;
+  min-width: 0;
 `;
 
 export const Chip = styled.button`
-  padding: 12px 16px;
-  border-radius: 999px;
-  border: 1px solid
-    ${({ active }) =>
-      active ? "rgba(16,163,127,0.30)" : "rgba(255,255,255,0.08)"};
-
-  background: ${({ active }) =>
-    active
-      ? "linear-gradient(135deg, #10a37f, #58e63d)"
-      : "rgba(255,255,255,0.04)"};
-
-  color: ${({ active }) => (active ? "#081325" : "#f5f7fb")};
+  box-sizing: border-box;
+  min-height: 76px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid ${({ theme, active }) => theme.academyUI.colors[active ? "primary" : "border"]};
+  background: ${({ theme, active }) => theme.academyUI.colors[active ? "primarySoft" : "surface"]};
+  color: ${({ theme, active }) => theme.academyUI.colors[active ? "primarySoftText" : "text"]};
+  font: inherit;
   font-weight: 700;
-  font-size: 1rem;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.35;
   cursor: pointer;
-  transition: 0.2s ease;
+  text-align: left;
+  white-space: normal;
 
-  &:hover {
-    filter: brightness(1.05);
-    transform: translateY(-1px);
+  &:hover:not(:disabled) {
+    border-color: ${color("primary")};
   }
-
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 3px; }
   &:disabled {
-    opacity: 0.55;
+    background: ${color("surfaceAlt")};
+    color: ${color("textMuted")};
+    border-color: ${color("border")};
     cursor: not-allowed;
-    transform: none;
   }
 `;
 
 export const CTA = styled.button`
-  padding: 14px 18px;
-  border-radius: 14px;
-  border: 0;
-  background: linear-gradient(135deg, #10a37f, #58e63d);
-  color: #081325;
-  font-weight: 800;
-  font-size: 1rem;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid ${color("primary")};
+  background: ${color("primary")};
+  color: ${color("primaryText")};
+  font: inherit;
+  font-weight: 750;
+  line-height: 1.4;
   cursor: pointer;
-  transition: 0.2s ease;
-  box-shadow:
-    0 0 14px rgba(34, 197, 94, 0.18),
-    0 8px 20px rgba(34, 197, 94, 0.18);
+  white-space: normal;
 
-  &:hover {
-    filter: brightness(1.06);
-    transform: translateY(-1px);
-  }
-
+  &:hover:not(:disabled) { background: ${color("primaryHover")}; }
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 3px; }
   &:disabled {
-    opacity: 0.55;
+    border-color: ${color("border")};
+    background: ${color("surfaceAlt")};
+    color: ${color("textMuted")};
     cursor: not-allowed;
-    transform: none;
   }
+  @media (max-width: 480px) { flex: 1 1 auto; }
 `;
 
 export const Ghost = styled.button`
-  padding: 14px 18px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.92);
-  font-weight: 600;
-  font-size: 1rem;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid ${color("border")};
+  background: ${color("surface")};
+  color: ${color("text")};
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.4;
   cursor: pointer;
-  transition: 0.2s ease;
+  white-space: normal;
 
-  &:hover {
-    filter: brightness(1.06);
-    transform: translateY(-1px);
-  }
-
+  &:hover:not(:disabled) { border-color: ${color("primary")}; background: ${color("surfaceAlt")}; }
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 3px; }
   &:disabled {
-    opacity: 0.45;
+    color: ${color("textMuted")};
+    background: ${color("surfaceAlt")};
     cursor: not-allowed;
-    transform: none;
   }
+  @media (max-width: 480px) { flex: 1 1 auto; }
 `;
 
 export const Divider = styled.div`
+  width: 100%;
   height: 1px;
-  background: rgba(255, 255, 255, 0.08);
-  margin: 18px 0;
+  background: ${color("border")};
+  margin: 20px 0;
 `;
-
-/* ============================================================
-   EXAM QUESTION
-============================================================ */
 
 export const QMeta = styled.div`
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  align-items: baseline;
-  margin-bottom: 10px;
-
-  @media (max-width: 620px) {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 20px;
 `;
 
 export const QIndex = styled.div`
-  color: #ffc83d;
-  font-weight: 700;
-  font-size: 0.94rem;
-  letter-spacing: 0.02em;
-  line-height: 1.3;
-  opacity: 0.95;
+  color: ${color("primarySoftText")};
+  background: ${color("primarySoft")};
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-weight: 750;
+  font-size: .9rem;
+  line-height: 1.35;
 `;
 
 export const QMetaRight = styled.div`
-  font-size: 0.94rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: 1.35;
-  opacity: 0.82;
-  color: rgba(255, 255, 255, 0.68);
+  color: ${color("textSecondary")};
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.5;
 `;
 
 export const QText = styled.div`
-  color: #f5f7fb;
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.65;
-  letter-spacing: -0.02em;
-  max-width: 720px;
-
-  @media (max-width: 720px) {
-    font-size: 1.12rem;
-  }
+  color: ${color("text")};
+  font-size: clamp(1.15rem, 2.1vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  max-width: 78ch;
+  overflow-wrap: anywhere;
 `;
 
 export const Options = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-
-  @media (max-width: 860px) {
-    grid-template-columns: 1fr;
-  }
 `;
 
 export const Option = styled.button`
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  display: block;
   text-align: left;
-  padding: 13px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.04);
-  color: #f5f7fb;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid ${({ theme, selected, state }) => theme.academyUI.colors[state === "correct" ? "success" : state === "wrong" ? "danger" : selected ? "primary" : "border"]};
+  background: ${({ theme, selected, state }) => theme.academyUI.colors[state === "correct" ? "successSoft" : state === "wrong" ? "dangerSoft" : selected ? "primarySoft" : "surface"]};
+  color: ${({ theme, selected, state }) => theme.academyUI.colors[state === "correct" ? "success" : state === "wrong" ? "danger" : selected ? "primarySoftText" : "text"]};
+  font: inherit;
   font-weight: 500;
-  font-size: 1rem;
   line-height: 1.65;
-  letter-spacing: -0.01em;
   cursor: pointer;
-  transition: 0.2s ease;
+  white-space: normal;
+  overflow-wrap: anywhere;
 
   strong {
     font-weight: 800;
+    color: inherit;
   }
 
-  ${({ selected }) =>
-    selected &&
-    `
-      border-color: #10a37f;
-      box-shadow: 0 0 0 3px rgba(16,163,127,0.15);
-    `}
-
-  ${({ state }) =>
-    state === "correct" &&
-    `
-      border-color: #10a37f;
-      background: rgba(16,163,127,0.15);
-    `}
-
-  ${({ state }) =>
-    state === "wrong" &&
-    `
-      border-color: #ff5b5b;
-      background: rgba(255,91,91,0.12);
-    `}
-
-  &:hover {
-    filter: brightness(1.05);
-    transform: translateY(-1px);
-  }
+  &:hover:not(:disabled) { border-color: ${({ theme, state }) => theme.academyUI.colors[state === "correct" ? "success" : state === "wrong" ? "danger" : "primary"]}; }
+  &:focus-visible { outline: 2px solid ${color("focus")}; outline-offset: 3px; }
 `;
 
 export const Footer = styled.div`
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 20px;
   flex-wrap: wrap;
 `;
 
 export const Progress = styled.div`
-  margin-top: 14px;
-  height: 10px;
+  box-sizing: border-box;
+  margin-top: 20px;
+  height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: ${color("surfaceAlt")};
+  border: 1px solid ${color("border")};
   overflow: hidden;
 `;
 
 export const ProgressFill = styled.div`
   height: 100%;
   width: ${({ value }) => `${value}%`};
-  background: linear-gradient(90deg, #10a37f, #58e63d);
-  transition: width 0.25s ease;
+  border-radius: 999px;
+  background: ${color("primary")};
+  transition: width .2s ease;
+  @media (prefers-reduced-motion: reduce) { transition: none; }
 `;

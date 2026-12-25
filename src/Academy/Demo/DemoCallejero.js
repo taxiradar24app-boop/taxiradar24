@@ -1,369 +1,104 @@
-import React, { useEffect, useMemo, useState } from "react";
-import useCallejeroPalma from "./../Pro/CallejeroPalma/useCallejeroPalma";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "@/context/AuthContext";
+import React,{useEffect,useRef,useState} from "react";
+import {bank,draw,time,close,format} from "../Pro/CallejeroPalma/manual";
+import {ManualList} from "../Pro/CallejeroPalma/CallejeroPalmaStyle";
+import {useAuth} from "@/context/AuthContext";
+import {useNavigate} from "react-router-dom";
 import useDemoCallejero from "@/hooks/UseDemoCallejero";
-import DemoUnlockBar from "./DemoUnlockBar";
+import data from "../Pro/CallejeroPalma/callejero_respuestas.json";
+const pool=bank(data);
 
-import {
-  PageWrapper,
-  SectionHeader,
-  SectionTitle,
-  AttemptsInfo,
-  Timer,
-  StartButton,
-  IntroCard,
-  IntroTitle,
-  IntroLead,
-  IntroGrid,
-  IntroColumn,
-  IntroBlock,
-  IntroBlockTitle,
-  IntroText,
-  IntroList,
-  IntroListItem,
-  IntroExamples,
-  IntroExampleTitle,
-  IntroHint,
-  IntroFooter,
-  MainGrid,
-  ExamColumn,
-  CalleCard,
-  CalleTitle,
-  InputsRow,
-  CalleInput,
-  SubmitButton,
-  Sidebar,
-  SidebarTitle,
-  SidebarText,
-  ResultBox,
-  RetryButton,
-  LockBox,
-} from "./DemoCallejeroStyle";
+export default function DemoCallejero(){
+  const {user}=useAuth();
+  const navigate=useNavigate();
+  if(!user?.uid)return <ManualList className="tr24-lista">
+    <h1>Callejero de Palma</h1>
+    <button className="primary" onClick={()=>navigate("/login",{state:{from:"/academia/demo/callejero",reason:"demo"}})}>Iniciar sesión para practicar</button>
+  </ManualList>;
+  return <Demo key={user.uid} uid={user.uid}/>;
+}
 
-export default function DemoCallejero() {
-  const { calles, loading, error, refetch } = useCallejeroPalma();
-
-  const navigate = useNavigate();
-  const { user } = useAuth();
-  const uid = user?.uid || null;
-
-  const {
-    loadingDemo,
-    maxAttempts,
-    remainingAttempts,
-    isLocked,
-    registerAttempt,
-  } = useDemoCallejero(uid);
-
-  const [hasStarted, setHasStarted] = useState(false);
-  const [respuestas, setRespuestas] = useState({});
-  const [resultado, setResultado] = useState(null);
-  const [tiempoRestante, setTiempoRestante] = useState(600);
-
-  const bloqueado = isLocked;
-
-  const minutos = useMemo(
-    () => Math.floor(tiempoRestante / 60),
-    [tiempoRestante]
-  );
-
-  const segundos = useMemo(
-    () => String(tiempoRestante % 60).padStart(2, "0"),
-    [tiempoRestante]
-  );
-
-  const handleStartDemo = () => {
-    if (!user) {
-      navigate("/login", {
-        state: { from: "/academia/demo/callejero", reason: "demo" },
-      });
-      return;
-    }
-
-    if (bloqueado || remainingAttempts <= 0) return;
-
-    setHasStarted(true);
-  };
-
-  const handleChange = (id, field, value) => {
-    setRespuestas((prev) => ({
-      ...prev,
-      [id]: { ...prev[id], [field]: value },
-    }));
-  };
-
-  const corregir = () => {
-    const resultados = (calles || []).map((c) => {
-      const r = respuestas[c.id] || {};
-
-      const correcto =
-        Number(r.plano_num) === c.plano_num &&
-        (r.plano_letra || "").toUpperCase() === c.plano_letra.toUpperCase() &&
-        Number(r.plano_numero) === c.plano_numero;
-
-      return { ...c, correcto };
-    });
-
-    const aciertos = resultados.filter((r) => r.correcto).length;
-    const nota = ((aciertos / (calles?.length || 1)) * 10).toFixed(1);
-
-    setResultado({ lista: resultados, aciertos, nota });
-  };
-
-  const finalizarFlujo = async () => {
-    if (!user || bloqueado || resultado) return;
-
-    corregir();
-    await registerAttempt();
-  };
-
-  useEffect(() => {
-    if (!hasStarted) return;
-    if (resultado) return;
-    if (loading || error || loadingDemo) return;
-    if (bloqueado) return;
-
-    const timer = setInterval(() => {
-      setTiempoRestante((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          finalizarFlujo();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [hasStarted, resultado, loading, error, loadingDemo, bloqueado]);
-
-  const handleRetry = async () => {
-    if (remainingAttempts <= 0) return;
-
-    setResultado(null);
-    setTiempoRestante(600);
-    setRespuestas({});
-    setHasStarted(false);
-    await refetch();
-  };
-
-  if (loading) return <p>Cargando ejercicio...</p>;
-  if (error) return <p>Error al cargar el callejero.</p>;
-
-  return (
-    <PageWrapper>
-      <SectionHeader>
-        <SectionTitle>🗺️ Callejero de Palma</SectionTitle>
-
-        <AttemptsInfo>
-          Intentos disponibles: <strong>{loadingDemo ? "..." : remainingAttempts}</strong> de{" "}
-          {maxAttempts}
-        </AttemptsInfo>
-
-        {!bloqueado && !resultado && (
-          <>
-            <Timer>
-              ⏳ Tiempo restante: {minutos}:{segundos}
-            </Timer>
-
-            {!hasStarted && (
-              <StartButton type="button" onClick={handleStartDemo}>
-                Iniciar tiempo
-              </StartButton>
-            )}
-          </>
-        )}
-      </SectionHeader>
-
-      {bloqueado ? (
-        <LockBox>
-          🔒 Has agotado los intentos DEMO del Callejero.
-          <br />
-          Accede a <strong>Academia PRO</strong> para entrenar sin límites.
-        </LockBox>
-      ) : !hasStarted ? (
-        <IntroCard>
-          <IntroTitle>Ejercicio oficial · 3 intentos disponibles</IntroTitle>
-
-          <IntroLead>
-            Este ejercicio reproduce el formato real del examen municipal de
-            callejero de Palma.
-          </IntroLead>
-
-          <IntroGrid>
-            <IntroColumn>
-              <IntroBlock>
-                <IntroBlockTitle>Antes de comenzar</IntroBlockTitle>
-
-                <IntroText>
-                  Antes de empezar te pediremos iniciar sesión o crear una cuenta
-                  gratuita.
-                </IntroText>
-
-                <IntroText>
-                  Esto nos permite guardar tus intentos, mostrar tu progreso y
-                  ofrecerte una experiencia de aprendizaje más completa.
-                </IntroText>
-
-                <IntroHint>
-                  💡 Ten tu callejero oficial de Palma a mano antes de pulsar el
-                  botón. El intento empezará cuando comiences el ejercicio.
-                </IntroHint>
-              </IntroBlock>
-            </IntroColumn>
-
-            <IntroColumn>
-              <IntroBlock>
-                <IntroBlockTitle>📍 Formato de respuesta obligatorio</IntroBlockTitle>
-
-                <IntroText>
-                  Para que una respuesta sea considerada correcta, debes indicar
-                  los tres datos completos del callejero oficial:
-                </IntroText>
-
-                <IntroList>
-                  <IntroListItem>Plano (número)</IntroListItem>
-                  <IntroListItem>Letra de la cuadrícula</IntroListItem>
-                  <IntroListItem>Número de la cuadrícula</IntroListItem>
-                </IntroList>
-
-                <IntroExamples>
-                  <IntroExampleTitle>Ejemplos válidos (1 punto)</IntroExampleTitle>
-                  <IntroText>
-                    Carrer Nuredduna nº 3 → <strong>25 – D1</strong>
-                    <br />
-                    Carrer Nuredduna nº 3 → <strong>P25 – D1</strong>
-                  </IntroText>
-                </IntroExamples>
-
-                <IntroExamples>
-                  <IntroExampleTitle>Ejemplos incorrectos (0 puntos)</IntroExampleTitle>
-                  <IntroText>
-                    • Solo cuadrícula (<em>D1</em>)
-                    <br />
-                    • Solo plano (<em>25</em>)
-                    <br />
-                    • Datos incompletos o incorrectos
-                  </IntroText>
-                </IntroExamples>
-
-                <IntroHint>
-                  ⚠️ Cualquier dato incompleto o erróneo supone 0 puntos, aunque
-                  parte de la respuesta sea correcta.
-                </IntroHint>
-              </IntroBlock>
-            </IntroColumn>
-          </IntroGrid>
-
-      <IntroFooter>
-  <StartButton type="button" onClick={handleStartDemo}>
-    Iniciar tiempo
-  </StartButton>
-</IntroFooter>
-        </IntroCard>
-      ) : (
-        <MainGrid>
-          <ExamColumn>
-            {!resultado ? (
-              <form
-                onSubmit={async (e) => {
-                  e.preventDefault();
-                  await finalizarFlujo();
-                }}
-              >
-                {(calles || []).map((c) => (
-                  <CalleCard key={c.id}>
-                    <CalleTitle>
-                      {c.tipo} {c.nombre} Nº {c.numero}
-                    </CalleTitle>
-
-                    <InputsRow>
-                      <CalleInput
-                        type="number"
-                        placeholder="Plano"
-                        value={respuestas?.[c.id]?.plano_num || ""}
-                        onChange={(e) =>
-                          handleChange(c.id, "plano_num", e.target.value)
-                        }
-                      />
-                      <CalleInput
-                        type="text"
-                        placeholder="Letra"
-                        maxLength={1}
-                        value={respuestas?.[c.id]?.plano_letra || ""}
-                        onChange={(e) =>
-                          handleChange(c.id, "plano_letra", e.target.value)
-                        }
-                      />
-                      <CalleInput
-                        type="number"
-                        placeholder="Nº"
-                        value={respuestas?.[c.id]?.plano_numero || ""}
-                        onChange={(e) =>
-                          handleChange(c.id, "plano_numero", e.target.value)
-                        }
-                      />
-                    </InputsRow>
-                  </CalleCard>
-                ))}
-
-                <SubmitButton type="submit" disabled={loadingDemo}>
-                  Finalizar ejercicio
-                </SubmitButton>
-              </form>
-            ) : (
-              <ResultBox>
-                <h3>Resultado del intento</h3>
-                <p>
-                  ✅ Aciertos: {resultado.aciertos} / {calles.length}
-                </p>
-                <p>🏆 Nota: {resultado.nota} / 10</p>
-
-                {remainingAttempts > 0 && (
-                  <RetryButton type="button" onClick={handleRetry}>
-                    🔁 Reintentar
-                  </RetryButton>
-                )}
-              </ResultBox>
-            )}
-          </ExamColumn>
-
-          <Sidebar>
-            <SidebarTitle>Reglas – Ejercicio oficial</SidebarTitle>
-
-            <SidebarText>
-              Este ejercicio sigue el formato del examen oficial y puntúa como en
-              la prueba real.
-            </SidebarText>
-
-            <SidebarText>
-              <strong>📍 Para acertar, debes escribir:</strong>
-              <br />• Plano
-              <br />• Letra
-              <br />• Número
-            </SidebarText>
-
-            <SidebarText>
-              <strong>Ejemplo correcto:</strong>
-              <br />
-              Carrer Nuredduna nº 3 → <strong>25 – D1</strong>
-            </SidebarText>
-
-            <SidebarText>
-              <strong>⚠️ Importante:</strong>
-              <br />
-              Si falta un dato o es incorrecto, la respuesta se considera
-              incorrecta.
-            </SidebarText>
-
-            <SidebarText>
-              Consejo: responde con calma, revisa bien cada dato y apóyate en el
-              callejero oficial.
-            </SidebarText>
-          </Sidebar>
-        </MainGrid>
-      )}
-    </PageWrapper>
-  );
+function Demo({uid}){
+  const key="tr24:callejero:demo:v3:"+uid;
+  const count=10;
+  const storage=()=>window.localStorage;
+  const [s,set]=useState(()=>{
+    try{return JSON.parse(storage().getItem(key))||{};}catch{return {};}
+  });
+  const [now,tick]=useState(Date.now);
+  const {quota,error,retry}=useDemoCallejero(uid,s.end!=null?s.id:null);
+  const [message,msg]=useState("");
+  const ref=useRef(null);
+  const active=!!s.rows;
+  const v=active?time(s,now):null;
+  function persist(next){
+    try{storage().setItem(key,JSON.stringify(next));}
+    catch{msg("No se pudo conservar el ejercicio en este navegador. Comprueba el almacenamiento.");}
+    set(next);
+  }
+  useEffect(()=>{
+    const sync=e=>{if(e.key===key&&e.newValue){try{set(JSON.parse(e.newValue));tick(Date.now());}catch{}}};
+    window.addEventListener("storage",sync);
+    return ()=>window.removeEventListener("storage",sync);
+  },[key]);
+  useEffect(()=>{
+    if(!active||s.end!=null)return;
+    const update=()=>{
+      const t=Date.now();tick(t);
+      if(time(s,t).done)persist(close(s,t));
+    };
+    update();
+    const timer=setInterval(update,200);
+    document.addEventListener("visibilitychange",update);
+    window.addEventListener("pageshow",update);
+    return ()=>{
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange",update);
+      window.removeEventListener("pageshow",update);
+    };
+  },[s,active]);
+  useEffect(()=>{
+    const el=ref.current;
+    const position=()=>{
+      const top=Math.max(0,...Array.from(new Set([...document.querySelectorAll('header,nav,[role="banner"]'),...document.elementsFromPoint(window.innerWidth/2,8)])).filter(h=>!el.contains(h)&&["fixed","sticky"].includes(getComputedStyle(h).position)&&h.getBoundingClientRect().top<=12).map(h=>h.getBoundingClientRect().bottom));
+      el.style.setProperty("--calle-top",Math.min(top,window.innerHeight/3)+"px");
+    };
+    position();window.addEventListener("resize",position);
+    el.scrollIntoView({block:"start"});position();
+    return ()=>window.removeEventListener("resize",position);
+  },[active,s.end,quota]);
+  function start(){
+    const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+    const rows=draw(pool,s.previous,Math.random,count);
+    const start=Date.now();
+    tick(start);msg("");persist({id,start,rows,end:null,score:null});
+  }
+  function next(){
+    msg("");persist({previous:s.rows.map(x=>x.key),lastTime:v.seconds});
+  }
+  const accepted=quota?.ids.includes(s.id);
+  const blocked=quota?.used>=3&&!accepted;
+  return <ManualList className="tr24-lista" ref={ref} style={{scrollMarginTop:"var(--calle-top, 5rem)"}}>
+    
+    {error?<><p role="alert">No se pudo confirmar el intento. Comprueba tu conexión.</p><button onClick={retry}>Reintentar</button></>:
+      !quota?<p>Consultando intentos…</p>:
+      blocked?<p>Has completado los tres intentos de la DEMO.</p>:
+      v?.done&&!accepted?<p role="status">Confirmando intento…</p>:
+      !active?<><h1>Callejero de Palma</h1>
+      <p>DEMO · Intentos disponibles {3-quota.used} de 3</p>
+      <p>Prepara papel, lápiz y callejero. Tienes 10 minutos para localizar {count} direcciones. Anota el plano, la letra y el número de cuadrícula. Ejemplo: 25 – D1.</p>
+      {s.lastTime!=null&&<p>Último tiempo en este dispositivo · {format(s.lastTime)}</p>}
+      {count>0&&pool.length>=count?<button className="primary" onClick={start}>Comenzar examen</button>:<p>Faltan direcciones válidas.</p>}</>:
+      <>
+      {v.done?<><h1>{v.left?"Soluciones":"Tiempo agotado · Soluciones"}</h1>
+      <p>Tiempo empleado {format(v.seconds)} · Restante {format(v.left)}</p></>:
+      <header style={{color:v.color}}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg><strong role="timer" aria-label="Tiempo restante">{format(v.left)}</strong></header>}
+      <ol className={v.done?"answers":""}>{s.rows.map((x,i)=><li key={x.key}><small>{String(i+1).padStart(2,"0")}</small><span>{x.label}</span>{v.done&&<b>{x.solution}</b>}</li>)}</ol>
+      {!v.done?<button onClick={()=>{if(window.confirm("¿Finalizar y ver las soluciones?"))persist(close(s,Date.now()));}}>Finalizar examen</button>:
+      <><p>Autoevaluación voluntaria · Un acierto por cada respuesta completa.</p>
+      <div className="actions">{Array.from({length:11},(_,n)=><button key={n} aria-pressed={s.score===n} onClick={()=>persist({...s,score:n})}>{n}</button>)}</div>
+      <p role="status">{s.score==null?"La nota solo se conserva en este navegador.":"Autoevaluación "+s.score+"/10"}</p>
+      {quota.used<3?<button onClick={next}>Nuevo ejercicio</button>:<p>Has completado los tres intentos de la DEMO.</p>}</>}
+      </>}
+    {message&&<p role="alert">{message}</p>}
+  </ManualList>;
 }

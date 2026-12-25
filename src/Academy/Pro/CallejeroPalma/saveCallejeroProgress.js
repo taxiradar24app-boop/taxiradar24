@@ -19,16 +19,10 @@ import {
   doc,
   runTransaction,
   serverTimestamp,
-  addDoc,
+  Timestamp,
 } from "firebase/firestore";
 
 import { getDb } from "./../../../services/firebaseConfig";
-
-async function load() {
-  const db = await getDb();
-
-  const ref = doc(db, "users", uid);
-}
 
 // ==============================
 // Helpers
@@ -79,10 +73,17 @@ export default async function saveCallejeroProgress({
   timeUsedSec = 0,
   failedStreets = [],
   isDemo = false,
+  manualId = null,
 }) {
   try {
     if (!uid) return { ok: false, error: "Missing uid" };
 
+    const db = await getDb();
+    const manual = manualId !== null;
+    if(manual && (!/^[a-f0-9]{32}$/.test(manualId) || total!==10 ||
+      !Number.isInteger(correct) || correct<0 || correct>10 ||
+      !Number.isInteger(timeUsedSec) || timeUsedSec<0 || timeUsedSec>600))
+      throw Error("Intento manual inválido");
     const t = Number(total || 10);
     const c = clamp(Number(correct || 0), 0, t);
     const score10 = round1((c / t) * 10); // 0..10
@@ -98,6 +99,7 @@ export default async function saveCallejeroProgress({
     const attemptsColRef = collection(db, "progress", uid, "callejeroAttempts");
 
     const attemptDoc = {
+      ...(manual ? {source:"autoevaluacion"} : {}),
       createdAt: serverTimestamp(),
       clientAt: Date.now(),
       correct: c,
@@ -109,7 +111,7 @@ export default async function saveCallejeroProgress({
       isDemo: !!isDemo,
     };
 
-    const attemptRef = await addDoc(attemptsColRef, attemptDoc);
+    const attemptRef = manual ? doc(attemptsColRef,manualId) : doc(attemptsColRef);
 
     // --------------------------------------------
     // 2) Actualizamos resumen en progress/{uid}.callejero (siempre pequeño)
@@ -121,6 +123,14 @@ export default async function saveCallejeroProgress({
     const WEAK_TOP_N = 30; // top 30 calles problemáticas
 
     await runTransaction(db, async (tx) => {
+      if (manual) {
+        const saved = await tx.get(attemptRef);
+        if (saved.exists()) {
+          if (saved.data().correct!==c || saved.data().timeUsedSec!==timeUsedSec)
+            throw Error("Intento ya guardado con otros datos");
+          return;
+        }
+      }
       const snap = await tx.get(progressRef);
       const data = snap.exists() ? snap.data() : {};
       const callejero = data?.callejero && typeof data.callejero === "object" ? data.callejero : {};
@@ -151,7 +161,8 @@ export default async function saveCallejeroProgress({
         ...recent,
         {
           attemptId: attemptRef.id,
-          at: serverTimestamp(),
+          at: Timestamp.now(),
+          ...(manual ? {source:"autoevaluacion"} : {}),
           score: score10,
           percent,
           correct: c,
@@ -199,6 +210,7 @@ export default async function saveCallejeroProgress({
         },
       };
 
+      tx.set(attemptRef, attemptDoc);
       tx.set(progressRef, update, { merge: true });
     });
 
