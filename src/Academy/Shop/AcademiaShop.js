@@ -2,7 +2,10 @@
 import React from "react";
 import { useSmartNavigation } from "@/utils/SmartNavigation";
 import { useThemeMode } from "@/context/ThemeContext";
+import { useAuth } from "@/context/AuthContext";
+
 import AcademyThemeSelector from "@/components/Academy/AcademyThemeSelector";
+import UserMenu from "@/components/UserMenu/UserMenu";
 
 import {
   Landing,
@@ -11,6 +14,7 @@ import {
   Brand,
   BrandLogo,
   BrandWordmark,
+  HeaderActions,
   Content,
   Eyebrow,
   HeroText,
@@ -47,6 +51,8 @@ const MODULES = [
 export default function AcademiaShop() {
   const { goAcademyPro, goDemo, goHome } = useSmartNavigation();
 
+  const { user } = useAuth();
+
   const { preference, setThemePreference } = useThemeMode();
 
   return (
@@ -73,10 +79,14 @@ export default function AcademiaShop() {
             </BrandWordmark>
           </Brand>
 
-          <AcademyThemeSelector
-            value={preference}
-            onChange={setThemePreference}
-          />
+          <HeaderActions>
+            <AcademyThemeSelector
+              value={preference}
+              onChange={setThemePreference}
+            />
+
+            {user && <UserMenu />}
+          </HeaderActions>
         </HeaderInner>
       </Header>
 

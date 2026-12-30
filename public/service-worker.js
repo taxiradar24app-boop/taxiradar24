@@ -1,4 +1,4 @@
-const CACHE_NAME = "taxiradar24-cache-v57";
+const CACHE_NAME = "taxiradar24-cache-v58";
 
 const APP_SHELL_CACHE = CACHE_NAME;
 const RUNTIME_CACHE = `${CACHE_NAME}-runtime`;
