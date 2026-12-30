@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function own(uid) { return request.auth != null && request.auth.uid == uid; }
+    function emailMatches(d) { return d.email == request.auth.token.get('email', null) && d.emailVerifiedSnapshot == request.auth.token.get('email_verified', false); }
+    match /users/{uid} {
+      allow get: if own(uid);
+      allow create: if own(uid) && request.resource.data.keys().hasOnly(['uid','displayName','email','phoneNumber','canonicalPhone','canonicalUid','phoneVerified','phoneVerifiedAt','emailVerifiedSnapshot','emailVerifiedAt','registrationStep','needsMerge','mergeCandidates','mergeReason','linkingStatus','linkCandidateUid','identityRiskLevel','providers','createdAt','updatedAt','updatedAtServer'])
+        && request.resource.data.uid == uid && request.resource.data.canonicalUid == uid
+        && emailMatches(request.resource.data)
+        && request.resource.data.phoneVerified == false && request.resource.data.phoneVerifiedAt == null
+        && request.resource.data.canonicalPhone == request.resource.data.phoneNumber
+        && request.resource.data.needsMerge == false && request.resource.data.mergeCandidates == [] && request.resource.data.mergeReason == null
+        && request.resource.data.linkingStatus == 'none' && request.resource.data.linkCandidateUid == null && request.resource.data.identityRiskLevel == 'low'
+        && request.resource.data.registrationStep in ['email_verification_pending','phone_verification_pending'];
+      allow update: if own(uid) && (
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','email','emailVerifiedSnapshot','emailVerifiedAt','providers','updatedAt','updatedAtServer','registrationStep'])
+          && emailMatches(request.resource.data)
+          && (request.resource.data.registrationStep == resource.data.registrationStep || (resource.data.phoneVerified == false && request.resource.data.registrationStep in ['email_verification_pending','phone_verification_pending'])))
+        || (resource.data.phoneVerified == false && request.resource.data.phoneVerified == false
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['phoneNumber','canonicalPhone','phoneVerified','updatedAt'])
+          && request.resource.data.phoneNumber == request.resource.data.canonicalPhone));
+    }
+    match /progress/{uid} {
+      allow get: if own(uid);
+      // Los clientes pueden crear el progreso inicial, pero no consumir ni restaurar cupos.
+      function safeDemo(a, b) {
+        return a is map && b is map
+          && a.get('demoAttempts', 0) is int
+          && a.get('demoAttempts', 0) == b.get('demoAttempts', 0)
+          && a.get('demoManualIds', []) == b.get('demoManualIds', [])
+          && a.get('demoAttemptIds', []) == b.get('demoAttemptIds', [])
+          && a.get('lastDemoAt', null) == b.get('lastDemoAt', null);
+      }
+      function safeQuota(a, b) {
+        return safeDemo(a.get('callejero', {}), b.get('callejero', {}))
+          && safeDemo(a.get('simulador', {}), b.get('simulador', {}));
+      }
+      allow create: if own(uid) && request.resource.data.userId == uid
+        && safeQuota(request.resource.data, {});
+      allow update: if own(uid) && request.resource.data.userId == uid
+        && safeQuota(request.resource.data, resource.data);
+      match /audioEvents/{event} { allow read, create: if own(uid); }
+      match /callejeroAttempts/{event} { allow read, create: if own(uid); }
+    }
+    match /phoneIndex/{phone} { allow read, write: if false; }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

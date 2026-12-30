@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { useSupportNotifications, SupportBadge } from "@/Support/SupportNotifications";
 
 import {
   MobileDrawerTrigger,
@@ -29,6 +30,7 @@ export default function MobileUserDrawerLite({
   const navigate = useNavigate();
   const location = useLocation();
   const { user, userData, subscription, logout } = useAuth();
+  const support = useSupportNotifications();
 
   const [open, setOpen] = useState(false);
 
@@ -131,10 +133,12 @@ export default function MobileUserDrawerLite({
     <>
       <MobileDrawerTrigger
         type="button"
-        aria-label="Abrir menú"
+        aria-label={support.count ? "Abrir menú, mensajes sin leer: " + support.count : "Abrir menú"}
+        style={{ position: "relative" }}
         onClick={() => setOpen(true)}
       >
         <img src={iconoUsuario} alt="Usuario" />
+        <SupportBadge count={support.count} overlay />
       </MobileDrawerTrigger>
 
       <MobileDrawerOverlay $open={open} onClick={closeMenu} />
@@ -177,6 +181,12 @@ export default function MobileUserDrawerLite({
               {item.label}
             </MobileDrawerItem>
           ))}
+
+          {support.enabled && (
+            <MobileDrawerItem type="button" style={support.admin ? undefined : {background:"rgba(20,134,111,0.13)",boxShadow:"inset 3px 0 0 #16866f",borderRadius:"0.65rem"}} onClick={() => goTo(support.admin ? "/academia/admin" : "/atencion-administrativa")}>
+              {support.admin ? "Panel ADMIN" : "Atención administrativa"} <SupportBadge count={support.count} />
+            </MobileDrawerItem>
+          )}
 
           {user && (
             <>

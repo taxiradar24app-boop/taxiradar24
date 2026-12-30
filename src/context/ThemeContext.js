@@ -55,6 +55,13 @@ export const ThemeProvider = ({ children }) => {
     catch (err) { console.warn("No se pudo guardar el modo de tema:", err); }
   }, [preference, mode]);
 
+  // tr24-theme-sync: sincroniza el navegador con el selector existente.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.documentElement.setAttribute("data-tr24-theme", mode);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme.academyUI.colors.background);
+  }, [mode, theme]);
+
   const setThemePreference = useCallback((next) => {
     if (isThemePreference(next)) setPreference(next);
   }, []);

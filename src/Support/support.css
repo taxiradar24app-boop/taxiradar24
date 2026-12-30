@@ -1,0 +1,73 @@
+.tr24-support-page{box-sizing:border-box;width:min(100%,1080px);margin:0 auto;padding:clamp(16px,4vw,36px);padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));color:inherit}
+.tr24-support-page *{box-sizing:border-box}
+.tr24-support-header{margin-bottom:20px}
+.tr24-support-header h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:0 0 8px}
+.tr24-support-header p{margin:0;line-height:1.55;opacity:.85}
+.tr24-support-card{border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:16px;padding:clamp(12px,3vw,22px);min-width:0;background:color-mix(in srgb,currentColor 3%,transparent)}
+.tr24-support-card h2{font-size:1.12rem;margin:0 0 14px;overflow-wrap:anywhere}
+.tr24-support-muted{font-size:.87rem;opacity:.8;line-height:1.5}
+.tr24-support-error{border-left:3px solid #e06666;padding:6px 10px;margin:6px 0;overflow-wrap:anywhere}
+.tr24-support-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;vertical-align:middle;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#b91c1c;color:white;font:700 11px/1 system-ui,sans-serif}
+.tr24-support-badge-overlay{position:absolute;top:0;right:0;z-index:2;pointer-events:none}
+.tr24-support-inbox{display:grid;grid-template-columns:minmax(210px,300px) minmax(0,1fr);gap:14px;align-items:start}
+.tr24-support-admin{width:min(100%,1260px)}
+.tr24-support-threads{display:grid;gap:8px;max-height:70vh;overflow-y:auto}
+.tr24-support-thread{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px;text-align:left;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;cursor:pointer;font:inherit;min-width:0}
+.tr24-support-thread:hover,.tr24-support-thread-selected{border-color:color-mix(in srgb,currentColor 22%,transparent);background:color-mix(in srgb,currentColor 7%,transparent)}
+.tr24-support-thread-text{display:grid;gap:5px;min-width:0}
+.tr24-support-thread-text strong,.tr24-support-thread-text small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.tr24-support-thread-text small{opacity:.75}
+.tr24-support-empty{min-height:180px;display:grid;align-content:center;text-align:center}
+.tr24-support-messages{display:flex;flex-direction:column;gap:10px;margin:14px 0;max-height:48vh;min-height:80px;overflow-y:auto;padding:2px;overscroll-behavior:contain}
+.tr24-support-message{align-self:flex-start;border-radius:13px;border:1px solid color-mix(in srgb,currentColor 15%,transparent);padding:10px 12px;max-width:min(100%,580px);width:fit-content;background:color-mix(in srgb,currentColor 5%,transparent);overflow-wrap:anywhere}
+.tr24-support-own{align-self:flex-end;border-color:#16835f;background:color-mix(in srgb,#1b9b79 12%,transparent)}
+.tr24-support-message-meta{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:2px;font-size:.78rem}
+.tr24-support-message-meta time{opacity:.75}
+.tr24-support-message small{display:block;font-size:.74rem;opacity:.8;margin-top:3px}
+.tr24-support-message p{margin:6px 0 0;white-space:pre-wrap;line-height:1.45}
+.tr24-support-form{display:grid;gap:10px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-top:14px}
+.tr24-support-form label{display:grid;gap:5px;font-weight:600;font-size:.9rem}
+.tr24-support-form textarea,.tr24-support-form select{font:inherit;font-weight:400;width:100%;min-width:0;border:1px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:10px;padding:10px;color:inherit;background:transparent;outline-offset:3px}
+.tr24-support-form select option{background:Canvas;color:CanvasText}
+.tr24-support-form textarea{resize:vertical;min-height:96px;font-size:16px}
+.tr24-support-form-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tr24-support-primary,.tr24-support-secondary{cursor:pointer;font:inherit;font-weight:600;border-radius:9px;padding:10px 15px;min-height:42px}
+.tr24-support-primary{background:#08775a;color:#fff;border:1px solid #08775a}
+.tr24-support-secondary{color:inherit;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:transparent}
+.tr24-support-page button:disabled{opacity:.55;cursor:not-allowed}
+.tr24-support-page button:focus-visible,.tr24-support-page textarea:focus-visible,.tr24-support-page select:focus-visible{outline:2px solid #16a37f;outline-offset:2px}
+@media(max-width:720px){.tr24-support-inbox{grid-template-columns:1fr}.tr24-support-threads{max-height:36vh}.tr24-support-message{max-width:92%}.tr24-support-messages{max-height:42vh}.tr24-support-form select{font-size:16px}}
+
+.tr24-admin-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.tr24-admin-tabs button{font:inherit;font-weight:600;cursor:pointer;background:transparent;color:inherit;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:9px;padding:10px 14px;min-height:44px}
+.tr24-admin-tabs button[aria-pressed=true]{background:#08775a;color:#fff;border-color:#08775a}
+.tr24-admin-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.tr24-admin-toolbar h2{margin:0;font-size:1.15rem}
+.tr24-admin-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.tr24-admin-metric{display:flex;flex-direction:column;gap:7px;min-height:110px}
+.tr24-admin-metric>strong{font-size:clamp(1.7rem,4vw,2.4rem);font-variant-numeric:tabular-nums}
+.tr24-admin-metric>small{opacity:.76;line-height:1.35}
+.tr24-admin-students{margin:0 0 12px}
+.tr24-admin-table-scroll{overflow:auto;max-width:100%}
+.tr24-admin-table{width:100%;min-width:780px;border-collapse:collapse;font-size:.86rem;text-align:left}
+.tr24-admin-table th,.tr24-admin-table td{padding:10px 8px;vertical-align:middle;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.tr24-admin-table td:first-child{min-width:130px;max-width:240px;overflow-wrap:anywhere}
+.tr24-admin-table td:first-child>small{display:block;margin-top:3px;opacity:.76}
+.tr24-admin-role{display:inline-block;border:1px solid currentColor;border-radius:20px;padding:4px 8px;font-size:.72rem;font-weight:700}
+.tr24-admin-role-admin{background:#08775a;color:#fff;border-color:#08775a}
+.tr24-admin-role-pro{background:color-mix(in srgb,#1b9b79 15%,transparent)}
+.tr24-admin-pagination{margin:14px 0 0}
+@media(max-width:720px){.tr24-admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tr24-admin-metric{min-height:104px}.tr24-admin-tabs button{flex:1 1 140px}}
+
+
+/* C10.07 THEME ACADEMIA — limitado a las rutas administrativas */
+.tr24-administrative-layout{min-height:100dvh;}
+.tr24-administrative-layout .tr24-support-card{background:var(--tr24-support-surface);border-color:var(--tr24-support-border);}
+.tr24-administrative-layout .tr24-support-muted{color:var(--tr24-support-text-muted);opacity:1;}
+.tr24-administrative-layout .tr24-support-message{background:var(--tr24-support-alternate);border-color:var(--tr24-support-border);}
+.tr24-administrative-layout .tr24-support-message.tr24-support-own{background:var(--tr24-support-success-soft);border-color:#16835f;}
+.tr24-administrative-layout .tr24-support-form textarea,.tr24-administrative-layout .tr24-support-form select{background:var(--tr24-support-surface);border-color:var(--tr24-support-border);color:inherit;}
+.tr24-administrative-layout .tr24-support-form select option{background:var(--tr24-support-surface);color:inherit;}
+.tr24-administrative-layout .tr24-support-form textarea::placeholder{color:var(--tr24-support-text-muted);opacity:1;}
+.tr24-administrative-layout .tr24-support-error{border-left-color:var(--tr24-support-danger);}
+.tr24-administrative-layout a:focus-visible{outline:2px solid #16866f;outline-offset:3px;}

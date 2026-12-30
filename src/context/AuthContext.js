@@ -19,6 +19,7 @@ import usePWAInstallPrompt from "./../hooks/usePWAInstallPrompt";
 import InstallBanner from "./../components/UI/PWA/InstallBanner";
 
 import { fetchMySubscription } from "./../services/subscriptionService";
+import { isAdminEntitlement, subscriptionForUser, subscriptionFallback } from "../services/adminAccess";
 import {
   getAuthIntent,
   clearAuthIntent,
@@ -186,18 +187,18 @@ export function AuthProvider({ children }) {
     }
 
     if (subscriptionInFlightRef.current && !force) {
-      return subscriptionRef.current;
+      return subscriptionForUser(currentUser, subscriptionRef.current);
     }
 
     const now = Date.now();
     const cooldownMs = 15000;
 
     if (!force && now < lastSubscriptionFetchRef.current) {
-      return subscriptionRef.current;
+      return subscriptionForUser(currentUser, subscriptionRef.current);
     }
 
     if (!force && now - lastSubscriptionFetchRef.current < cooldownMs) {
-      return subscriptionRef.current;
+      return subscriptionForUser(currentUser, subscriptionRef.current);
     }
 
     subscriptionInFlightRef.current = true;
@@ -218,7 +219,9 @@ export function AuthProvider({ children }) {
         }
       }
 
-      const sub = await fetchMySubscription(currentUser, token);
+      const response = await fetchMySubscription(currentUser, token);
+      const sub = subscriptionForUser(currentUser, response);
+      if (!sub) throw new Error("Subscription identity mismatch");
       setSubscription(sub);
       return sub;
     } catch (error) {
@@ -231,14 +234,8 @@ export function AuthProvider({ children }) {
         lastSubscriptionFetchRef.current = Date.now() + 30000;
       }
 
-      const fallback =
-        subscriptionRef.current || {
-          status: "none",
-          active: false,
-          plan: null,
-        };
-
-      setSubscription((prev) => prev || fallback);
+      const fallback = subscriptionFallback(currentUser, subscriptionRef.current);
+      setSubscription(fallback);
       return fallback;
     } finally {
       subscriptionInFlightRef.current = false;
@@ -488,7 +485,9 @@ export function AuthProvider({ children }) {
   const loading = authLoading || identityLoading;
 
   const value = useMemo(() => {
-    const proActive = subscription?.active === true;
+    const scopedSubscription = subscriptionForUser(user, subscription);
+    const isAdmin = isAdminEntitlement(user, scopedSubscription);
+    const proActive = scopedSubscription?.active === true;
 
     const phoneOk = !!userData?.phoneVerified;
     const emailOk = !!user?.emailVerified;
@@ -498,7 +497,7 @@ export function AuthProvider({ children }) {
       userData,
       progressData,
 
-      subscription,
+      subscription: scopedSubscription,
       subscriptionLoading,
 
       authLoading,
@@ -521,6 +520,8 @@ export function AuthProvider({ children }) {
         ? "Este número ya está asociado a otra cuenta. Inicia sesión con la cuenta original o contacta soporte."
         : "",
 
+      isAdmin,
+      role: isAdmin ? "ADMIN" : proActive ? "PRO" : user ? "DEMO" : null,
       isPro: proActive,
       isFree: !proActive,
 

@@ -1,3 +1,4 @@
+import AcademyLoadingScreen from "./components/AcademyLoadingScreen";
 import React, { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { BrowserRouter } from "react-router-dom";
 
@@ -17,18 +18,8 @@ const AuthProvider = lazy(() =>
 const COOKIE_STATUS_KEY = "taxiradar24_cookie_consent_status_v1";
 const COOKIE_PREFS_KEY = "taxiradar24_cookie_consent_v1";
 
-const appScreenFallbackStyle = {
-  minHeight: "100vh",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  color: "#10a37f",
-  fontSize: "1.05rem",
-  background: "#0a1528",
-};
-
 function AppFallback() {
-  return <div style={appScreenFallbackStyle}>Cargando…</div>;
+  return <AcademyLoadingScreen />;
 }
 
 function ToastCenter({

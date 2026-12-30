@@ -18,6 +18,7 @@ export default function DemoCallejero(){
 }
 
 function Demo({uid}){
+  const navigate=useNavigate();
   const key="tr24:callejero:demo:v3:"+uid;
   const count=10;
   const storage=()=>window.localStorage;
@@ -73,15 +74,23 @@ function Demo({uid}){
     tick(start);msg("");persist({id,start,rows,end:null,score:null});
   }
   function next(){
-    msg("");persist({previous:s.rows.map(x=>x.key),lastTime:v.seconds});
+    msg("");persist({previous:s.rows.map(x=>x.key),lastTime:v.seconds,lastScore:s.score??null});
   }
+  function finishReview(){
+    next();
+    navigate("/academia/demo");
+  }
+
   const accepted=quota?.ids.includes(s.id);
   const blocked=quota?.used>=3&&!accepted;
   return <ManualList className="tr24-lista" ref={ref} style={{scrollMarginTop:"var(--calle-top, 5rem)"}}>
     
     {error?<><p role="alert">No se pudo confirmar el intento. Comprueba tu conexión.</p><button onClick={retry}>Reintentar</button></>:
       !quota?<p>Consultando intentos…</p>:
-      blocked?<p>Has completado los tres intentos de la DEMO.</p>:
+      blocked?<><p>Has completado los tres intentos de la DEMO.</p>
+  <button className="primary" onClick={()=>navigate("/academia/demo")}>
+    Volver a la Academia
+  </button></>:
       v?.done&&!accepted?<p role="status">Confirmando intento…</p>:
       !active?<><h1>Callejero de Palma</h1>
       <p>DEMO · Intentos disponibles {3-quota.used} de 3</p>
@@ -97,7 +106,10 @@ function Demo({uid}){
       <><p>Autoevaluación voluntaria · Un acierto por cada respuesta completa.</p>
       <div className="actions">{Array.from({length:11},(_,n)=><button key={n} aria-pressed={s.score===n} onClick={()=>persist({...s,score:n})}>{n}</button>)}</div>
       <p role="status">{s.score==null?"La nota solo se conserva en este navegador.":"Autoevaluación "+s.score+"/10"}</p>
-      {quota.used<3?<button onClick={next}>Nuevo ejercicio</button>:<p>Has completado los tres intentos de la DEMO.</p>}</>}
+      {quota.used<3?<button onClick={next}>Nuevo ejercicio</button>:<p>Has completado los tres intentos de la DEMO.</p>}
+  <button className="primary" onClick={finishReview}>
+    Finalizar y volver a la Academia
+  </button></>}
       </>}
     {message&&<p role="alert">{message}</p>}
   </ManualList>;

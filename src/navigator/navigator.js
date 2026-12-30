@@ -1,8 +1,10 @@
+import AcademyLoadingScreen from "../components/AcademyLoadingScreen";
 import React, { Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import PublicLayout from "./layouts/PublicLayout";
 import RequirePlan from "@/navigator/sections/auth/RequirePlan";
+import { SupportNotificationsProvider } from "@/Support/SupportNotifications";
 import academyRoutes from "@/navigator/sections/academy/academyRoutes";
 
 // Home
@@ -26,6 +28,8 @@ const SuccessPage = React.lazy(() => import("@/Academy/upgrade/SuccessPage"));
 const ProfileProCheck = React.lazy(() => import("@/Profile/ProfileProCheck"));
 const ProfileLayout = React.lazy(() => import("@/Profile/ProfileLayout"));
 const ProgressLayout = React.lazy(() => import("@/Profile/ProgressLayout"));
+const StudentSupportPage = React.lazy(() => import("@/Support/StudentSupportPage"));
+const AdminSupportPage = React.lazy(() => import("@/Support/AdminSupportPage"));
 const IdentityMergeScreen = React.lazy(() =>
   import("@/Screens/IdentityMergeScreen")
 );
@@ -87,11 +91,7 @@ const ComoAprobarExamenTaxistaPalma = React.lazy(() =>
 const ToolsModule = React.lazy(() => import("@/Tools/ToolsModule"));
 
 function AppLoader({ text = "Cargando…" }) {
-  return (
-    <div style={{ minHeight: "60vh", display: "grid", placeItems: "center" }}>
-      {text}
-    </div>
-  );
+  return <AcademyLoadingScreen text={text} />;
 }
 
 function withProtection(element, protectedRoute) {
@@ -123,6 +123,7 @@ function renderRouteTree(routes = []) {
 export default function Navigator() {
   return (
     <Suspense fallback={<AppLoader text="Cargando vista…" />}>
+      <SupportNotificationsProvider>
       <Routes>
 
         {/* Home */}
@@ -146,6 +147,12 @@ export default function Navigator() {
           <Route path="perfil" element={<ProfileLayout />} />
           <Route path="progreso" element={<ProgressLayout />} />
           <Route path="profile/pro-check" element={<ProfileProCheck />} />
+        </Route>
+
+        {/* Atención administrativa: separada de los cursos */}
+        <Route element={<PublicLayout />}>
+          <Route path="atencion-administrativa" element={<StudentSupportPage />} />
+          <Route path="academia/admin" element={<RequirePlan plan="ADMIN"><AdminSupportPage /></RequirePlan>} />
         </Route>
 
         {/* Legales */}
@@ -207,6 +214,7 @@ export default function Navigator() {
         <Route path="*" element={<Navigate to="/" replace />} />
 
       </Routes>
+      </SupportNotificationsProvider>
     </Suspense>
   );
 }

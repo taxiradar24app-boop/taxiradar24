@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "@/navigator/sections/auth/useAuth";
+import { useAuth } from "@/context/AuthContext";
+import { useSupportNotifications, SupportBadge } from "@/Support/SupportNotifications";
 import {
   UserMenuRoot,
   UserIconButton,
@@ -15,6 +16,7 @@ const iconoUsuario = "/assets/iconoUsuario-70.webp";
 export default function UserMenu({ mobile = false, onAction = () => {} }) {
   const navigate = useNavigate();
   const { user, subscription, needsProOnboarding, logout } = useAuth();
+  const support = useSupportNotifications();
 
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
@@ -59,12 +61,14 @@ export default function UserMenu({ mobile = false, onAction = () => {} }) {
       <UserIconButton
         type="button"
         mobile={mobile}
-        aria-label="Abrir menú de usuario"
+        aria-label={support.count ? "Abrir menú de usuario, mensajes sin leer: " + support.count : "Abrir menú de usuario"}
+        style={{ position: "relative" }}
         onClick={() => setOpen((prev) => !prev)}
       >
         <UserIconGlyph mobile={mobile}>
         <img src={iconoUsuario} alt="Usuario" />
       </UserIconGlyph>
+        <SupportBadge count={support.count} overlay />
       </UserIconButton>
 
       {open && (
@@ -76,6 +80,12 @@ export default function UserMenu({ mobile = false, onAction = () => {} }) {
           <UserDropdownItem onClick={() => go(progressPath)}>
             Progreso
           </UserDropdownItem>
+
+          {support.enabled && (
+            <UserDropdownItem style={support.admin ? undefined : {background:"rgba(20,134,111,0.13)",boxShadow:"inset 3px 0 0 #16866f",borderRadius:"0.65rem"}} onClick={() => go(support.admin ? "/academia/admin" : "/atencion-administrativa")}>
+              {support.admin ? "Panel ADMIN" : "Atención administrativa"} <SupportBadge count={support.count} />
+            </UserDropdownItem>
+          )}
 
           {!isProSub && (
             <>

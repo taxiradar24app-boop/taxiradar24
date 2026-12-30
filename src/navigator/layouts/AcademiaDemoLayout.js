@@ -1,3 +1,4 @@
+import AcademyLoadingScreen from "../../components/AcademyLoadingScreen";
 import React from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import styled from "styled-components";
@@ -16,12 +17,7 @@ const Main = styled.main`
   padding-bottom: 40px;
 `;
 
-const LoaderWrap = styled.div`
-  min-height: 60vh;
-  display: grid;
-  place-items: center;
-  color: ${({ theme }) => theme.academyUI.colors.text};
-`;
+
 
 export default function AcademiaDemoLayout() {
   const location = useLocation();
@@ -33,7 +29,7 @@ export default function AcademiaDemoLayout() {
     return (
       <LayoutWrap>
         <HeaderAcademia withSafeTop />
-        <LoaderWrap>Cargando…</LoaderWrap>
+        <AcademyLoadingScreen compact />
       </LayoutWrap>
     );
   }

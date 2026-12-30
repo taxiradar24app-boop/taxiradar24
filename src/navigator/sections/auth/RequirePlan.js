@@ -1,3 +1,4 @@
+import AcademyLoadingScreen from "../../../components/AcademyLoadingScreen";
 import React from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
@@ -26,6 +27,7 @@ export default function RequirePlan({ plan, children }) {
     loading,
     subscription,
     subscriptionLoading,
+    isAdmin,
   } = useAuth();
 
   const location = useLocation();
@@ -33,18 +35,7 @@ export default function RequirePlan({ plan, children }) {
 
   // ⏳ Espera global
   if (loading || subscriptionLoading) {
-    return (
-      <div
-        style={{
-          minHeight: "60vh",
-          display: "grid",
-          placeItems: "center",
-          color: "#fff",
-        }}
-      >
-        Cargando acceso…
-      </div>
-    );
+    return <AcademyLoadingScreen text="Cargando acceso…" />;
   }
 
   // 🔐 No login
@@ -64,6 +55,10 @@ export default function RequirePlan({ plan, children }) {
   }
 
   // 💎 PRO requerido
+  if (plan === "ADMIN" && isAdmin !== true) {
+    return <Navigate to={subscription?.active ? "/academia/pro" : "/academia/demo"} replace />;
+  }
+
   if (plan === "ACADEMIA_PRO" && !subscription?.active) {
     persistPostLoginIntent(redirectTo);
     return <Navigate to="/academia/upgrade" replace />;

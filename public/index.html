@@ -4,21 +4,46 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
-    <meta name="theme-color" content="#081325" />
+    <meta name="theme-color" content="#f5f5f5" />
+    <script id="tr24-theme-bootstrap">
+      (function () {
+        var mode = "light";
+        try { if (localStorage.getItem("themeMode") === "dark") mode = "dark"; } catch (_) {}
+        document.documentElement.setAttribute("data-tr24-theme", mode);
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", mode === "dark" ? "#0b0b0b" : "#f5f5f5");
+      })();
+    </script>
     <meta name="application-name" content="TaxiRadar24 Academia" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="TaxiRadar24 Academia" />
 
-    <title>TaxiRadar24 Academia | Permiso Municipal de Taxista en Palma</title>
 
-    <meta
-      name="description"
-      content="Academia profesional para preparar el examen de taxista en Palma."
-    />
+
+
+
+
+
+    <title>Examen de taxista en Palma | TaxiRadar24 Academia</title>
+    <meta name="description" content="Prepara el examen municipal de taxista en Palma de Mallorca con reglamento, simuladores, audios y callejero. Prueba la DEMO gratuita." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://taxiradar24.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="TaxiRadar24 Academia" />
+    <meta property="og:title" content="Examen de taxista en Palma | TaxiRadar24 Academia" />
+    <meta property="og:description" content="Prepara el examen municipal de taxista en Palma de Mallorca con reglamento, simuladores, audios y callejero. Prueba la DEMO gratuita." />
+    <meta property="og:url" content="https://taxiradar24.com/" />
+    <meta property="og:image" content="https://taxiradar24.com/assets/og-academia.jpg" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="Taxi frente a la Catedral de Palma de Mallorca" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Examen de taxista en Palma | TaxiRadar24 Academia" />
+    <meta name="twitter:description" content="Prepara el examen municipal de taxista en Palma de Mallorca con reglamento, simuladores, audios y callejero. Prueba la DEMO gratuita." />
+    <meta name="twitter:image" content="https://taxiradar24.com/assets/og-academia.jpg" />
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -35,26 +60,16 @@
 
     
 
-    <meta property="og:title" content="TaxiRadar24 Academia" />
-    <meta
-      property="og:image"
-      content="https://taxiradar24.com/assets/og-image.png"
-    />
 
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" href="/assets/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.v2.png" />
 
     <style>
-      html,
-      body {
-        margin: 0;
-        background: #081325;
-      }
-
-      #root {
-        min-height: 100vh;
-      }
+      :root { --tr24-start-bg: #f5f5f5; color-scheme: light; }
+      html[data-tr24-theme="dark"] { --tr24-start-bg: #0b0b0b; color-scheme: dark; }
+      html, body, #root { margin: 0; background-color: var(--tr24-start-bg); }
+      #root { min-height: 100vh; min-height: 100dvh; }
     </style>
   </head>
 

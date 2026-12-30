@@ -1,3 +1,4 @@
+import AcademyLoadingScreen from "./components/AcademyLoadingScreen";
 // src/navigator/PublicNavigator.js
 
 import React, { Suspense } from "react";
@@ -15,11 +16,7 @@ import {
 const HomeScreen = React.lazy(() => import("@/Screens/HomeScreen"));
 
 function Loader() {
-  return (
-    <div style={{ minHeight: "60vh", display: "grid", placeItems: "center" }}>
-      Cargando…
-    </div>
-  );
+  return <AcademyLoadingScreen />;
 }
 
 export default function PublicNavigator() {

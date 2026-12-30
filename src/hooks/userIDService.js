@@ -3,7 +3,7 @@
 // Google Auth estable para web, móvil y PWA
 // vínculo automático Google <-> password cuando el email ya existe
 
-import { claimPhoneForUid } from "./../services/accountLinkingService";
+import { getApiBase } from "../services/subscriptionService";
 
 const PENDING_GOOGLE_LINK_KEY = "pendingGoogleLink";
 
@@ -184,52 +184,6 @@ async function createInitialProgress(userId) {
   });
 }
 
-async function identityGuardPhone(uid, phoneNumber) {
-  try {
-    if (!uid || !phoneNumber) return;
-
-    const { getDb } = await getFirebaseServices();
-    const db = await getDb();
-    const {
-      collection,
-      query,
-      where,
-      getDocs,
-      doc,
-      updateDoc,
-      serverTimestamp,
-    } = await fs();
-
-    const q = query(
-      collection(db, "users"),
-      where("phoneNumber", "==", phoneNumber)
-    );
-
-    const snap = await getDocs(q);
-    const others = [];
-
-    snap.forEach((d) => {
-      if (d.id !== uid) others.push(d.id);
-    });
-
-    if (others.length > 0) {
-      await updateDoc(doc(db, "users", uid), {
-        needsMerge: true,
-        mergeCandidates: others,
-        mergeReason: "PHONE_DUPLICATE",
-        mergeDetectedAt: serverTimestamp(),
-      });
-    } else {
-      await updateDoc(doc(db, "users", uid), {
-        needsMerge: false,
-        mergeCandidates: [],
-        mergeReason: null,
-      });
-    }
-  } catch (e) {
-    console.warn("Identity Guard (phone) error:", e);
-  }
-}
 
 async function storeGoogleConflict(
   auth,
@@ -365,7 +319,7 @@ export async function registerWithEmail(name, email, password, phoneNumber) {
   });
 
   await createInitialProgress(user.uid);
-  await identityGuardPhone(user.uid, normalizedPhone);
+
 
   return user;
 }
@@ -401,6 +355,10 @@ export async function syncEmailVerificationStatus(uid) {
   if (!currentUser) return false;
 
   await currentUser.reload();
+
+  if (auth.currentUser?.uid !== currentUser.uid) return false;
+
+  await currentUser.getIdToken(true);
 
   const verified = !!currentUser.emailVerified;
   const db = await getDb();
@@ -473,7 +431,8 @@ export async function loginWithGoogle() {
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });
 
-  const useRedirect = shouldUseRedirectForGoogle();
+  const isLocalDevelopment = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+  const useRedirect = !isLocalDevelopment && shouldUseRedirectForGoogle();
 
   if (useRedirect) {
     await signInWithRedirect(auth, provider);
@@ -505,7 +464,7 @@ export async function loginWithGoogle() {
       e?.code === "auth/cancelled-popup-request" ||
       e?.code === "auth/operation-not-supported-in-this-environment";
 
-    if (!shouldFallbackToRedirect) {
+    if (isLocalDevelopment || !shouldFallbackToRedirect) {
       throw e;
     }
 
@@ -567,25 +526,26 @@ export async function savePhoneNumber(uid, phoneNumber) {
     updatedAt: serverTimestamp(),
   });
 
-  await identityGuardPhone(uid, normalizedPhone);
+
 }
 
 export async function markPhoneAsVerified(uid, phoneNumber, meta = {}) {
-  const normalizedPhone = normalizePhoneNumber(phoneNumber);
-  const result = await claimPhoneForUid(uid, normalizedPhone, meta);
-
-  if (result?.status === "ok" && !result.conflict) {
-    await identityGuardPhone(uid, result.phoneNumber);
-
-    const { getDb } = await getFirebaseServices();
-    const db = await getDb();
-    const { doc, updateDoc, serverTimestamp } = await fs();
-
-    await updateDoc(doc(db, "users", uid), {
-      registrationStep: "identity_completed",
-      updatedAt: serverTimestamp(),
+  const failure = { ok: false, status: "error", conflict: false };
+  try {
+    const { getAuth } = await getFirebaseServices();
+    const auth = await getAuth();
+    const user = auth.currentUser;
+    const phone = normalizePhoneNumber(phoneNumber);
+    if (!user || user.uid !== uid) return failure;
+    await user.reload();
+    if (auth.currentUser?.uid !== uid || user.phoneNumber !== phone) return failure;
+    const token = await user.getIdToken(true);
+    const res = await fetch(getApiBase() + "/academy/identity/phone/claim", {
+      method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: "{}"
     });
-  }
-
-  return result;
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 409) return { ok: false, status: "conflict", conflict: true };
+    if (!res.ok || data.ok !== true || data.phoneNumber !== phone || data.ownerUid !== uid || auth.currentUser?.uid !== uid) return failure;
+    return data;
+  } catch { return failure; }
 }

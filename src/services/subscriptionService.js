@@ -24,6 +24,7 @@ function readEnvValue(key) {
 }
 
 export function getApiBase() {
+
   const envBase =
     readEnvValue("REACT_APP_API_BASE") || readEnvValue("API_BASE");
 

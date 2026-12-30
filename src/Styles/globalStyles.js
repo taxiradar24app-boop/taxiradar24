@@ -2,7 +2,7 @@ import { createGlobalStyle } from "styled-components";
 
 const GlobalStyles = createGlobalStyle`
   :root {
-    --body-bg: ${({ theme }) => theme.colors?.body || "#081325"};
+    --body-bg: ${({ theme }) => theme.academyUI.colors.background};
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
     --safe-left: env(safe-area-inset-left, 0px);
@@ -35,7 +35,7 @@ const GlobalStyles = createGlobalStyle`
     line-height: ${({ theme }) => theme.lineHeights.body};
     letter-spacing: ${({ theme }) => theme.letterSpacings.normal};
     color: ${({ theme }) => theme.pro?.text || theme.text};
-    background-color: ${({ theme }) => theme.pageBg || "#081325"};
+    background-color: var(--body-bg);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;

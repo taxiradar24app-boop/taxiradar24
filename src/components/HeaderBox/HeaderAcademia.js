@@ -5,6 +5,8 @@ import { useAuth } from "@/navigator/sections/auth/useAuth";
 import { useThemeMode } from "@/context/ThemeContext";
 import AcademyThemeSelector from "@/components/Academy/AcademyThemeSelector";
 
+import { useSupportNotifications, SupportBadge } from "@/Support/SupportNotifications";
+
 const iconoUsuario = "/assets/iconoUsuario-70.webp";
 const avatarFallback = "/assets/iconoUsuario-70.webp";
 
@@ -47,6 +49,8 @@ export default function HeaderAcademia({ withSafeTop = true }) {
   const { preference, setThemePreference } = useThemeMode();
 
   const { user, userData, subscription, needsProOnboarding, logout } = useAuth();
+
+  const support = useSupportNotifications();
 
   const [openDrawer, setOpenDrawer] = useState(false);
   const [openDesktopMenu, setOpenDesktopMenu] = useState(false);
@@ -205,19 +209,29 @@ export default function HeaderAcademia({ withSafeTop = true }) {
 <HeaderRightDesktop>
   {user && (
     <DesktopMenuWrap ref={desktopMenuRef}>
-      <DesktopUserButton
+      <DesktopUserButton style={{ position: "relative" }}
         type="button"
         aria-label="Abrir menú de usuario"
         aria-expanded={openDesktopMenu}
         onClick={() => setOpenDesktopMenu((prev) => !prev)}
       >
-        <DesktopUserImage src={iconoUsuario} alt="Usuario" />
+        <DesktopUserImage src={iconoUsuario} alt="Usuario" />{support.enabled && support.count > 0 && (
+  <span style={{ position: "absolute", top: 0, right: 0, pointerEvents: "none" }}>
+    <SupportBadge count={support.count} />
+  </span>
+)}
       </DesktopUserButton>
 
       <DesktopDropdown open={openDesktopMenu} aria-hidden={!openDesktopMenu}>
         <DesktopDropdownItem onClick={goAccount}>
           {accountLabel}
         </DesktopDropdownItem>
+
+        {support.enabled && (
+          <DesktopDropdownItem style={support.admin ? undefined : {background:"rgba(20,134,111,0.13)",boxShadow:"inset 3px 0 0 #16866f",borderRadius:"0.65rem"}} onClick={() => go(support.admin ? "/academia/admin" : "/atencion-administrativa")}>
+            {support.admin ? "Panel ADMIN" : "Atención administrativa"} <SupportBadge count={support.count} />
+          </DesktopDropdownItem>
+        )}
 
         <DesktopDropdownDivider />
 
@@ -230,13 +244,17 @@ export default function HeaderAcademia({ withSafeTop = true }) {
 </HeaderRightDesktop>
 
           <HeaderRightMobile>
-            <MobileButton
+            <MobileButton style={{ position: "relative" }}
               type="button"
               aria-label="Abrir menú"
               aria-expanded={openDrawer}
               onClick={() => setOpenDrawer(true)}
             >
-              <img src={iconoUsuario} alt="Usuario" />
+              <img src={iconoUsuario} alt="Usuario" />{support.enabled && support.count > 0 && (
+  <span style={{ position: "absolute", top: 0, right: 0, pointerEvents: "none" }}>
+    <SupportBadge count={support.count} />
+  </span>
+)}
             </MobileButton>
           </HeaderRightMobile>
         </HeaderInner>
@@ -275,6 +293,12 @@ export default function HeaderAcademia({ withSafeTop = true }) {
     {user && (
       <>
         <NavItem onClick={() => go(progressPath)}>Progreso</NavItem>
+
+        {support.enabled && (
+          <NavItem style={support.admin ? undefined : {background:"rgba(20,134,111,0.13)",boxShadow:"inset 3px 0 0 #16866f",borderRadius:"0.65rem"}} onClick={() => go(support.admin ? "/academia/admin" : "/atencion-administrativa")}>
+            {support.admin ? "Panel ADMIN" : "Atención administrativa"} <SupportBadge count={support.count} />
+          </NavItem>
+        )}
         <DrawerDivider />
       </>
     )}
