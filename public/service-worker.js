@@ -1,4 +1,4 @@
-const CACHE_NAME = "taxiradar24-cache-v58";
+const CACHE_NAME = "taxiradar24-cache-v59";
 
 const APP_SHELL_CACHE = CACHE_NAME;
 const RUNTIME_CACHE = `${CACHE_NAME}-runtime`;
@@ -12,10 +12,10 @@ const STATIC_ASSETS = [
   "/assets/favicon.ico",
   "/assets/favicon-16x16.png",
   "/assets/favicon-32x32.png",
-  "/assets/logo192.png",
-  "/assets/logo512.png",
-  "/assets/maskable-icon.png",
-  "/assets/apple-touch-icon.v2.png",
+  "/assets/logo192.v3.png",
+  "/assets/logo512.v3.png",
+  "/assets/maskable-icon.v3.png",
+  "/assets/apple-touch-icon.v3.png",
 ];
 
 self.addEventListener("install", (event) => {
@@ -150,8 +150,8 @@ self.addEventListener("push", (event) => {
 
   const options = {
     body: data.body || "Tienes una nueva notificación.",
-    icon: "/assets/logo192.png",
-    badge: "/assets/logo192.png",
+    icon: "/assets/logo192.v3.png",
+    badge: "/assets/logo192.v3.png",
   };
 
   event.waitUntil(self.registration.showNotification(title, options));
