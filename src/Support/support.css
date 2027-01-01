@@ -71,3 +71,47 @@
 .tr24-administrative-layout .tr24-support-form textarea::placeholder{color:var(--tr24-support-text-muted);opacity:1;}
 .tr24-administrative-layout .tr24-support-error{border-left-color:var(--tr24-support-danger);}
 .tr24-administrative-layout a:focus-visible{outline:2px solid #16866f;outline-offset:3px;}
+
+/* C.03 HEADER COMPACTO — exclusivamente soporte y ADMIN */
+.tr24-support-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:0 0 16px;min-width:0}
+.tr24-support-back{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem .9rem;min-height:44px;border:1px solid rgba(20,134,111,.42);border-radius:.7rem;background:rgba(20,134,111,.10);color:inherit;font-weight:600;text-decoration:none;max-width:100%}
+.tr24-support-back:hover{background:rgba(20,134,111,.18)}
+.tr24-support-notification-compact{display:grid;gap:6px;min-width:0;max-width:100%;margin-left:auto;padding:10px 12px;border:1px solid var(--tr24-support-border,currentColor);border-radius:11px;background:var(--tr24-support-surface,transparent);color:inherit}
+.tr24-support-notification-title{font-size:.92rem;line-height:1.3}
+.tr24-support-notification-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;min-width:0}
+.tr24-support-notification-states{display:grid;gap:4px;min-width:0}
+.tr24-support-notification-state{display:flex;align-items:baseline;gap:6px;line-height:1.35;font-size:.81rem;overflow-wrap:anywhere}
+.tr24-support-notification-state span{flex:none;font-weight:700}
+.tr24-support-notification-state[data-ok=true] span{color:#16835f}
+.tr24-support-notification-actions{display:flex;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%}
+.tr24-support-notification-actions button{font-size:.84rem;min-height:44px;padding:8px 12px;max-width:100%;overflow-wrap:anywhere}
+.tr24-support-notification-actions:empty{display:none}
+.tr24-support-notification-compact small,.tr24-support-notification-compact .tr24-support-error{max-width:420px}
+.tr24-support-notification-compact .tr24-support-error{font-size:.82rem;margin:0}
+@media(max-width:720px){
+ .tr24-support-topbar{align-items:stretch;gap:10px;margin-bottom:16px}
+ .tr24-support-back{align-self:flex-start}
+ .tr24-support-notification-compact{width:100%;margin-left:0}
+ .tr24-support-notification-controls{justify-content:space-between}
+}
+@media(max-width:380px){
+ .tr24-support-notification-controls{align-items:stretch;flex-direction:column}
+ .tr24-support-notification-actions button{width:100%}
+}
+
+/* C.05 INTERRUPTOR COMPACTO */
+.tr24-support-notification-compact{width:min(100%,300px);gap:10px;padding:13px 15px}
+.tr24-support-notification-title{display:flex;align-items:center;gap:8px;font-size:1rem}
+.tr24-support-notification-title svg{color:#16835f;flex:none}
+.tr24-support-notification-state{align-items:center;gap:9px;font-size:.88rem}
+.tr24-support-notification-dot{display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;border-radius:50%;border:1px solid currentColor;font-size:.72rem;line-height:1}
+.tr24-support-notification-state[data-ok=true] .tr24-support-notification-dot{background:#69cda8;color:#104536;border-color:#69cda8}
+.tr24-support-notification-switchrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:.88rem}
+.tr24-support-switch{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:50px;height:44px;border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.tr24-support-switch::before{content:"";position:absolute;inset:auto 2px;width:46px;height:26px;border-radius:999px;background:#777;transition:background .16s ease}
+.tr24-support-switch span{position:absolute;left:5px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .16s ease}
+.tr24-support-switch[aria-checked=true]::before{background:#16835f}
+.tr24-support-switch[aria-checked=true] span{transform:translateX(20px)}
+.tr24-support-notification-action{font-size:.84rem;min-height:44px;padding:8px 12px;width:100%}
+@media(max-width:720px){.tr24-support-notification-compact{width:100%;margin-left:0}}
+@media(prefers-reduced-motion:reduce){.tr24-support-switch::before,.tr24-support-switch span{transition:none}}

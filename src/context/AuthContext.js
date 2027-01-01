@@ -1,3 +1,4 @@
+import {revokePushBeforeLogout} from "@/Support/pushDeviceSession";
 import React, {
   createContext,
   useContext,
@@ -461,6 +462,7 @@ export function AuthProvider({ children }) {
     const currentPath = getCurrentAppPath();
     sessionStorage.setItem("postLogoutPath", currentPath);
 
+    await revokePushBeforeLogout(auth.currentUser);
     await signOut(auth);
 
     sessionStorage.removeItem("googleAuthInProgress");

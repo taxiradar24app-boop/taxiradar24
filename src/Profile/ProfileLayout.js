@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/navigator/sections/auth/useAuth";
 import HeaderAcademia from "@/components/HeaderBox/HeaderAcademia";
+import SupportNotificationSettings from "./SupportNotificationSettings";
 import {
   cancelSubscription,
   requestRefund,
@@ -318,6 +319,7 @@ export default function ProfileLayout({ user = {} }) {
             )}
           </SettingsCard>
         </Section>
+        {firebaseUser?.uid && <SupportNotificationSettings key={firebaseUser.uid} />}
       </PageWrapper>
     </>
   );

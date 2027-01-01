@@ -3,6 +3,9 @@ import {useAuth} from "@/context/AuthContext";
 import {canUseStudentSupport,badgeText} from "./supportModel";
 import {supportRequest} from "./supportApi";
 import "./support.css";
+import {resolveNativeBadgeCount,updateNativeBadge} from "./nativeBadge.mjs";
+import {pushDeviceSession} from "./pushDeviceSession";
+import {syncSupportBadge} from "./supportBadgeSync.mjs";
 
 const Context=createContext({enabled:false,admin:false,count:0,refresh:()=>{}});
 export function useSupportNotifications(){return useContext(Context);}
@@ -27,15 +30,34 @@ export function SupportNotificationsProvider({children}){
    try{
     const path=admin?"/academy/admin/support/unread":"/academy/support/unread";
     const data=await supportRequest(user,path,{signal:controller.signal});
-    if(alive)setSnapshot({key,count:Number.isSafeInteger(data.unread)&&data.unread>=0?data.unread:0,denied:false});
+    if(alive)setSnapshot({key,count:Number.isSafeInteger(data.unread)&&data.unread>=0?data.unread:0,latestIncomingId:Number.isSafeInteger(data.latestIncomingId)&&data.latestIncomingId>=0?data.latestIncomingId:null,denied:false});
    }catch(e){if(alive&&e.status===403)setSnapshot({key,count:0,denied:true});}
    finally{busy=false;}
   }
   poll();
   const interval=setInterval(poll,30000);
   document.addEventListener("visibilitychange",poll);
-  return()=>{alive=false;controller.abort();clearInterval(interval);document.removeEventListener("visibilitychange",poll);};
+  const onPush=event=>{if(event.data?.type==="TR24_SUPPORT_REFRESH")void poll();};
+  navigator.serviceWorker?.addEventListener("message",onPush);
+  return()=>{alive=false;controller.abort();clearInterval(interval);document.removeEventListener("visibilitychange",poll);navigator.serviceWorker?.removeEventListener("message",onPush);};
  },[key,user,admin,version]);
+ // Reconcilia vinculos de sesiones previas, tambien si Firebase cambia de usuario en otra pestaña.
+ useEffect(()=>{
+  if(loading||(user?.uid&&subscriptionLoading))return;
+  let alive=true;
+  const allowed=!!key&&!(snapshot?.key===key&&snapshot.denied);
+  void pushDeviceSession.reconcile(allowed?user:null,allowed?(admin?"admin":"student"):null,()=>alive);
+  return()=>{alive=false;};
+ },[key,user,admin,loading,subscriptionLoading,snapshot?.denied]);
+ // El contador nativo usa exclusivamente el estado autorizado del soporte.
+ useEffect(()=>{
+  const count=resolveNativeBadgeCount({key,snapshot,userUid:user?.uid,loading,subscriptionLoading});
+  if(count===null)return;
+  let alive=true;
+  if(key&&snapshot?.key===key&&!snapshot.denied)void syncSupportBadge({uid:user.uid,role:admin?"admin":"student",unread:count,latestIncomingId:snapshot.latestIncomingId},()=>alive);
+  else if(!key||snapshot?.denied||(snapshot&&snapshot.key!==key))void updateNativeBadge(0);
+  return()=>{alive=false;};
+ },[key,snapshot,user?.uid,admin,loading,subscriptionLoading]);
  const value=useMemo(()=>({enabled:!!key&&!(snapshot?.key===key&&snapshot.denied),admin:!!key&&admin,count:key&&snapshot?.key===key?snapshot.count:0,refresh:()=>bump(n=>n+1)}),[key,admin,snapshot]);
  return <Context.Provider value={value}>{children}</Context.Provider>;
 }

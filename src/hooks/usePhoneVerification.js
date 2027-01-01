@@ -1,3 +1,4 @@
+import {revokePushBeforeLogout} from "@/Support/pushDeviceSession";
 import React, { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { getAuth } from "@/services/firebaseConfig";
@@ -214,6 +215,7 @@ export default function PhoneVerification() {
     const auth = await getAuth();
     const { signOut } = await import("firebase/auth");
 
+    await revokePushBeforeLogout(auth.currentUser);
     await signOut(auth);
     localStorage.clear();
     sessionStorage.clear();

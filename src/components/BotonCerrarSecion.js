@@ -1,3 +1,4 @@
+import {revokePushBeforeLogout} from "@/Support/pushDeviceSession";
 // src/components/BotonCerrarSecion.js
 import React from "react";
 import styled from "styled-components";
@@ -25,7 +26,9 @@ export default function BotonCerrarSecion() {
   const handleLogout = async () => {
     try {
       const { getAuth, signOut } = await getFirebaseAuth();
-      await signOut(getAuth());
+      const auth = getAuth();
+      await revokePushBeforeLogout(auth.currentUser);
+      await signOut(auth);
     } catch (error) {
       console.error("Error al cerrar sesión:", error);
     }

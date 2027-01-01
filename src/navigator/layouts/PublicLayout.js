@@ -15,7 +15,7 @@ export default function PublicLayout() {
         boxSizing: "border-box",
         width: "100%",
         minHeight: "100dvh",
-        paddingTop: "max(64px, env(safe-area-inset-top, 0px))",
+        paddingTop: "env(safe-area-inset-top, 0px)",
         background: colors.background,
         color: colors.text,
         colorScheme: mode,

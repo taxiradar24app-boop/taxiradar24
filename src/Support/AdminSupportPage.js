@@ -4,6 +4,7 @@ import {useAuth} from "@/context/AuthContext";
 import {supportRequest} from "./supportApi";
 import {SupportBadge,useSupportNotifications} from "./SupportNotifications";
 import SupportConversation from "./SupportConversation";
+import SupportNotificationSettings from "@/Profile/SupportNotificationSettings";
 import AdminDashboard from "./AdminDashboard";
 import "./support.css";
 
@@ -17,22 +18,10 @@ function AdminWorkspace({user}){
  const notifications=useSupportNotifications();
  return <main className="tr24-support-page tr24-support-admin">
 
-  <Link to="/academia/pro"
-    style={{
-      display:"inline-flex",
-      alignItems:"center",
-      gap:"0.5rem",
-      padding:"0.65rem 0.9rem",
-      marginBottom:"1rem",
-      border:"1px solid rgba(20,134,111,0.42)",
-      borderRadius:"0.7rem",
-      background:"rgba(20,134,111,0.10)",
-      color:"inherit",
-      fontWeight:600,
-      textDecoration:"none"
-    }}>
-    <span aria-hidden="true">←</span> Volver a la Academia
-  </Link>
+  <div className="tr24-support-topbar">
+   <Link to="/academia/pro" className="tr24-support-back"><span aria-hidden="true">←</span> Volver a la Academia</Link>
+   <SupportNotificationSettings compact />
+  </div>
   <header className="tr24-support-header"><h1>Panel ADMIN</h1><p>Gestión de alumnos y atención administrativa</p></header>
   <nav className="tr24-admin-tabs" aria-label="Secciones de administración">
    <button type="button" aria-pressed={tab==="students"} onClick={()=>setTab("students")}>Alumnos y suscripciones</button>
